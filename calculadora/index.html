@@ -171,7 +171,7 @@ const $ = id => document.getElementById(id);
 const num = s => { const x = parseFloat(String(s ?? "").replace(",", ".")); return isFinite(x) ? x : null; };
 const fmt = x => x.toFixed(2).replace(".", ",");
 const pct = x => (Math.round(x * 10) / 10).toString().replace(".", ",") + "%";
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} window.KitConta?.guardar("calculadora", state); }
 
 function render(){
   $("rows").innerHTML = EL.map(e => {
@@ -249,6 +249,7 @@ function start(d){
   else { try{ const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.on && s.v) state = s; }catch(e){} }
   render();
 }
+(window.KitContaQ = window.KitContaQ || []).push(["calculadora", () => state, d => { if (d && d.on && d.v){ start(d); try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} } }, () => { state = {on:{orais:true, escrito:true, trab:false, conf:false, outros:false}, v:{}}; try{ localStorage.removeItem(KEY); }catch(e){} render(); }]);
 window.claude?.hot?.snapshot?.(() => state);
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }
@@ -501,5 +502,7 @@ header .xmas.ex .fq-tt{display:block;font:italic 600 22px/1.2 "Playfair Display"
   draw();
 }
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="../conta.js"></script>
 </body>
 </html>

@@ -1,0 +1,202 @@
+/* Kit do Estudante Lusíada: contas de aluno (Supabase) */
+(() => {
+  const SB_URL = "https://glfvszvveduessufixii.supabase.co";
+  const SB_KEY = "sb_publishable_eKvgjd4Y1-zX0xp-l-ZI-w_XGbAE4K0";
+  const BASE = new URL(".", document.currentScript.src).href;
+  if (!window.supabase?.createClient) return;
+  const sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+
+  const css = `
+  .kc-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgb(217 180 74/.6);background:rgb(255 255 255/.06);color:#f3dc93;font:700 14px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+  .kc-btn.in{background:linear-gradient(135deg,#f3dc93,#d4a838 55%,#b98a22);color:#1a1305;border:0}
+  .kc-btn svg{width:18px;height:18px}
+  .kc-fix{position:fixed;top:12px;right:12px;z-index:50;box-shadow:0 8px 24px rgb(0 0 0/.3);background:#0b1f3a}
+  nav .kc-btn{margin-left:14px}
+  .kc-ov{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgb(3 10 22/.72);backdrop-filter:blur(4px)}
+  .kc-ov[hidden]{display:none}
+  .kc-box{position:relative;width:min(420px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:26px 24px 22px;border-radius:24px;background:#0b1f3a;color:#e6ecf6;border:1px solid rgb(217 180 74/.45);box-shadow:0 30px 80px rgb(0 0 0/.55);font:400 15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
+  .kc-box h2{margin:0 0 4px;font:italic 700 26px/1.2 "Playfair Display",Georgia,serif;color:#fff}
+  .kc-box .kc-sub{margin:0 0 18px;color:#c9d4e6;font-size:14px}
+  .kc-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:none;color:#c9d4e6;font-size:24px;cursor:pointer}
+  .kc-tabs{display:flex;gap:6px;margin:0 0 18px;padding:4px;border-radius:999px;background:rgb(255 255 255/.06)}
+  .kc-tabs button{flex:1;min-height:38px;border:0;border-radius:999px;background:none;color:#c9d4e6;font:700 14px inherit;font-family:inherit;cursor:pointer}
+  .kc-tabs button[aria-selected=true]{background:linear-gradient(135deg,#f3dc93,#d4a838 55%,#b98a22);color:#1a1305}
+  .kc-f{display:grid;gap:12px}
+  .kc-f label{display:grid;gap:5px;font-size:13px;font-weight:600;color:#d4dceb}
+  .kc-f input[type=text],.kc-f input[type=email],.kc-f input[type=password]{min-height:46px;padding:0 14px;border-radius:12px;border:1px solid rgb(255 255 255/.18);background:rgb(255 255 255/.06);color:#fff;font:400 16px inherit;font-family:inherit}
+  .kc-f input:focus{outline:2px solid #e3c46a;outline-offset:1px}
+  .kc-ck{display:flex!important;grid-template-columns:none!important;align-items:flex-start;gap:10px!important;font-weight:400!important;line-height:1.45}
+  .kc-ck input{margin-top:3px;width:18px;height:18px;accent-color:#d4a838;flex:0 0 auto}
+  .kc-box a{color:#f3dc93}
+  .kc-go{min-height:48px;border:0;border-radius:999px;background:linear-gradient(135deg,#f3dc93,#d4a838 55%,#b98a22);color:#1a1305;font:700 15px inherit;font-family:inherit;cursor:pointer;margin-top:4px}
+  .kc-go:disabled{opacity:.6;cursor:wait}
+  .kc-ln{border:0;background:none;color:#f3dc93;font:600 13.5px inherit;font-family:inherit;text-decoration:underline;cursor:pointer;padding:6px 0;justify-self:start}
+  .kc-msg{margin:0;padding:10px 12px;border-radius:12px;font-size:14px}
+  .kc-msg.ok{background:rgb(74 222 128/.12);border:1px solid rgb(74 222 128/.4);color:#d1fadf}
+  .kc-msg.err{background:rgb(229 72 77/.14);border:1px solid rgb(229 72 77/.45);color:#ffd9da}
+  .kc-msg:empty{display:none}
+  .kc-card{padding:14px;border-radius:16px;background:rgb(255 255 255/.05);border:1px solid rgb(255 255 255/.1);margin-bottom:14px}
+  .kc-card b{display:block;color:#fff;font-size:16px}
+  .kc-card span{color:#c9d4e6;font-size:14px;word-break:break-all}
+  .kc-row{display:flex;gap:8px;flex-wrap:wrap}
+  .kc-row button{flex:1}
+  .kc-sec{min-height:46px;border-radius:999px;border:1px solid rgb(217 180 74/.6);background:none;color:#f3dc93;font:700 14px inherit;font-family:inherit;cursor:pointer}
+  .kc-del{border-color:rgb(229 72 77/.6);color:#ffb3b5}
+  .kc-note{margin:14px 0 0;color:#97a6bf;font-size:12.5px}
+  @media(max-width:600px){nav .kc-btn{margin-left:0;min-height:36px;padding:0 12px;font-size:13px}}`;
+  const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+
+  const icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
+  const btn = document.createElement("button"); btn.type = "button"; btn.className = "kc-btn"; btn.innerHTML = icon + "<span>Entrar</span>";
+  const nav = document.querySelector("nav.top");
+  if (nav) nav.appendChild(btn); else { btn.classList.add("kc-fix"); document.body.appendChild(btn); }
+
+  const ov = document.createElement("div"); ov.className = "kc-ov"; ov.hidden = true;
+  ov.innerHTML = '<div class="kc-box" role="dialog" aria-modal="true" aria-labelledby="kcT"><button type="button" class="kc-x" aria-label="Fechar">×</button><div id="kcBody"></div></div>';
+  document.body.appendChild(ov);
+  const body = ov.querySelector("#kcBody");
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const close = () => { ov.hidden = true; };
+  ov.querySelector(".kc-x").onclick = close;
+  ov.addEventListener("click", e => { if (e.target === ov) close(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !ov.hidden) close(); });
+
+  const ERR = m => {
+    m = String(m || "");
+    if (/invalid login/i.test(m)) return "Email ou palavra-passe errados.";
+    if (/not confirmed/i.test(m)) return "Ainda não confirmaste a conta. Abre o email que te enviámos e carrega no link.";
+    if (/already registered|already been registered/i.test(m)) return "Já existe uma conta com este email. Experimenta entrar.";
+    if (/at least|password should/i.test(m)) return "A palavra-passe tem de ter pelo menos 8 caracteres.";
+    if (/rate limit|too many/i.test(m)) return "Demasiados pedidos seguidos. Espera um pouco e tenta outra vez.";
+    if (/not authorized/i.test(m)) return "De momento não conseguimos enviar emails para este endereço. Tenta mais tarde.";
+    if (/valid email|invalid.*email/i.test(m)) return "Esse email não parece válido.";
+    if (/fetch|network/i.test(m)) return "Sem ligação. Verifica a internet e tenta outra vez.";
+    return "Algo correu mal. Tenta outra vez daqui a pouco.";
+  };
+  const PRIV = BASE + "privacidade/";
+  let user = null, nome = "";
+
+  function show(view, msg, ok){
+    let h = "";
+    if (view === "conta"){
+      h = `<h2 id="kcT">Olá, ${esc(nome || "colega")}!</h2><p class="kc-sub">As tuas cadeiras, faltas e notas ficam guardadas nesta conta, em qualquer telemóvel ou computador.</p>
+      <div class="kc-card"><b>${esc(nome)}</b><span>${esc(user?.email)}</span></div>
+      <p class="kc-msg ${ok ? "ok" : "err"}" id="kcM">${esc(msg || "")}</p>
+      <div class="kc-row"><button type="button" class="kc-sec" id="kcOut">Terminar sessão</button><button type="button" class="kc-sec kc-del" id="kcDel">Apagar conta</button></div>
+      <p class="kc-note"><a href="${PRIV}">Aviso de privacidade</a></p>`;
+    } else if (view === "apagar"){
+      h = `<h2 id="kcT">Apagar conta</h2><p class="kc-sub">A conta e todos os dados guardados nela são apagados de vez. Não dá para voltar atrás.</p>
+      <form class="kc-f" id="kcF"><label>Para confirmar, escreve APAGAR<input type="text" id="kcC" autocomplete="off" required></label>
+      <p class="kc-msg err" id="kcM">${esc(msg || "")}</p><button class="kc-go" type="submit">Apagar a minha conta</button><button type="button" class="kc-ln" id="kcBack">Cancelar</button></form>`;
+    } else if (view === "nova"){
+      h = `<h2 id="kcT">Nova palavra-passe</h2><p class="kc-sub">Escolhe uma palavra-passe nova para a tua conta.</p>
+      <form class="kc-f" id="kcF"><label>Nova palavra-passe<input type="password" id="kcP" minlength="8" autocomplete="new-password" required></label>
+      <p class="kc-msg ${ok ? "ok" : "err"}" id="kcM">${esc(msg || "")}</p><button class="kc-go" type="submit">Guardar</button></form>`;
+    } else if (view === "esqueci"){
+      h = `<h2 id="kcT">Recuperar palavra-passe</h2><p class="kc-sub">Escreve o email da tua conta e enviamos-te um link para escolheres uma palavra-passe nova.</p>
+      <form class="kc-f" id="kcF"><label>Email<input type="email" id="kcE" autocomplete="email" required></label>
+      <p class="kc-msg ${ok ? "ok" : "err"}" id="kcM">${esc(msg || "")}</p><button class="kc-go" type="submit">Enviar link</button><button type="button" class="kc-ln" id="kcBack">Voltar a entrar</button></form>`;
+    } else {
+      const reg = view === "criar";
+      h = `<h2 id="kcT">${reg ? "Criar conta" : "Entrar"}</h2><p class="kc-sub">Com conta, as tuas cadeiras, faltas e notas ficam guardadas. Sem conta, o site funciona na mesma.</p>
+      <div class="kc-tabs" role="tablist"><button type="button" role="tab" aria-selected="${!reg}" data-v="entrar">Entrar</button><button type="button" role="tab" aria-selected="${reg}" data-v="criar">Criar conta</button></div>
+      <form class="kc-f" id="kcF">
+        ${reg ? '<label>Nome<input type="text" id="kcN" maxlength="80" autocomplete="name" required></label>' : ""}
+        <label>Email${reg ? " pessoal" : ""}<input type="email" id="kcE" autocomplete="email" required></label>
+        <label>Palavra-passe<input type="password" id="kcP" minlength="${reg ? 8 : 1}" autocomplete="${reg ? "new-password" : "current-password"}" required></label>
+        ${reg ? `<label class="kc-ck"><input type="checkbox" id="kcOk" required><span>Li o <a href="${PRIV}" target="_blank" rel="noopener">aviso de privacidade</a> e aceito que os meus dados fiquem guardados para usar o Kit do Estudante.</span></label>` : ""}
+        <p class="kc-msg ${ok ? "ok" : "err"}" id="kcM">${esc(msg || "")}</p>
+        <button class="kc-go" type="submit">${reg ? "Criar conta" : "Entrar"}</button>
+        ${reg ? "" : '<button type="button" class="kc-ln" id="kcFg">Esqueci-me da palavra-passe</button>'}
+      </form>`;
+    }
+    body.innerHTML = h; ov.hidden = false;
+    const $ = id => body.querySelector("#" + id);
+    body.querySelectorAll(".kc-tabs button").forEach(b => b.onclick = () => show(b.dataset.v));
+    if ($("kcFg")) $("kcFg").onclick = () => show("esqueci");
+    if ($("kcBack")) $("kcBack").onclick = () => show(view === "apagar" ? "conta" : "entrar");
+    if ($("kcOut")) $("kcOut").onclick = async () => { await sb.auth.signOut(); close(); };
+    if ($("kcDel")) $("kcDel").onclick = () => show("apagar");
+    const f = $("kcF"); if (!f) return;
+    const first = f.querySelector("input"); if (first) setTimeout(() => first.focus(), 30);
+    f.onsubmit = async e => {
+      e.preventDefault();
+      const go = f.querySelector(".kc-go"); go.disabled = true; $("kcM").textContent = "";
+      try{
+        if (view === "criar"){
+          const n = $("kcN").value.trim();
+          const { data, error } = await sb.auth.signUp({ email: $("kcE").value.trim(), password: $("kcP").value, options: { data: { nome: n }, emailRedirectTo: BASE } });
+          if (error) throw error;
+          if (data.session) { close(); return; }
+          show("entrar", "Conta criada! Enviámos-te um email: carrega no link para a confirmar e depois entra aqui.", true); return;
+        }
+        if (view === "entrar"){
+          const { error } = await sb.auth.signInWithPassword({ email: $("kcE").value.trim(), password: $("kcP").value });
+          if (error) throw error; close(); return;
+        }
+        if (view === "esqueci"){
+          const { error } = await sb.auth.resetPasswordForEmail($("kcE").value.trim(), { redirectTo: BASE });
+          if (error) throw error;
+          show("esqueci", "Se existir uma conta com esse email, vais receber um link daqui a pouco.", true); return;
+        }
+        if (view === "nova"){
+          const { error } = await sb.auth.updateUser({ password: $("kcP").value });
+          if (error) throw error;
+          show("conta", "Palavra-passe alterada.", true); return;
+        }
+        if (view === "apagar"){
+          if ($("kcC").value.trim().toUpperCase() !== "APAGAR"){ $("kcM").textContent = "Escreve APAGAR para confirmar."; go.disabled = false; return; }
+          const { error } = await sb.rpc("apagar_minha_conta");
+          if (error) throw error;
+          await sb.auth.signOut(); limparLocal();
+          show("entrar", "A tua conta e os teus dados foram apagados.", true); return;
+        }
+      }catch(err){ $("kcM").textContent = ERR(err?.message); go.disabled = false; }
+    };
+  }
+  btn.onclick = () => show(user ? "conta" : "entrar");
+
+  /* dados das ferramentas */
+  const LIG = [];
+  const timers = {};
+  function guardar(chave, valor){
+    if (!user) return;
+    clearTimeout(timers[chave]);
+    timers[chave] = setTimeout(async () => {
+      await sb.from("dados").upsert({ user_id: user.id, chave, valor, atualizado_em: new Date().toISOString() });
+    }, 700);
+  }
+  async function sincronizar(){
+    for (const l of LIG){
+      const { data, error } = await sb.from("dados").select("valor").eq("chave", l.chave).maybeSingle();
+      if (error) continue;
+      if (data && data.valor) l.aplicar(data.valor); else guardar(l.chave, l.obter());
+    }
+  }
+  function limparLocal(){ LIG.forEach(l => l.limpar && l.limpar()); }
+  function ligar(chave, obter, aplicar, limpar){ const l = { chave, obter, aplicar, limpar }; LIG.push(l); if (user) sincronizar(); }
+
+  async function aoMudar(u){
+    const antes = user?.id; user = u || null;
+    if (user){
+      const { data } = await sb.from("perfis").select("nome").eq("id", user.id).maybeSingle();
+      nome = data?.nome || user.user_metadata?.nome || "";
+      btn.classList.add("in"); btn.innerHTML = icon + "<span>" + esc((nome || "A minha conta").split(" ")[0]) + "</span>";
+      if (antes !== user.id) sincronizar();
+    } else {
+      nome = ""; btn.classList.remove("in"); btn.innerHTML = icon + "<span>Entrar</span>";
+      if (antes) limparLocal();
+    }
+  }
+  sb.auth.onAuthStateChange((ev, s) => {
+    setTimeout(() => {
+      aoMudar(s?.user);
+      if (ev === "PASSWORD_RECOVERY") show("nova");
+      if (ev === "SIGNED_IN" && /type=signup|access_token/.test(location.hash)) { history.replaceState(null, "", location.pathname + location.search); show("conta", "Conta confirmada. Bem-vindo(a)!", true); }
+    }, 0);
+  });
+
+  window.KitConta = { guardar, ligar };
+  (window.KitContaQ || []).forEach(a => ligar(...a));
+  window.KitContaQ = { push: a => ligar(...a) };
+})();
