@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de média</title>
+<meta name="claude:search" content="Calculadora de média de uma cadeira universitária na escala de 0 a 20, com elementos de avaliação e fatores fixos. O estudante escolhe para cada elemento o fator ou não se aplica, escreve as notas e vê a média final, o peso de cada elemento e se fica aprovado. Diz se dispensa a frequência com média de 12 e quanto falta tirar para dispensar ou ter positiva. Página azul-marinho e amarela, pensada para telemóvel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#143665;--bg:light-dark(#f3f1ec,#0c1d36);--card:light-dark(#fff,#132a4d);--ink:light-dark(#10213b,#eef2f8);--soft:light-dark(#5b6678,#a9b6c9);--line:light-dark(#dcd8cf,#24406b);--yel:#fad00c;--ok:light-dark(#1d7a3e,#5fd38a);--no:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>{const d=new Date(),c=document.documentElement.classList;if(d<new Date(2026,11,26))c.add("isxmas","isfest");else if(d<new Date(2027,0,4))c.add("isny","isfest");else if(d<new Date(2027,1,7))c.add("isex")}</script>
+</head>
+<body>
+
+<style>
+header{background:var(--navy);color:#fff;padding:28px 16px 84px}
+header .in{max-width:760px;margin:0 auto}
+header h1{font-size:clamp(32px,7vw,48px);line-height:1.05;margin:0 0 8px;font-weight:800}
+header{position:relative;overflow:hidden}
+header .xmas{display:none}
+.isfest header{background:radial-gradient(circle at 8% 20%,rgb(255 255 255/.5) 0 2px,transparent 3px),radial-gradient(circle at 22% 70%,rgb(255 255 255/.35) 0 2px,transparent 3px),radial-gradient(circle at 46% 12%,rgb(255 255 255/.4) 0 1.5px,transparent 2.5px),radial-gradient(circle at 63% 55%,rgb(255 255 255/.3) 0 2px,transparent 3px),radial-gradient(circle at 81% 25%,rgb(255 255 255/.5) 0 2.5px,transparent 3.5px),radial-gradient(circle at 92% 75%,rgb(255 255 255/.35) 0 2px,transparent 3px),var(--navy);background-size:240px 160px,300px 200px,220px 180px,280px 150px,260px 210px,320px 190px,auto}
+.isxmas header .xmas:not(.ny):not(.ex),.isny header .xmas.ny{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:0 0 14px;padding:8px 14px;border-radius:12px;background:#d62828;color:#fff;font-weight:700;font-size:15px;width:fit-content;max-width:100%}
+.isny header .xmas.ny{background:var(--yel);color:#10213b}
+.mus{margin-left:auto;border:1px solid rgb(255 255 255/.5);background:rgb(255 255 255/.12);color:#fff;border-radius:999px;padding:6px 14px;min-height:40px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.mus[aria-pressed=true]{background:#fff;color:#d62828}
+.ny .mus{border-color:rgb(16 33 59/.4);background:rgb(16 33 59/.08);color:#10213b}
+.ny .mus[aria-pressed=true]{background:#10213b;color:var(--yel)}
+.pop{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgb(8 20 40/.72);animation:pin .4s ease}
+.pop[hidden]{display:none}
+.popc{max-width:440px;background:var(--navy);color:#fff;border-radius:22px;padding:30px 24px 24px;text-align:center;box-shadow:0 20px 60px rgb(0 0 0/.4);border:2px solid #d62828;animation:pup .5s cubic-bezier(.2,.9,.3,1.2)}
+.pophat{width:64px;margin:-4px auto 10px;display:block}
+.popq{margin:0 0 14px;font-size:17px;line-height:1.5;color:#e4eaf4}
+.popc h2{margin:0 0 20px;font-size:24px;line-height:1.2;color:var(--yel)}
+.popc button{min-height:48px;padding:12px 26px;border:0;border-radius:14px;background:#d62828;color:#fff;font:inherit;font-weight:800;font-size:17px;cursor:pointer}
+.popstar{display:none;width:58px;margin:-4px auto 10px}
+.vn{display:none}
+.isny .pophat,.isny .popc .vx{display:none}
+.isny .popstar{display:block}
+.isny .popc .vn{display:block}
+.isny #popx span.vn{display:inline}
+.isny .popc{border-color:var(--yel)}
+.isny .popc button{background:var(--yel);color:#10213b}
+.ve,.popbook{display:none}
+.isex .pophat,.isex .popc .vx,.isex .popc .vn{display:none}
+.isex .popbook{display:block;width:62px;margin:-4px auto 10px}
+.isex .popc .ve{display:block}
+.isex #popx span.ve{display:inline}
+.isex .popc{border-color:var(--yel)}
+.isex .popc button{background:var(--yel);color:#10213b}
+.isex header .xmas.ex{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:0 0 14px;padding:8px 14px;border-radius:12px;background:var(--yel);color:#10213b;font-weight:700;width:fit-content;max-width:100%}
+.isex header .xmas.ex span{font-weight:400;color:#2b3a55}
+@keyframes pin{from{opacity:0}}
+@keyframes pup{from{opacity:0;transform:translateY(20px) scale(.94)}}
+.hl{position:relative;display:inline-block;font-style:normal}
+.hat{display:none;position:absolute;left:-.34em;top:-.82em;width:1.3em;transform:rotate(-14deg);pointer-events:none}
+@keyframes snow{from{background-position:0 0,0 0,0 0,0 0,0 0,0 0,0 0}to{background-position:-20px 320px,0px 400px,20px 360px,-20px 300px,0px 420px,20px 380px,0 0}}
+.isfest header{animation:snow 14s linear infinite}
+@keyframes wig{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(-2deg) translateY(-2px)}}
+.isxmas .hat{display:block;transform-origin:20% 90%;animation:wig 2.4s ease-in-out infinite}
+.isxmas header h1{margin-top:1em}
+header p{margin:0;color:#d4dceb;max-width:60ch}
+header .back{position:relative;z-index:3;display:inline-flex;align-items:center;min-height:44px;margin:-8px 0 10px;padding:6px 14px;border-radius:999px;background:rgb(255 255 255/.12);color:#fff;text-decoration:none;font-size:15px;font-weight:600}
+header .back:hover{background:rgb(255 255 255/.2)}
+header small{display:block;margin-top:10px;color:var(--yel);font-size:14px}
+</style>
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popt" hidden>
+  <div class="popc">
+    <svg class="pophat" viewBox="0 0 120 90" aria-hidden="true"><defs><linearGradient id="phr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e63946"/><stop offset=".6" stop-color="#b5121b"/><stop offset="1" stop-color="#6d0a12"/></linearGradient><linearGradient id="phw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dcd6cc"/></linearGradient><radialGradient id="php" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d4ccbd"/></radialGradient></defs><path d="M18 66C28 30 58 6 92 14c12 3 18 14 12 24-8-8-20-8-26 2-6 10-6 18-4 26z" fill="url(#phr)"/><path d="M40 32C55 20 74 15 89 18" stroke="#ff8a8a" stroke-opacity=".4" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="8" y="60" width="78" height="22" rx="11" fill="url(#phw)"/><path d="M16 66h62" stroke="#fff" stroke-opacity=".9" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/><circle cx="106" cy="40" r="11" fill="url(#php)"/></svg>
+    <svg viewBox="0 0 64 64" aria-hidden="true" class="popbook"><path d="M8 14c8-4 16-4 24 2v36c-8-6-16-6-24-2z" fill="#fff"/><path d="M56 14c-8-4-16-4-24 2v36c8-6 16-6 24-2z" fill="#fad00c"/></svg>
+    <svg viewBox="0 0 64 64" aria-hidden="true" class="popstar"><path d="M32 4l7 19 20 1-16 12 6 20-17-12-17 12 6-20L5 24l20-1z" fill="#fad00c"/></svg>
+    <div class="vx"><p class="popq">O Natal é, por excelência, a época da proximidade, do reencontro e da família. Que estes dias vos tragam paz, descanso e quem mais gostam por perto.</p>
+    <h2 id="popt">Feliz Natal a toda a família Lusíada!</h2></div>
+    <div class="vn"><p class="popq">Um novo ano é uma página em branco. Que 2027 seja escrito com conquistas, boas notas e momentos partilhados com quem faz o caminho connosco.</p>
+    <h2>Boas entradas e um feliz 2027 a toda a família Lusíada!</h2></div>
+    <div class="ve"><p class="popq">Chegou a época das frequências. Respira fundo, organiza o estudo e confia no trabalho que fizeste ao longo do semestre.</p>
+    <h2>Boa sorte nas frequências, família Lusíada!</h2></div>
+    <button type="button" id="popx"><span class="vx">Obrigado 🎄</span><span class="vn">Bora, 2027! 🎉</span><span class="ve">Vamos a isso! 💪</span></button>
+  </div>
+</div>
+<header><div class="in">
+<div class="xmas" role="note"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v2h-4z" fill="#e8c66a"/><circle cx="12" cy="14" r="8" fill="url(#ob)"/><defs><radialGradient id="ob" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff8f8f"/><stop offset=".5" stop-color="#c8102e"/><stop offset="1" stop-color="#6d0a12"/></radialGradient></defs><path d="M5 13c3 2 11 2 14 0" stroke="#e8c66a" stroke-width="1.2" fill="none"/></svg>Feliz Natal! <span>Boas Festas</span><button class="mus" type="button" data-tune="natal" data-l="♪ Música de Natal" aria-pressed="false">♪ Música de Natal</button></div><div class="xmas ny" role="note">Feliz Ano Novo! Bom 2027 🎉 <button class="mus" type="button" data-tune="ano" data-l="♪ Música de Ano Novo" aria-pressed="false">♪ Música de Ano Novo</button></div>
+<div class="xmas ex" role="note">Boa sorte nas frequências! 📚</div>
+<div class="cdbox" role="timer" aria-label="Contagem decrescente para 2027"><span class="cl" id="cdl">Faltam para 2027</span><div class="cdg"><div><b id="cdD">0</b><span>dias</span></div><div><b id="cdH">00</b><span>horas</span></div><div><b id="cdM">00</b><span>min</span></div><div><b id="cdS">00</b><span>seg</span></div></div></div>
+<h1><i class="hl">C<svg class="hat" viewBox="0 0 120 90" aria-hidden="true"><defs><linearGradient id="thr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e63946"/><stop offset=".6" stop-color="#b5121b"/><stop offset="1" stop-color="#6d0a12"/></linearGradient><linearGradient id="thw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dcd6cc"/></linearGradient><radialGradient id="thp" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d4ccbd"/></radialGradient></defs><path d="M18 66C28 30 58 6 92 14c12 3 18 14 12 24-8-8-20-8-26 2-6 10-6 18-4 26z" fill="url(#thr)"/><path d="M40 32C55 20 74 15 89 18" stroke="#ff8a8a" stroke-opacity=".4" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="8" y="60" width="78" height="22" rx="11" fill="url(#thw)"/><path d="M16 66h62" stroke="#fff" stroke-opacity=".9" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/><circle cx="106" cy="40" r="11" fill="url(#thp)"/></svg></i>alculadora de média</h1>
+<p>Escolhe os elementos de avaliação que a tua cadeira tem, escreve as notas e a média aparece na hora.</p>
+<small>Estudantes da Universidade Lusíada de Lisboa</small>
+</div></header>
+
+<style>
+main{max-width:760px;margin:-60px auto 0;padding:0 16px 40px;position:relative;z-index:1}
+.res{background:var(--card);border-radius:18px;padding:22px;box-shadow:0 6px 24px rgb(0 0 0/.12);display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:8px 22px;align-items:center}
+.big{font-size:clamp(56px,16vw,84px);font-weight:800;line-height:1;letter-spacing:-.02em}
+.big span{font-size:.35em;color:var(--soft);font-weight:600}
+.st{font-size:20px;font-weight:800}
+.st.ok{color:var(--ok)}.st.no{color:var(--no)}
+.det{color:var(--soft);font-size:15px}
+.bar{grid-column:1/-1;height:12px;border-radius:6px;background:var(--line);position:relative;overflow:hidden;margin-top:6px}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--yel);border-radius:6px;transition:width .3s}
+.bar b{position:absolute;top:0;bottom:0;left:47.5%;width:2px;background:var(--ink)}
+.need{grid-column:1/-1;background:color-mix(in srgb,var(--yel) 22%,transparent);border-radius:10px;padding:10px 14px;font-size:15px}
+.need:empty{display:none}
+</style>
+<main>
+<section class="res" aria-live="polite">
+  <div class="big" id="media">–<span> /20</span></div>
+  <div><div class="st" id="estado">Preenche as notas</div><div class="det" id="detalhe"></div></div>
+  <div class="bar" aria-hidden="true"><i id="fill" style="width:0"></i><b></b><b style="left:57.5%"></b></div>
+  <div class="need" id="falta"></div>
+</section>
+
+<style>
+h2{font-size:20px;margin:30px 0 4px}
+.sub{margin:0 0 14px;color:var(--soft);font-size:15px}
+.rows{display:grid;gap:10px}
+.el{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px 14px;align-items:center}
+.el.off{opacity:.6}
+.el h3{margin:0;font-size:16px;line-height:1.3;font-weight:600}
+.el .pc{font-size:13px;color:var(--soft)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;grid-column:1}
+.seg button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600}
+.tag{display:inline-block;background:var(--yel);color:#10213b;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:600}
+.el label{grid-column:2;grid-row:1/span 2;font-size:13px;color:var(--soft);display:grid;gap:4px}
+.el input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);font-size:18px;font-weight:600;text-align:center}
+.el input:disabled{background:transparent;border-style:dashed}
+@media(max-width:480px){.el{grid-template-columns:minmax(0,1fr) 92px}}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+.ghost{background:none;border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-height:44px;cursor:pointer}
+.soma{font-size:15px;color:var(--soft)}
+</style>
+<h2>Elementos de avaliação</h2>
+<p class="sub">Para cada elemento, escolhe o fator ou «Não se aplica», conforme a ficha da tua cadeira.</p>
+<div class="rows" id="rows"></div>
+<div class="acts">
+  <button class="ghost" id="clear" type="button">Limpar notas</button>
+  <span class="soma" id="soma"></span>
+</div>
+
+<style>
+.info{margin-top:30px;border-top:1px solid var(--line);padding-top:18px;color:var(--soft);font-size:15px}
+.info p{margin:0 0 8px;max-width:68ch}
+.info strong{color:var(--ink)}
+</style>
+<section class="info">
+  <p><strong>Como funciona:</strong> cada nota é multiplicada pelo fator do elemento, soma-se tudo e divide-se pela soma dos fatores. Com orais (3) e escrito (3), cada um vale 50%. Com escrito (3) e trabalhos (2), o escrito vale 60% e os trabalhos 40%. As notas são arredondadas: com 11,5 ou mais (fica 12) dispensas a frequência, e se não dispensares, vais à frequência, onde basta tirares 10 (9,5 arredonda) para passares à cadeira.</p>
+  <p><strong>Deixa vazia a nota que ainda não tens</strong> e a calculadora diz-te quanto precisas de tirar para dispensar a frequência (11,5).</p>
+  <p>Ferramenta feita por alunos, não é oficial. As regras de cada cadeira estão na ficha da unidade curricular e no regulamento da Lusíada. Confirma sempre lá.</p>
+</section>
+</main>
+
+<script>
+{
+const EL = [
+  {id:"orais", n:"Intervenções orais ao longo do semestre", f:3},
+  {id:"escrito", n:"Ponto escrito final ou equivalente aprovado pelo Conselho Pedagógico", f:3, obrig:true},
+  {id:"trab", n:"Trabalhos individuais ou de grupo", f:2},
+  {id:"conf", n:"Organização e participação em conferências e seminários, bem como visitas de estudo", f:1},
+  {id:"outros", n:"Outros elementos", f:1}
+];
+const KEY = "calc-media-lusiada-v3";
+let state = {on:{orais:true, escrito:true, trab:false, conf:false, outros:false}, v:{}};
+const $ = id => document.getElementById(id);
+const num = s => { const x = parseFloat(String(s ?? "").replace(",", ".")); return isFinite(x) ? x : null; };
+const fmt = x => x.toFixed(2).replace(".", ",");
+const pct = x => (Math.round(x * 10) / 10).toString().replace(".", ",") + "%";
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+function render(){
+  $("rows").innerHTML = EL.map(e => {
+    const on = e.obrig || state.on[e.id];
+    const seg = e.obrig
+      ? `<span class="tag">Obrigatório · Fator ${e.f}</span>`
+      : `<button type="button" data-t="${e.id}" data-on="1" aria-pressed="${on}">Fator ${e.f}</button><button type="button" data-t="${e.id}" data-on="0" aria-pressed="${!on}">Não se aplica</button>`;
+    return `<div class="el${on ? "" : " off"}">
+      <div><h3>${e.n}</h3><div class="pc" id="pc-${e.id}"></div></div>
+      <label>Nota (0–20)<input id="v-${e.id}" data-v="${e.id}" inputmode="decimal" placeholder="${on ? "–" : "N/A"}" value="${on ? (state.v[e.id] ?? "").replace(/[<>"&]/g,"") : ""}" ${on ? "" : "disabled"}></label>
+      <div class="seg">${seg}</div>
+    </div>`;
+  }).join("");
+  calc();
+}
+
+function calc(){
+  const act = EL.filter(e => e.obrig || state.on[e.id]);
+  const tw = act.reduce((a, e) => a + e.f, 0);
+  let acc = 0, known = 0, missW = 0, miss = 0, bad = false;
+  for (const e of EL){
+    const p = $("pc-" + e.id);
+    if (p) p.textContent = act.includes(e) ? `Vale ${pct(e.f / tw * 100)} da nota` : "Não conta para a média";
+  }
+  for (const e of act){
+    const v = num(state.v[e.id]);
+    if (v === null){ missW += e.f; miss++; }
+    else { if (v < 0 || v > 20) bad = true; acc += e.f * v; known += e.f; }
+  }
+  $("soma").textContent = `Soma dos fatores: ${tw}`;
+  const media = $("media"), est = $("estado"), det = $("detalhe"), falta = $("falta"), fill = $("fill");
+  falta.textContent = ""; est.className = "st";
+  if (bad){ media.innerHTML = '–<span> /20</span>'; est.textContent = "Há uma nota fora de 0–20"; est.classList.add("no"); det.textContent = ""; fill.style.width = "0"; return; }
+  if (miss === 0){
+    const m = acc / tw;
+    media.innerHTML = `${fmt(m)}<span> /20</span>`;
+    fill.style.width = `${Math.min(100, m / 20 * 100)}%`;
+    const disp = m >= 11.5, pos = m >= 9.5;
+    est.textContent = disp ? "Dispensas a frequência" : "Vais à frequência";
+    est.classList.add(disp ? "ok" : "no");
+    det.textContent = `Arredondado: ${Math.round(m)} valores`;
+    falta.textContent = disp
+      ? "Boa, dispensas a frequência! Já não precisas de ir à frequência. 🎉 Se quiseres subir a nota, ainda podes inscrever-te na melhoria de classificação, que é oral."
+      : `Não dispensas a frequência: para isso precisavas de 11,5 (arredonda para 12), faltaram-te ${fmt(11.5 - m)} valores. Agora basta tirares pelo menos 10 na frequência (9,5 já arredonda para 10) para ficares aprovado à cadeira.`;
+    return;
+  }
+  const parcial = known ? acc / known : 0;
+  media.innerHTML = known ? `${fmt(parcial)}<span> /20</span>` : '–<span> /20</span>';
+  fill.style.width = `${Math.min(100, parcial / 20 * 100)}%`;
+  est.textContent = known ? "Média do que já tens" : "Preenche as notas";
+  det.textContent = known ? `Só com os elementos já avaliados (${pct(known / tw * 100)} da nota)` : "";
+  if (!known) return;
+  const alvo = miss === 1 ? "no elemento que falta" : `em média nos ${miss} elementos que faltam`;
+  const n12 = (11.5 * tw - acc) / missW;
+  const freq = " Se não chegares lá, vais à frequência e basta tirares 10 nela (9,5 arredonda) para passares à cadeira.";
+  if (n12 <= 0) falta.textContent = `Boa! Já dispensas a frequência, mesmo com 0 ${alvo}. 🎉`;
+  else if (n12 <= 20) falta.textContent = `Para dispensar a frequência (11,5, que arredonda para 12), precisas de pelo menos ${fmt(n12)} ${alvo}.` + freq;
+  else falta.textContent = `Já não dá para dispensar a frequência: precisavas de ${fmt(n12)} ${alvo}. Vais à frequência e basta tirares 10 nela (9,5 arredonda) para passares à cadeira.`;
+}
+
+$("rows").addEventListener("click", ev => {
+  const b = ev.target.closest("[data-t]"); if (!b) return;
+  state.on[b.dataset.t] = b.dataset.on === "1";
+  render(); save();
+});
+$("rows").addEventListener("input", ev => {
+  const t = ev.target; if (!t.dataset.v) return;
+  state.v[t.dataset.v] = t.value;
+  calc(); save();
+});
+$("clear").addEventListener("click", () => { state.v = {}; render(); save(); });
+
+function start(d){
+  if (d && d.on && d.v) state = d;
+  else { try{ const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.on && s.v) state = s; }catch(e){} }
+  render();
+}
+window.claude?.hot?.snapshot?.(() => state);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+<script>
+{
+  let ctx = null, timer = null, cur = null;
+  const F = {g:392,a:440,C:523.25,D:587.33,E:659.25,F:698.46,G:783.99,A:880};
+  const T = {
+    natal: ["E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 E1 D1 D1 E1 D2 G2 E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 G1 G1 F1 D1 C4", .26],
+    ano: ["g1 C1.5 C.5 C1 E1 D1.5 C.5 D1 E.5 D.5 C1.5 C.5 E1 G1 A3 A1 G1.5 E.5 E1 C1 D1.5 C.5 D1 E.5 D.5 C1.5 a.5 a1 g1 C3", .42]
+  };
+  const notes = k => T[k][0].split(" ").map(x => [F[x[0]], parseFloat(x.slice(1))]);
+  function play(k){
+    const beat = T[k][1]; let t = ctx.currentTime + .05;
+    for (const [f, d] of notes(k)){
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "triangle"; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.05, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + d * beat * .95);
+      o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + d * beat);
+      t += d * beat;
+    }
+    timer = setTimeout(() => cur === k && play(k), (t - ctx.currentTime + 1.5) * 1000);
+  }
+  async function stop(){ clearTimeout(timer); cur = null; try{ await ctx?.close(); }catch(e){} ctx = null; document.querySelectorAll(".mus").forEach(b => { b.setAttribute("aria-pressed", "false"); b.textContent = b.dataset.l; }); }
+  document.querySelectorAll(".mus").forEach(b => b.addEventListener("click", async () => {
+    try{
+      const k = b.dataset.tune, was = cur === k;
+      await stop();
+      if (was) return;
+      ctx = new (window.AudioContext || window.webkitAudioContext)(); await ctx.resume();
+      cur = k; b.setAttribute("aria-pressed", "true"); b.textContent = "♪ Parar música"; play(k);
+    }catch(e){ b.remove(); }
+  }));
+}
+{
+  const pop = document.getElementById("pop");
+  const CL = document.documentElement.classList, KEYP = CL.contains("isex") ? "kit-freq" : CL.contains("isny") ? "kit-anonovo" : "kit-natal";
+  let seen = false; try{ seen = sessionStorage.getItem(KEYP) === "1"; }catch(e){}
+  if ((CL.contains("isfest") || CL.contains("isex")) && !seen){
+    pop.hidden = false;
+    const x = document.getElementById("popx");
+    const close = () => { pop.hidden = true; try{ sessionStorage.setItem(KEYP, "1"); }catch(e){} };
+    x.addEventListener("click", close);
+    pop.addEventListener("click", e => { if (e.target === pop) close(); });
+    addEventListener("keydown", e => { if (e.key === "Escape" && !pop.hidden) close(); });
+    setTimeout(() => x.focus(), 50);
+  }
+}
+</script>
+<style id="v3">
+:root{--navy:#0b1f3a;--navy2:#07152a;--yel:#d9b44a;--gold:linear-gradient(135deg,#f3dc93,#d4a838 55%,#b98a22);--bg:light-dark(#f6f7f9,#060f1f);--card:light-dark(#fff,#0c1b33);--line:light-dark(#e6e8ee,#1a2d4d);--ink:light-dark(#0b1a30,#eef2f9);--sh:0 1px 1px rgb(11 26 48/.04),0 10px 30px rgb(11 26 48/.07)}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,.big,.out .n,.popc h2{font-family:"Playfair Display",Georgia,serif;letter-spacing:-.01em}
+header{background:radial-gradient(700px 340px at 90% -10%,rgb(217 180 74/.16),transparent 62%),radial-gradient(600px 420px at -10% 120%,rgb(52 96 170/.28),transparent 60%),linear-gradient(165deg,#0f2a52,var(--navy2) 70%);padding-top:44px}
+header::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgb(217 180 74/.05) 1px,transparent 1px),linear-gradient(90deg,rgb(217 180 74/.05) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
+.isfest header{background-color:var(--navy2)}
+header .in{position:relative;z-index:1}
+header h1{font-size:clamp(38px,8vw,60px);font-weight:700;line-height:1.02}
+header p{color:#b9c5d9}
+header small{color:#e3c46a;font-family:"Playfair Display",serif;font-style:italic;font-size:15px}
+.res,.cad,.el,.row{box-shadow:var(--sh)}
+.res,.cad{border-radius:24px;border:1px solid var(--line)}
+.el{border-radius:18px}
+.big{font-weight:700}
+.st{font-family:"Playfair Display",serif;font-size:22px}
+.bar i{background:var(--gold)}
+.need{background:color-mix(in srgb,#d9b44a 16%,transparent);border:1px solid color-mix(in srgb,#d9b44a 35%,transparent);border-radius:14px}
+.seg button[aria-pressed=true],.step button,.add,.day button[aria-pressed=true]{background:var(--navy);border-color:var(--navy)}
+.tag{background:var(--gold);color:#1a1305}
+.add{border-radius:999px;padding:12px 22px}
+.ghost{border-radius:999px}
+.stats div{border-radius:14px}
+.out .n{font-weight:700}
+h2{font-weight:600}
+.popc{background:linear-gradient(160deg,#123462,var(--navy2));border-radius:26px}
+.info strong{font-family:"Playfair Display",serif;font-size:16px}
+</style>
+<style id="festive2">
+.hat{width:1.45em;top:-.9em;left:-.42em;filter:drop-shadow(0 4px 6px rgb(0 0 0/.35))}
+.pophat{width:78px!important}
+.isxmas header .xmas:not(.ny):not(.ex),.isny header .xmas.ny,.isex header .xmas.ex{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:10px 12px 10px 16px;border-radius:999px;background:linear-gradient(135deg,rgb(120 10 24/.55),rgb(60 6 14/.55));border:1px solid rgb(232 198 106/.45);box-shadow:0 10px 30px rgb(0 0 0/.25),inset 0 1px 0 rgb(255 255 255/.08);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#f6e7c1;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;font-size:17px;width:fit-content;max-width:100%}
+.isny header .xmas.ny,.isex header .xmas.ex{background:linear-gradient(135deg,rgb(217 180 74/.22),rgb(217 180 74/.08));color:#f6e7c1}
+header .xmas span{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-style:normal;font-weight:400;font-size:14.5px;color:#e8d8b4!important}
+.orn{width:22px;height:22px;flex:none}
+.mus{margin-left:auto;border:1px solid rgb(232 198 106/.6)!important;background:transparent!important;color:#f3dc93!important;border-radius:999px;padding:6px 14px;min-height:38px;font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-style:normal;font-size:13px;font-weight:700;letter-spacing:.02em;transition:background .2s}
+.mus:hover{background:rgb(232 198 106/.12)!important}
+.mus[aria-pressed=true]{background:var(--gold,#d9b44a)!important;color:#1a1305!important}
+@media(max-width:600px){.isxmas header .xmas:not(.ny):not(.ex),.isny header .xmas.ny,.isex header .xmas.ex{border-radius:20px}}
+</style>
+<style id="cd">
+.cdbox{display:none}
+.isny .cdbox{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 22px;color:#f6e7c1}
+.cdbox .cl{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:17px}
+.cdg{display:flex;gap:8px}
+.cdg div{min-width:62px;padding:8px 6px 6px;border-radius:14px;background:rgb(255 255 255/.07);border:1px solid rgb(217 180 74/.35);text-align:center}
+.cdg b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:28px;line-height:1;font-weight:700;background:linear-gradient(135deg,#f3dc93,#d4a838 55%,#b98a22);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.cdg span{font-size:11px;color:#c9d4e6}
+@media(max-width:420px){.cdg div{min-width:54px}.cdg b{font-size:24px}}
+</style>
+<script>
+{
+  const T = new Date(2027, 0, 1, 0, 0, 0), $c = id => document.getElementById(id), p = n => String(n).padStart(2, "0");
+  function tick(){
+    if (!document.documentElement.classList.contains("isny")) return;
+    const ms = T - Date.now();
+    if (ms <= 0){ $c("cdl").textContent = "Já é 2027! Feliz Ano Novo 🎉"; document.querySelector(".cdg").style.display = "none"; return; }
+    const s = Math.floor(ms / 1000);
+    $c("cdD").textContent = Math.floor(s / 86400); $c("cdH").textContent = p(Math.floor(s % 86400 / 3600)); $c("cdM").textContent = p(Math.floor(s % 3600 / 60)); $c("cdS").textContent = p(s % 60);
+    setTimeout(tick, 1000 - Date.now() % 1000 + 5);
+  }
+  tick();
+}
+</script>
+<style id="freq">
+/* ===== Época de frequências (classe .isex, 4 jan – 6 fev) ===== */
+.fxpaper,.cap,.fsheet,.pomo-btn{display:none}
+.isex header{position:relative;overflow:hidden}
+.isex .fxpaper{display:block;position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+   linear-gradient(90deg,transparent 0 calc(5% - 1px),rgb(229 72 77/.38) calc(5% - 1px) calc(5% + 1px),transparent calc(5% + 1px)),
+   repeating-linear-gradient(180deg,transparent 0 35px,rgb(160 190 240/.075) 35px 36px);
+  -webkit-mask:linear-gradient(180deg,#000 55%,transparent);mask:linear-gradient(180deg,#000 55%,transparent)}
+.isex header .in{position:relative;z-index:1}
+.fxpaper span{position:absolute;bottom:-60px;font-family:"Playfair Display",Georgia,serif;color:#e3c46a;opacity:0;animation:fqfloat linear infinite}
+@keyframes fqfloat{0%{transform:translateY(0) rotate(-8deg);opacity:0}12%{opacity:.16}85%{opacity:.12}100%{transform:translateY(-760px) rotate(10deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.fxpaper span{display:none}}
+/* capelo no K */
+.isex .hat{display:none!important}
+.isex .cap{display:block;position:absolute;left:-.16em;top:-.6em;width:1.15em;pointer-events:none;filter:drop-shadow(0 4px 6px rgb(0 0 0/.4));transform:rotate(-12deg)}
+.isex .cap .tas{transform-origin:96px 30px;animation:tas 2.6s ease-in-out infinite}
+@keyframes tas{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(9deg)}}
+.isex header h1{margin-top:.9em}
+/* cartão da época */
+.isex header .xmas.ex{display:block;max-width:600px;width:auto;margin:0 0 20px;padding:18px 20px 16px;border-radius:22px;
+  background:linear-gradient(160deg,rgb(255 255 255/.09),rgb(255 255 255/.03));border:1px solid rgb(217 180 74/.45);
+  box-shadow:0 18px 40px rgb(0 0 0/.3),inset 0 1px 0 rgb(255 255 255/.08);color:#f6e7c1;font-style:normal}
+.fq-top{display:flex;align-items:flex-start;gap:14px}
+.fq-ic{flex:0 0 46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#f3dc93,#d4a838 55%,#b98a22)}
+.fq-ic svg{width:28px;height:28px}
+header .xmas.ex .fq-tag{display:block;font:700 11px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;font-size:11px!important;font-weight:700!important;color:#e3c46a!important;margin-bottom:3px}
+header .xmas.ex .fq-tt{display:block;font:italic 600 22px/1.2 "Playfair Display",Georgia,serif!important;color:#fff!important;font-size:22px!important;font-style:italic!important;font-weight:600!important}
+.isex header .xmas.ex .fq-sub{display:block;font:400 14.5px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;color:#d8c9a6!important;margin-top:2px}
+.fq-bar{position:relative;height:8px;border-radius:99px;background:rgb(255 255 255/.1);margin:16px 0 7px;overflow:hidden}
+.fq-bar i{position:absolute;inset:0 auto 0 0;border-radius:inherit;background:linear-gradient(90deg,#b98a22,#f3dc93);box-shadow:0 0 12px rgb(243 220 147/.5);transition:width .8s}
+.fq-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 12.5px/1.3 "Plus Jakarta Sans",system-ui,sans-serif;color:#c9d4e6}
+.fq-tip{margin:12px 0 0!important;padding:10px 12px;border-radius:12px;background:rgb(7 21 42/.55);border-left:3px solid #e5484d;font:400 14px/1.45 "Plus Jakarta Sans",system-ui,sans-serif!important;color:#e6ecf6!important;max-width:none!important}
+.fq-tip b{color:#e3c46a}
+.fq-alert{margin:10px 0 0!important;padding:9px 12px;border-radius:12px;background:rgb(229 72 77/.16);border:1px solid rgb(229 72 77/.45);font:600 13.5px/1.4 "Plus Jakarta Sans",system-ui,sans-serif!important;color:#ffd9da!important;max-width:none!important}
+.fq-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.fq-act button{min-height:40px;padding:0 16px;border-radius:999px;font:700 14px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;border:1px solid rgb(217 180 74/.6);background:transparent;color:#f3dc93}
+.fq-act button.pri{border:0;background:linear-gradient(135deg,#f3dc93,#d4a838 55%,#b98a22);color:#1a1305}
+/* modo foco */
+.pomo{position:fixed;left:16px;bottom:16px;z-index:45;width:250px;padding:16px;border-radius:22px;background:#0b1f3a;color:#fff;border:1px solid rgb(217 180 74/.5);box-shadow:0 20px 50px rgb(0 0 0/.45);font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.pomo[hidden]{display:none}
+.pomo-h{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;color:#e3c46a}
+.pomo-h button{border:0;background:none;color:#c9d4e6;font-size:20px;cursor:pointer;min-width:32px;min-height:32px}
+.pomo-r{position:relative;width:150px;height:150px;margin:8px auto}
+.pomo-r svg{width:100%;height:100%;transform:rotate(-90deg)}
+.pomo-r .t{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.pomo-r b{font:700 34px "Playfair Display",Georgia,serif;font-variant-numeric:tabular-nums}
+.pomo-r small{color:#c9d4e6;font-size:12.5px}
+.pomo-c{display:flex;gap:8px}
+.pomo-c button{flex:1;min-height:40px;border-radius:999px;font-weight:700;cursor:pointer;border:1px solid rgb(217 180 74/.6);background:transparent;color:#f3dc93}
+.pomo-c button.pri{border:0;background:linear-gradient(135deg,#f3dc93,#d4a838 55%,#b98a22);color:#1a1305}
+.pomo-n{margin:10px 0 0;text-align:center;font-size:12.5px;color:#c9d4e6}
+/* pop-up como folha de frequência */
+.isex .popc{position:relative!important;background:#fbf8f1!important;color:#1d2a44!important;border:0!important;
+  background-image:linear-gradient(90deg,transparent 0 33px,rgb(229 72 77/.55) 33px 35px,transparent 35px),repeating-linear-gradient(180deg,transparent 0 27px,rgb(70 110 180/.16) 27px 28px)!important;
+  box-shadow:0 30px 70px rgb(0 0 0/.5)!important;padding-left:52px!important;text-align:left!important;overflow:visible!important}
+.isex .popbook{display:none!important}
+.isex .fsheet{display:block;margin:0 0 14px}
+.fs-h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:8px;border-bottom:2px solid #0b1f3a;font:700 10.5px/1.3 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#0b1f3a}
+.fs-f{display:grid;gap:4px;margin-top:10px;font:400 13px "Plus Jakarta Sans",system-ui,sans-serif;color:#5b6475}
+.fs-f i{font:italic 600 16px "Playfair Display",Georgia,serif;color:#1c3f8f}
+.fs-stamp{position:absolute;right:-14px;top:-20px;width:92px;height:92px;border-radius:50%;border:3px solid #d7263d;color:#d7263d;display:grid;place-content:center;text-align:center;transform:rotate(12deg);background:rgb(255 255 255/.7);box-shadow:0 0 0 4px rgb(215 38 61/.12);animation:stamp .6s .5s cubic-bezier(.2,1.6,.4,1) both}
+.fs-stamp b{font:italic 700 38px/1 "Playfair Display",Georgia,serif}
+.fs-stamp small{font:700 10px "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+@keyframes stamp{from{transform:rotate(12deg) scale(2.2);opacity:0}to{transform:rotate(12deg) scale(1);opacity:1}}
+.isex .popc h2{color:#0b1f3a!important;font-family:"Playfair Display",Georgia,serif!important}
+.isex .popc .popq{color:#2b3a55!important;font-style:normal!important}
+.isex .popc button#popx{background:linear-gradient(135deg,#f3dc93,#d4a838 55%,#b98a22)!important;color:#1a1305!important;border:0!important}
+@media(max-width:520px){.fs-stamp{width:76px;height:76px;right:-8px;top:-26px}.fs-stamp b{font-size:30px}.pomo{left:12px;right:12px;width:auto}}
+</style>
+<script>
+{
+  const CL = document.documentElement.classList;
+  const D0 = new Date(2027,0,4), S2 = new Date(2027,1,10), MEL = new Date(2027,0,9);
+  const TIPS = [
+    "Estuda em blocos de 25 minutos com 5 de pausa. O modo foco aqui ao lado faz a contagem por ti.",
+    "Começa pela matéria que te parece mais difícil, enquanto a cabeça está fresca.",
+    "Resume cada capítulo numa página. Se não cabe, ainda não está claro.",
+    "Explica a matéria em voz alta, como se a ensinasses a um colega.",
+    "Resolve provas de anos anteriores com o relógio a contar.",
+    "Dorme bem na véspera: é durante o sono que a memória arruma o que estudaste.",
+    "Faz pausas a sério: água, uma volta curta e o telemóvel longe.",
+    "Confirma na véspera a sala, a hora e o material que podes levar.",
+    "Lê o enunciado todo antes de começar a escrever.",
+    "Reparte o tempo da prova pelas perguntas, de acordo com a cotação.",
+    "Revê primeiro as tuas notas das aulas, depois os manuais.",
+    "Tens dúvidas? Pergunta no grupo do teu curso: alguém já passou por isso."
+  ];
+  const day = 864e5, now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const n = Math.max(1, Math.floor((today - D0) / day) + 1), tot = Math.round((S2 - D0) / day);
+  const left = Math.max(0, Math.round((S2 - today) / day));
+  const cap = '<svg viewBox="0 0 120 80" aria-hidden="true"><defs><linearGradient id="cpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a3550"/><stop offset="1" stop-color="#05080f"/></linearGradient><linearGradient id="cpo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3dc93"/><stop offset=".6" stop-color="#d4a838"/><stop offset="1" stop-color="#b98a22"/></linearGradient></defs><path d="M30 34v18c0 8 14 13 30 13s30-5 30-13V34z" fill="url(#cpg)"/><path d="M60 8L4 30l56 22 56-22z" fill="url(#cpg)" stroke="#3b4a6b" stroke-width="1.5"/><path d="M60 14L18 30" stroke="#fff" stroke-opacity=".12" stroke-width="3"/><circle cx="60" cy="30" r="4" fill="url(#cpo)"/><g class="tas"><path d="M60 30C80 30 96 30 96 30v26" stroke="url(#cpo)" stroke-width="3" fill="none"/><path d="M91 54h10l2 16H89z" fill="url(#cpo)"/></g></svg>';
+
+  /* capelo */
+  document.querySelectorAll(".hl").forEach(h => { const s = document.createElement("span"); s.className = "cap"; s.innerHTML = cap; h.appendChild(s); });
+  /* fundo de folha + símbolos */
+  const hd = document.querySelector("header");
+  if (hd){
+    const fx = document.createElement("div"); fx.className = "fxpaper"; fx.setAttribute("aria-hidden","true");
+    const G = ["§","✎","20","∑","A+","⚖","✓","π","§","✎","19","★"];
+    G.forEach((g,i) => { const s = document.createElement("span"); s.textContent = g; s.style.left = (6 + i*8 + (i%3)*2) + "%"; s.style.fontSize = (18 + (i*7)%22) + "px"; s.style.animationDuration = (16 + (i*5)%12) + "s"; s.style.animationDelay = (-i*2.3) + "s"; fx.appendChild(s); });
+    hd.prepend(fx);
+  }
+  /* cartão da época */
+  const ex = document.querySelector("header .xmas.ex");
+  if (ex){
+    const mel = today < MEL ? '<p class="fq-alert">Dispensaste a alguma cadeira? A inscrição na melhoria é até 8 de janeiro.</p>' : "";
+    ex.innerHTML = '<div class="fq-top"><span class="fq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1305" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h11l5 5v11H4z"/><path d="M15 4v5h5"/><path d="M8 13h8M8 17h5"/></svg></span><div><span class="fq-tag">Época de frequências · 1.º semestre</span><span class="fq-tt">Boa sorte nas frequências!</span><span class="fq-sub">Estudo, foco e confiança, família Lusíada.</span></div></div>'
+      + '<div class="fq-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + tot + '" aria-valuenow="' + Math.min(n,tot) + '"><i style="width:' + Math.min(100, n / tot * 100).toFixed(1) + '%"></i></div>'
+      + '<div class="fq-meta"><span>Dia ' + n + ' da época</span><span>' + (left ? "Faltam " + left + " dias para o 2.º semestre (10 fev)" : "Começa hoje o 2.º semestre") + '</span></div>'
+      + '<p class="fq-tip"><b>Dica do dia:</b> ' + TIPS[(n - 1) % TIPS.length] + '</p>' + mel
+      + '<div class="fq-act"><button type="button" class="pri" id="fqFocus">⏱ Modo foco</button></div>';
+  }
+  /* folha de frequência no pop-up */
+  const pc = document.querySelector("#pop .popc");
+  if (pc){
+    const fs = document.createElement("div"); fs.className = "fsheet"; fs.setAttribute("aria-hidden","true");
+    fs.innerHTML = '<div class="fs-h"><span>Universidade Lusíada de Lisboa</span><span>Folha de frequência</span></div><div class="fs-f"><span>Nome: <i>Família Lusíada</i></span><span>Época: <i>Frequências do 1.º semestre</i></span></div><div class="fs-stamp"><b>20</b><small>valores</small></div>';
+    pc.prepend(fs);
+  }
+  /* modo foco (pomodoro 25/5) */
+  const P = document.createElement("div"); P.className = "pomo"; P.hidden = true; P.setAttribute("role","dialog"); P.setAttribute("aria-label","Modo foco");
+  P.innerHTML = '<div class="pomo-h"><span>⏱ Modo foco</span><button type="button" aria-label="Fechar" id="pmX">×</button></div><div class="pomo-r"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" stroke="rgb(255 255 255/.1)" stroke-width="7" fill="none"/><circle id="pmRing" cx="50" cy="50" r="44" stroke="#e3c46a" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><div class="t"><b id="pmT">25:00</b><small id="pmM">Estudo</small></div></div><div class="pomo-c"><button type="button" class="pri" id="pmGo">Começar</button><button type="button" id="pmR">Reiniciar</button></div><p class="pomo-n" id="pmN">25 min de estudo, 5 de pausa.</p>';
+  document.body.appendChild(P);
+  const $p = id => document.getElementById(id);
+  const LEN = {e:25*60e3, p:5*60e3};
+  let mode = "e", end = 0, rem = LEN.e, timer = 0, done = 0, ac;
+  const beep = () => { try{ ac = ac || new (window.AudioContext||window.webkitAudioContext)(); [0,.25,.5].forEach((d,i) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + d; o.frequency.value = [660,880,990][i]; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.08,t+.02); g.gain.exponentialRampToValueAtTime(.001,t+.35); o.connect(g).connect(ac.destination); o.start(t); o.stop(t+.4); }); }catch(e){} };
+  const draw = () => { const s = Math.ceil(rem/1000); $p("pmT").textContent = String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0"); $p("pmM").textContent = mode === "e" ? "Estudo" : "Pausa"; $p("pmRing").style.stroke = mode === "e" ? "#e3c46a" : "#4ade80"; $p("pmRing").style.strokeDashoffset = (276.5 * (1 - rem/LEN[mode])).toFixed(1); };
+  const tick = () => { rem = Math.max(0, end - Date.now()); if (!rem){ beep(); if (mode === "e"){ done++; $p("pmN").textContent = "Blocos concluídos: " + done + ". Faz uma pausa."; } else $p("pmN").textContent = "Blocos concluídos: " + done + ". De volta ao estudo!"; mode = mode === "e" ? "p" : "e"; rem = LEN[mode]; end = Date.now() + rem; } draw(); };
+  const stop = () => { clearInterval(timer); timer = 0; $p("pmGo").textContent = "Continuar"; };
+  $p("pmGo").onclick = () => { if (timer){ stop(); return; } try{ ac = ac || new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} end = Date.now() + rem; timer = setInterval(tick, 250); $p("pmGo").textContent = "Pausar"; };
+  $p("pmR").onclick = () => { stop(); mode = "e"; rem = LEN.e; $p("pmGo").textContent = "Começar"; draw(); };
+  $p("pmX").onclick = () => { P.hidden = true; };
+  document.addEventListener("click", e => { if (e.target.closest("#fqFocus")){ P.hidden = !P.hidden; } });
+  draw();
+}
+</script>
+</body>
+</html>

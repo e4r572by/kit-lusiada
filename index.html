@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit do Estudante Lusíada</title>
+<meta name="claude:search" content="Página de entrada para estudantes universitários, com tudo num só sítio: botões grandes para a calculadora de média e o contador de faltas, um botão para entrar na comunidade de WhatsApp, a lista dos grupos com ligação direta a cada um da comunidade de WhatsApp com o que se fala em cada um, as datas das orais do 1.º semestre por curso e ano, um dicionário do caloiro com os termos académicos, o calendário escolar com a próxima data em destaque, os contactos da universidade para copiar, e as regras da comunidade. Funciona como um portal ou kit do estudante. Página azul-marinho e amarela com menu fixo, destaque inicial com a próxima data e cartões, pensada para telemóvel, com decoração de Natal e depois de Ano Novo nas festas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#143665;--bg:light-dark(#f3f1ec,#0c1d36);--card:light-dark(#fff,#132a4d);--ink:light-dark(#10213b,#eef2f8);--soft:light-dark(#5b6678,#a9b6c9);--line:light-dark(#dcd8cf,#24406b);--yel:#fad00c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>{const d=new Date(),c=document.documentElement.classList;if(d<new Date(2026,11,26))c.add("isxmas","isfest");else if(d<new Date(2027,0,4))c.add("isny","isfest");else if(d<new Date(2027,1,7))c.add("isex")}</script>
+</head>
+<body>
+
+<style>
+header{background:var(--navy);color:#fff;padding:32px 16px 40px}
+header .join{margin-top:20px}
+header .in{max-width:860px;margin:0 auto}
+header h1{font-size:clamp(34px,8vw,52px);line-height:1.05;margin:0 0 10px;font-weight:800}
+header h1 span{color:var(--yel);white-space:nowrap}
+header{position:relative;overflow:hidden}
+header .xmas{display:none}
+.isfest header{background:radial-gradient(circle at 8% 20%,rgb(255 255 255/.5) 0 2px,transparent 3px),radial-gradient(circle at 22% 70%,rgb(255 255 255/.35) 0 2px,transparent 3px),radial-gradient(circle at 46% 12%,rgb(255 255 255/.4) 0 1.5px,transparent 2.5px),radial-gradient(circle at 63% 55%,rgb(255 255 255/.3) 0 2px,transparent 3px),radial-gradient(circle at 81% 25%,rgb(255 255 255/.5) 0 2.5px,transparent 3.5px),radial-gradient(circle at 92% 75%,rgb(255 255 255/.35) 0 2px,transparent 3px),radial-gradient(circle at 35% 88%,rgb(255 255 255/.3) 0 1.5px,transparent 2.5px),var(--navy);background-size:240px 160px,300px 200px,220px 180px,280px 150px,260px 210px,320px 190px,200px 170px,auto}
+.isxmas header .xmas:not(.ny):not(.ex),.isny header .xmas.ny{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 18px;padding:10px 16px;border-radius:14px;background:#d62828;color:#fff;font-weight:700;width:fit-content;max-width:100%}
+.isny header .xmas.ny{background:var(--yel);color:#10213b}
+.isny header .xmas.ny span{color:#2b3a55}
+.isfest header .xmas span{font-weight:400;color:#ffe3e3}
+.mus{margin-left:auto;border:1px solid rgb(255 255 255/.5);background:rgb(255 255 255/.12);color:#fff;border-radius:999px;padding:6px 14px;min-height:40px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.mus[aria-pressed=true]{background:#fff;color:#d62828}
+.ny .mus{border-color:rgb(16 33 59/.4);background:rgb(16 33 59/.08);color:#10213b}
+.ny .mus[aria-pressed=true]{background:#10213b;color:var(--yel)}
+.pop{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgb(8 20 40/.72);animation:pin .4s ease}
+.pop[hidden]{display:none}
+.popc{max-width:440px;background:var(--navy);color:#fff;border-radius:22px;padding:30px 24px 24px;text-align:center;box-shadow:0 20px 60px rgb(0 0 0/.4);border:2px solid #d62828;animation:pup .5s cubic-bezier(.2,.9,.3,1.2)}
+.pophat{width:64px;margin:-4px auto 10px;display:block}
+.popq{margin:0 0 14px;font-size:17px;line-height:1.5;color:#e4eaf4}
+.popc h2{margin:0 0 20px;font-size:24px;line-height:1.2;color:var(--yel)}
+.popc button{min-height:48px;padding:12px 26px;border:0;border-radius:14px;background:#d62828;color:#fff;font:inherit;font-weight:800;font-size:17px;cursor:pointer}
+.popstar{display:none;width:58px;margin:-4px auto 10px}
+.vn{display:none}
+.isny .pophat,.isny .popc .vx{display:none}
+.isny .popstar{display:block}
+.isny .popc .vn{display:block}
+.isny #popx span.vn{display:inline}
+.isny .popc{border-color:var(--yel)}
+.isny .popc button{background:var(--yel);color:#10213b}
+.ve,.popbook{display:none}
+.isex .pophat,.isex .popc .vx,.isex .popc .vn{display:none}
+.isex .popbook{display:block;width:62px;margin:-4px auto 10px}
+.isex .popc .ve{display:block}
+.isex #popx span.ve{display:inline}
+.isex .popc{border-color:var(--yel)}
+.isex .popc button{background:var(--yel);color:#10213b}
+.isex header .xmas.ex{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:0 0 14px;padding:8px 14px;border-radius:12px;background:var(--yel);color:#10213b;font-weight:700;width:fit-content;max-width:100%}
+.isex header .xmas.ex span{font-weight:400;color:#2b3a55}
+.reqc{text-align:left;display:grid;gap:12px}
+.reqc h2{margin:0;color:var(--yel);font-size:24px}
+.reqs{margin:0;color:#d4dceb}
+.reqc label{display:grid;gap:4px;font-size:13px;color:#d4dceb}
+.reqc input,.reqc select{min-height:46px;border:0;border-radius:10px;padding:0 12px;font:inherit;font-size:16px;color:#10213b;background:#fff}
+.rq2{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:10px}
+.rqp{margin:0;padding:12px;border-radius:10px;background:rgb(255 255 255/.08);color:#fff;font-size:15px;line-height:1.45}
+.rqb{display:flex;flex-wrap:wrap;gap:10px}
+.rqb a{flex:1;display:inline-flex;justify-content:center;align-items:center;min-height:48px;border-radius:12px;background:var(--yel);color:#10213b;font-weight:800;text-decoration:none}
+.rqb.off a{opacity:.45;pointer-events:none}
+.rqx{justify-self:center;background:none!important;color:#d4dceb!important;border:0;font:inherit;min-height:40px;cursor:pointer}
+@keyframes pin{from{opacity:0}}
+@keyframes pup{from{opacity:0;transform:translateY(20px) scale(.94)}}
+.hl{position:relative;display:inline-block;font-style:normal}
+.hat{display:none;position:absolute;left:-.34em;top:-.82em;width:1.3em;transform:rotate(-14deg);pointer-events:none}
+@keyframes snow{from{background-position:0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0}to{background-position:-20px 320px,0px 400px,20px 360px,-20px 300px,0px 420px,20px 380px,-20px 340px,0 0}}
+.isfest header{animation:snow 14s linear infinite}
+@keyframes wig{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(-2deg) translateY(-2px)}}
+.isxmas .hat{display:block;transform-origin:20% 90%;animation:wig 2.4s ease-in-out infinite}
+.isxmas header h1{margin-top:1em}
+header p{margin:0;color:#d4dceb;max-width:56ch;font-size:17px}
+</style>
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popt" hidden>
+  <div class="popc">
+    <svg class="pophat" viewBox="0 0 120 90" aria-hidden="true"><defs><linearGradient id="phr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e63946"/><stop offset=".6" stop-color="#b5121b"/><stop offset="1" stop-color="#6d0a12"/></linearGradient><linearGradient id="phw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dcd6cc"/></linearGradient><radialGradient id="php" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d4ccbd"/></radialGradient></defs><path d="M18 66C28 30 58 6 92 14c12 3 18 14 12 24-8-8-20-8-26 2-6 10-6 18-4 26z" fill="url(#phr)"/><path d="M40 32C55 20 74 15 89 18" stroke="#ff8a8a" stroke-opacity=".4" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="8" y="60" width="78" height="22" rx="11" fill="url(#phw)"/><path d="M16 66h62" stroke="#fff" stroke-opacity=".9" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/><circle cx="106" cy="40" r="11" fill="url(#php)"/></svg>
+    <svg viewBox="0 0 64 64" aria-hidden="true" class="popbook"><path d="M8 14c8-4 16-4 24 2v36c-8-6-16-6-24-2z" fill="#fff"/><path d="M56 14c-8-4-16-4-24 2v36c8-6 16-6 24-2z" fill="#fad00c"/></svg>
+    <svg viewBox="0 0 64 64" aria-hidden="true" class="popstar"><path d="M32 4l7 19 20 1-16 12 6 20-17-12-17 12 6-20L5 24l20-1z" fill="#fad00c"/></svg>
+    <div class="vx"><p class="popq">O Natal é, por excelência, a época da proximidade, do reencontro e da família. Que estes dias vos tragam paz, descanso e quem mais gostam por perto.</p>
+    <h2 id="popt">Feliz Natal a toda a família Lusíada!</h2></div>
+    <div class="vn"><p class="popq">Um novo ano é uma página em branco. Que 2027 seja escrito com conquistas, boas notas e momentos partilhados com quem faz o caminho connosco.</p>
+    <h2>Boas entradas e um feliz 2027 a toda a família Lusíada!</h2></div>
+    <div class="ve"><p class="popq">Chegou a época das frequências. Respira fundo, organiza o estudo e confia no trabalho que fizeste ao longo do semestre.</p>
+    <h2>Boa sorte nas frequências, família Lusíada!</h2></div>
+    <button type="button" id="popx"><span class="vx">Obrigado 🎄</span><span class="vn">Bora, 2027! 🎉</span><span class="ve">Vamos a isso! 💪</span></button>
+  </div>
+</div>
+<div class="pop" id="req" role="dialog" aria-modal="true" aria-labelledby="reqt" hidden>
+  <form class="popc reqc" id="reqf">
+    <h2 id="reqt">Pedir acesso</h2>
+    <p class="reqs" id="reqs"></p>
+    <label>O teu nome<input id="rq-nome" autocomplete="name" placeholder="Nome e apelido"></label>
+    <div class="rq2">
+      <label>Curso<input id="rq-curso" placeholder="Ex.: Direito"></label>
+      <label id="rq-anol">Ano<select id="rq-ano"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+    </div>
+    <p class="rqp" id="rqp"></p>
+    <div class="rqb"><a id="rq-t" target="_blank" rel="noopener">Enviar ao Tomás</a><a id="rq-i" target="_blank" rel="noopener">Enviar ao Igor</a></div>
+    <button type="button" class="rqx" id="rqx">Cancelar</button>
+  </form>
+</div>
+<nav class="top" aria-label="Secções">
+  <a class="brand" href="#inicio"><span class="mk">K</span><span>Kit do Estudante</span></a>
+  <div class="links"><a href="#grupos">Grupos</a><a href="#ferramentas">Ferramentas</a><a href="#orais">Orais</a><a href="#calendario">Calendário</a><a href="#contactos">Contactos</a></div>
+</nav>
+<header id="inicio"><div class="in">
+<div class="xmas" role="note"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v2h-4z" fill="#e8c66a"/><circle cx="12" cy="14" r="8" fill="url(#ob)"/><defs><radialGradient id="ob" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff8f8f"/><stop offset=".5" stop-color="#c8102e"/><stop offset="1" stop-color="#6d0a12"/></radialGradient></defs><path d="M5 13c3 2 11 2 14 0" stroke="#e8c66a" stroke-width="1.2" fill="none"/></svg>Feliz Natal! <span>Boas Festas para toda a família Lusíada.</span><button class="mus" type="button" data-tune="natal" data-l="♪ Música de Natal" aria-pressed="false">♪ Música de Natal</button></div>
+<div class="xmas ny" role="note">Feliz Ano Novo! <span>Que 2027 traga boas notas a toda a família Lusíada.</span><button class="mus" type="button" data-tune="ano" data-l="♪ Música de Ano Novo" aria-pressed="false">♪ Música de Ano Novo</button></div>
+<div class="xmas ex" role="note">Boa sorte nas frequências! <span>Estudo, foco e confiança, família Lusíada.</span></div>
+<div class="cdbox" role="timer" aria-label="Contagem decrescente para 2027"><span class="cl" id="cdl">Faltam para 2027</span><div class="cdg"><div><b id="cdD">0</b><span>dias</span></div><div><b id="cdH">00</b><span>horas</span></div><div><b id="cdM">00</b><span>min</span></div><div><b id="cdS">00</b><span>seg</span></div></div></div>
+<h1><i class="hl">K<svg class="hat" viewBox="0 0 120 90" aria-hidden="true"><defs><linearGradient id="thr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e63946"/><stop offset=".6" stop-color="#b5121b"/><stop offset="1" stop-color="#6d0a12"/></linearGradient><linearGradient id="thw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dcd6cc"/></linearGradient><radialGradient id="thp" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d4ccbd"/></radialGradient></defs><path d="M18 66C28 30 58 6 92 14c12 3 18 14 12 24-8-8-20-8-26 2-6 10-6 18-4 26z" fill="url(#thr)"/><path d="M40 32C55 20 74 15 89 18" stroke="#ff8a8a" stroke-opacity=".4" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="8" y="60" width="78" height="22" rx="11" fill="url(#thw)"/><path d="M16 66h62" stroke="#fff" stroke-opacity=".9" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/><circle cx="106" cy="40" r="11" fill="url(#thp)"/></svg></i>it do Estudante <span>Lusíada</span></h1>
+<p class="kicker">Estudantes da Universidade Lusíada de Lisboa</p>
+<div class="hero"><div class="hl-l">
+<p class="sub">A comunidade de estudantes da Universidade Lusíada de Lisboa no WhatsApp e as ferramentas para o dia a dia, num só link.</p>
+<div class="ctas"><a class="join" href="https://chat.whatsapp.com/BXpqvbu3RtS0waGf6LV7Pf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>Entrar na comunidade</a><a class="ghost" href="#ferramentas">Ver ferramentas</a></div>
+<ul class="stats"><li><b>11</b><span>grupos</span></li><li><b>14</b><span>cursos com datas de orais</span></li><li><b>3</b><span>ferramentas</span></li></ul>
+</div>
+<aside class="hero-card" aria-label="Próxima data"><div class="hc-top"><span class="dot"></span>Calendário escolar</div><div id="heroNext"></div><a href="#calendario">Ver calendário completo →</a></aside>
+</div>
+</div></header>
+
+<style>
+main{max-width:860px;margin:0 auto;padding:0 16px 48px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.tool{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center;background:var(--card);border-radius:20px;padding:20px;text-decoration:none;box-shadow:0 8px 28px rgb(0 0 0/.12);border:2px solid transparent;transition:transform .15s,border-color .15s}
+.tool:hover{transform:translateY(-2px);border-color:var(--yel)}
+.tool svg{width:64px;height:64px}
+.tool h2{margin:0;font-size:21px;line-height:1.2}
+.tool p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.tool b{display:inline-block;margin-top:8px;font-size:14px;color:var(--navy);background:var(--yel);border-radius:999px;padding:4px 12px}
+</style>
+<main>
+
+
+<style>
+h2.t{font-size:26px;line-height:1.1;margin:40px 0 6px}
+.lead{margin:0 0 16px;color:var(--soft)}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
+.g{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.g i{width:40px;height:40px;border-radius:12px;background:var(--navy);color:var(--yel);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15px}
+.g.lock i{background:var(--yel);color:#10213b}
+.g h3{margin:0;font-size:16px;line-height:1.3}
+.g p{margin:2px 0 0;font-size:14px;color:var(--soft)}
+.ask{display:block;text-decoration:underline;margin-top:6px;padding:0;border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:var(--navy);cursor:pointer;text-align:left;min-height:32px}
+:root[data-theme=dark] .ask{color:var(--yel)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ask{color:var(--yel)}}
+.adm{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.adm[hidden]{display:none}
+.adm a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;background:var(--yel);color:#10213b;font-size:14px;font-weight:700;text-decoration:none}
+.sec{font-size:14px;font-weight:700;color:var(--soft);margin:18px 0 8px}
+.join{display:inline-block;background:var(--yel);color:#10213b;text-decoration:none;border-radius:14px;padding:14px 24px;font-weight:800;font-size:18px;min-height:48px}
+.join:hover{filter:brightness(.95)}
+a.g{text-decoration:none;transition:border-color .15s}
+a.g:hover{border-color:var(--yel)}
+.g em{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--navy);margin-top:6px}
+:root[data-theme=dark] .g em{color:var(--yel)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .g em{color:var(--yel)}}
+</style>
+<h2 class="t" id="grupos">Escolhe os teus grupos</h2>
+<p class="lead">Entra na Sala de Convívio, em Eventos e em Documentos, e depois no grupo da tua faculdade. Toca num grupo para entrares diretamente.</p>
+<div id="groups"></div>
+
+<h2 class="t" id="ferramentas">Ferramentas</h2>
+<p class="lead">Feitas por alunos, para usares ao longo do semestre.</p>
+<section class="tools" aria-label="Ferramentas">
+  <a class="tool" href="calculadora/">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#143665"/><rect x="14" y="36" width="8" height="14" rx="2" fill="#fff"/><rect x="28" y="28" width="8" height="22" rx="2" fill="#fff"/><rect x="42" y="18" width="8" height="32" rx="2" fill="#fad00c"/></svg>
+    <div><h2>Calcular a minha média</h2><p>Escolhe os elementos de avaliação e vê se dispensas a frequência.</p><b>Abrir</b></div>
+  </a>
+  <a class="tool" href="faltas/">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#143665"/><rect x="14" y="18" width="36" height="32" rx="5" fill="#fff"/><rect x="14" y="18" width="36" height="9" rx="4" fill="#fad00c"/><path d="M23 38l6 6 12-12" stroke="#143665" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><h2>Contar as minhas faltas</h2><p>Marca os dias das aulas e vê quantas faltas ainda podes dar.</p><b>Abrir</b></div>
+  </a>
+  <a class="tool" href="#calendario">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#143665"/><rect x="14" y="18" width="36" height="32" rx="5" fill="#fff"/><rect x="14" y="18" width="36" height="9" rx="4" fill="#fad00c"/><rect x="20" y="32" width="7" height="6" rx="1" fill="#143665"/><rect x="30" y="32" width="7" height="6" rx="1" fill="#143665"/><rect x="40" y="32" width="5" height="6" rx="1" fill="#fad00c"/><rect x="20" y="41" width="7" height="5" rx="1" fill="#143665"/></svg>
+    <div><h2>Calendário escolar</h2><p>Aulas, férias, frequências e exames de 2026/2027.</p><b>Ver datas</b></div>
+  </a>
+  <a class="tool" href="#orais">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#143665"/><circle cx="32" cy="26" r="9" fill="#fff"/><path d="M17 50c2-9 8-13 15-13s13 4 15 13z" fill="#fff"/><circle cx="47" cy="17" r="7" fill="#fad00c"/></svg>
+    <div><h2>Datas das orais</h2><p>Escolhe o curso e o ano e vê quando é a oral de cada cadeira.</p><b>Ver orais</b></div>
+  </a>
+  <a class="tool" href="#caloiro">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#143665"/><path d="M14 20c6-3 12-3 18 1v26c-6-4-12-4-18-1z" fill="#fff"/><path d="M50 20c-6-3-12-3-18 1v26c6-4 12-4 18-1z" fill="#fad00c"/></svg>
+    <div><h2>Dicionário do caloiro</h2><p>Frequência, oral, dispensar, ECTS: o que quer dizer cada palavra.</p><b>Abrir</b></div>
+  </a>
+</section>
+
+<style>
+#orais{scroll-margin-top:16px}
+.pick{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;margin-bottom:12px}
+.pick label{font-size:13px;color:var(--soft);display:grid;gap:4px}
+.pick select{min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;padding:0 12px}
+@media(max-width:480px){.pick{grid-template-columns:minmax(0,1fr)}}
+.orl{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.orl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
+.orl li:first-child{border-top:0}
+.orl b{font-weight:600}
+.orl time{font-weight:800;text-align:right;white-space:nowrap}
+.orl small{grid-column:1/-1;color:var(--soft);font-size:13px}
+.orl li.past{color:var(--soft)}
+.note{font-size:13px;color:var(--soft);margin:10px 0 0}
+.orin{padding:0 16px 16px}
+.orin .orl{border-radius:12px}
+</style>
+<section id="orais">
+<h2 class="t">Datas das orais · 1.º semestre</h2>
+<p class="lead">Do plano de orais 2026/2027 da Lusíada Lisboa. Escolhe o teu curso e o ano.</p>
+<details class="calbox" id="orbox"><summary>Ver as datas das orais</summary><div class="orin"><div class="pick">
+  <label>Curso<select id="oc"></select></label>
+  <label>Ano<select id="oy"></select></label>
+</div>
+<ul class="orl" id="ol"></ul>
+<p class="note">Quando há duas datas, a oral pode calhar em qualquer uma delas, conforme a distribuição da turma. Confirma sempre com o professor. Serviço Social ainda não tem plano publicado.</p>
+</div></details>
+</section>
+
+<style>
+#caloiro{scroll-margin-top:16px}
+.dic{display:grid;gap:0;padding:0 20px 8px}
+.dic div{padding:12px 0;border-top:1px solid var(--line)}
+.dic div:first-child{border-top:0}
+.dic dt{font-weight:800;font-size:17px}
+.dic dd{margin:2px 0 0;color:var(--soft)}
+.dic a{color:var(--ink);font-weight:600}
+</style>
+<section id="caloiro">
+<h2 class="t">Dicionário do caloiro</h2>
+<p class="lead">As palavras que vais ouvir no primeiro ano, explicadas em duas linhas.</p>
+<details class="calbox" id="dicbox"><summary>Ver o dicionário</summary><dl class="dic" id="dic"></dl></details>
+</section>
+
+<style>
+#calendario{scroll-margin-top:16px}
+.next{background:var(--navy);color:#fff;border-radius:18px;padding:18px 20px;margin-bottom:14px}
+.next small{color:var(--yel);font-weight:700;font-size:14px}
+.next strong{display:block;font-size:22px;line-height:1.25;margin-top:4px}
+.next span{color:#d4dceb}
+.calbox{margin-top:0!important}
+.calbox summary{font-size:18px}
+.cal{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.cal li{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:12px;padding:12px 16px;border-top:1px solid var(--line)}
+.cal li:first-child{border-top:0}
+.cal li:last-child{border-radius:0 0 16px 16px}
+.cal li.past{color:var(--soft)}
+.cal li.now{background:color-mix(in srgb,var(--yel) 25%,transparent)}
+.cal time{font-weight:700;font-variant-numeric:tabular-nums}
+.cal em{display:inline-block;font-style:normal;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:6px;background:var(--line);color:var(--ink);vertical-align:2px}
+.cal .f em{background:var(--yel);color:#10213b}
+@media(max-width:480px){.cal li{grid-template-columns:minmax(0,1fr);gap:0}}
+</style>
+<section id="calendario">
+<h2 class="t">Calendário escolar 2026/2027</h2>
+<p class="lead">Datas da Universidade Lusíada de Lisboa, com os feriados que calham em dias de aulas.</p>
+<div class="next" id="next"></div>
+<details class="calbox" id="calbox"><summary>Ver o calendário completo</summary><ul class="cal" id="cal"></ul></details>
+</section>
+
+<style>
+.contact{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:grid;gap:14px}
+.contact .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.contact .lbl{font-size:13px;color:var(--soft);width:100%}
+.contact .val{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;margin-right:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:12px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:700}
+.btn.call{background:var(--yel);color:#10213b}
+.btn.sec{background:none;border:1px solid var(--line);color:var(--ink)}
+.contact p{margin:0;color:var(--soft);font-size:14px}
+</style>
+<section id="contactos">
+<h2 class="t">Contactos da Lusíada Lisboa</h2>
+<p class="lead">Copia o número e cola-o no teu telefone para ligar. Na chamada ouves um menu com opções para chegares ao serviço certo: secretaria, tesouraria e outros.</p>
+<div class="contact">
+  <div class="row"><span class="lbl">Telefone geral</span><span class="val">+351 213 611 500</span><button class="btn call" type="button" data-copy="+351 213 611 500">Copiar número</button></div>
+  <div class="row"><span class="lbl">E-mail geral</span><span class="val" style="font-size:17px">info@lis.ulusiada.pt</span><button class="btn sec" type="button" data-copy="info@lis.ulusiada.pt">Copiar e-mail</button></div>
+  <p>Morada: Rua da Junqueira, 188 a 198, 1349-001 Lisboa</p>
+</div>
+</section>
+
+<style>
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:40px}
+summary{cursor:pointer;padding:18px 20px;font-size:22px;font-weight:800;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+summary::after{content:"+";font-size:28px;color:var(--soft)}
+details[open] summary::after{content:"−"}
+ol{margin:0;padding:0 20px 20px 44px}
+ol li{margin-bottom:10px}
+ol li strong{display:block}
+.warn{margin:0 20px 20px;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--yel) 22%,transparent);font-size:15px}
+.rep{margin-top:40px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.rep h2{margin:0 0 4px;font-size:20px}
+.rep p{margin:0 0 8px;color:var(--soft)}
+.ppl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.pc{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.rep .who{color:var(--ink);line-height:1.5;margin-bottom:12px}
+.rep .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.rep .val{font-size:20px;font-weight:800;margin-right:auto;font-variant-numeric:tabular-nums}
+footer{margin-top:36px;color:var(--soft);font-size:14px;text-align:center}
+</style>
+<details id="regras">
+  <summary>Regras da comunidade</summary>
+  <ol id="rules"></ol>
+  <p class="warn">Quem não cumprir estas regras pode ser removido pelos administradores, sem aviso prévio.</p>
+</details>
+
+<section class="rep">
+  <h2>Dúvidas ou erros a reportar?</h2>
+  <p>Manda mensagem para:</p>
+<div class="ppl"><div class="pc">
+  <p class="who"><strong>Tomás Ferro</strong><br>Delegado do 1.º ano de Direito Pós-Laboral.<br>Membro eleito do Conselho Pedagógico.<br>Desenvolvedor do Kit do Estudante, com o apoio do Claude, da Anthropic.</p>
+  <div class="row"><span class="val">928 225 871</span><a class="btn call" href="https://wa.me/351928225871" target="_blank" rel="noopener">Mensagem no WhatsApp</a><button class="btn sec" type="button" data-copy="928 225 871">Copiar número</button></div>
+</div>
+<div class="pc">
+  <p class="who"><strong>Igor Coelho</strong><br>Delegado do 3.º ano de Direito.<br>Membro eleito do Conselho Pedagógico.<br>Presidente do Núcleo de Estudantes de Direito.<br>Representante dos alunos no Conselho Escolar.<br>Coautor do Kit do Estudante.</p>
+  <div class="row"><span class="val">932 109 999</span><a class="btn call" href="https://wa.me/351932109999" target="_blank" rel="noopener">Mensagem no WhatsApp</a><button class="btn sec" type="button" data-copy="932 109 999">Copiar número</button></div>
+</div></div>
+</section>
+<div class="ai-hi" id="aiHi" hidden><svg class="leo-big" viewBox="0 0 200 230" aria-hidden="true">
+<defs>
+<linearGradient id="fH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c49a72"/><stop offset=".55" stop-color="#a47a55"/><stop offset="1" stop-color="#7d5a3e"/></linearGradient>
+<linearGradient id="fS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe1cc"/><stop offset="1" stop-color="#efc6a6"/></linearGradient>
+<radialGradient id="fI" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#8fc4ff"/><stop offset=".6" stop-color="#3b82c4"/><stop offset="1" stop-color="#1f4f86"/></radialGradient>
+<linearGradient id="fB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f3a"/><stop offset="1" stop-color="#111318"/></linearGradient><linearGradient id="fSilk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#e9dcc3"/></linearGradient>
+</defs>
+<!-- back hair (bun) -->
+<ellipse cx="100" cy="38" rx="19" ry="16" fill="url(#fH)"/><path d="M86 36q14-8 28 0" stroke="#dcb892" stroke-width="2" fill="none" opacity=".6"/>
+<!-- body -->
+<path d="M34 230c2-40 22-62 66-66 44 4 64 26 66 66z" fill="url(#fB)"/>
+<path d="M82 164l18 42 18-42z" fill="url(#fSilk)"/>
+<path d="M82 164l-12 8 30 46zM118 164l12 8-30 46z" fill="#1c2028"/><path d="M70 172l30 46M130 172l-30 46" stroke="#d9b44a" stroke-width="1.2" opacity=".7"/>
+<circle cx="100" cy="212" r="3.2" fill="#d9b44a"/><circle cx="100" cy="224" r="3.2" fill="#d9b44a"/>
+<!-- neck -->
+<path d="M88 138h24v26c0 6-24 6-24 0z" fill="#ebbd9b"/>
+<circle cx="88" cy="152" r="2.6" fill="#fbf6ec" stroke="#d8ccb6" stroke-width=".6"/><circle cx="91" cy="156" r="2.6" fill="#fbf6ec" stroke="#d8ccb6" stroke-width=".6"/><circle cx="95" cy="159" r="2.6" fill="#fbf6ec" stroke="#d8ccb6" stroke-width=".6"/><circle cx="100" cy="160" r="2.6" fill="#fbf6ec" stroke="#d8ccb6" stroke-width=".6"/><circle cx="105" cy="159" r="2.6" fill="#fbf6ec" stroke="#d8ccb6" stroke-width=".6"/><circle cx="109" cy="156" r="2.6" fill="#fbf6ec" stroke="#d8ccb6" stroke-width=".6"/><circle cx="112" cy="152" r="2.6" fill="#fbf6ec" stroke="#d8ccb6" stroke-width=".6"/>
+<!-- face -->
+<path d="M66 92c0-26 15-42 34-42s34 16 34 42c0 30-16 52-34 52s-34-22-34-52z" fill="url(#fS)"/>
+<!-- ears -->
+<ellipse cx="66" cy="98" rx="5" ry="8" fill="#efc6a6"/><ellipse cx="134" cy="98" rx="5" ry="8" fill="#efc6a6"/><circle cx="66" cy="108" r="2.4" fill="#d9b44a"/><circle cx="134" cy="108" r="2.4" fill="#d9b44a"/>
+<!-- front hair (tied back) -->
+<path d="M65 94c-3-32 13-50 35-50s38 18 35 50c-5-17-17-28-35-28s-30 11-35 28z" fill="url(#fH)"/>
+<path d="M78 66q10-12 22-14M90 68q6-10 14-14M110 66q-6-9-14-12M122 70q-8-12-20-16" stroke="#7d5a3e" stroke-width="1.6" fill="none" opacity=".25" stroke-linecap="round"/>
+<path d="M82 52q18-8 36 0" stroke="#e3c49f" stroke-width="2.5" fill="none" opacity=".6" stroke-linecap="round"/>
+<!-- brows -->
+<path d="M77 88q8-5 16-1M107 87q8-4 16 1" stroke="#7a573c" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<!-- eyes -->
+<ellipse cx="85" cy="100" rx="7.5" ry="6" fill="#fff"/><ellipse cx="115" cy="100" rx="7.5" ry="6" fill="#fff"/>
+<circle cx="85.5" cy="100.5" r="4.6" fill="url(#fI)"/><circle cx="115.5" cy="100.5" r="4.6" fill="url(#fI)"/>
+<circle cx="85.5" cy="100.8" r="2" fill="#0b1f3a"/><circle cx="115.5" cy="100.8" r="2" fill="#0b1f3a"/>
+<circle cx="87" cy="99" r="1.2" fill="#fff"/><circle cx="117" cy="99" r="1.2" fill="#fff"/>
+<path d="M77 97q8-7 16 0M107 97q8-7 16 0" stroke="#3a2a1e" stroke-width="2" fill="none" stroke-linecap="round"/>
+<g fill="none" stroke="#b8892c" stroke-width="2"><rect x="74" y="91" width="23" height="18" rx="8"/><rect x="103" y="91" width="23" height="18" rx="8"/><path d="M97 98q3-2 6 0M74 97l-8-2M126 97l8-2"/></g><g fill="#fff" opacity=".18"><rect x="75" y="92" width="21" height="16" rx="7"/><rect x="104" y="92" width="21" height="16" rx="7"/></g>
+<!-- nose, cheeks, mouth -->
+<path d="M100 104q-3 9 0 11" stroke="#d9a483" stroke-width="2" fill="none" stroke-linecap="round"/>
+<ellipse cx="76" cy="113" rx="6" ry="3.5" fill="#f2a0a0" opacity=".4"/><ellipse cx="124" cy="113" rx="6" ry="3.5" fill="#f2a0a0" opacity=".4"/>
+<path d="M88 119q12 12 24 0q-12 4-24 0z" fill="#b8453f"/><path d="M90 120q10 3 20 0v1.5q-10 3-20 0z" fill="#fff"/>
+<!-- waving arm -->
+<g class="leo-arm">
+<path d="M150 190c10-18 14-38 12-60" stroke="url(#fB)" stroke-width="22" fill="none" stroke-linecap="round"/>
+<path d="M162 128v-6" stroke="#f3e9d6" stroke-width="22" stroke-linecap="butt"/>
+<g fill="#f6d3b8">
+<ellipse cx="163" cy="112" rx="11" ry="12"/>
+<rect x="152" y="86" width="6" height="22" rx="3" transform="rotate(-10 155 97)"/>
+<rect x="159" y="80" width="6" height="26" rx="3"/>
+<rect x="166" y="82" width="6" height="24" rx="3" transform="rotate(6 169 94)"/>
+<rect x="172" y="88" width="5.5" height="20" rx="2.75" transform="rotate(14 175 98)"/>
+<rect x="146" y="104" width="6" height="16" rx="3" transform="rotate(-50 149 112)"/>
+</g>
+</g>
+</svg><div class="ai-bub"><button type="button" class="ai-hi-x" id="aiHiX" aria-label="Fechar">×</button>Olá! Sou a Judite 👋<br><span>Precisas de ajuda no site?</span></div></div>
+<button type="button" class="ai-fab" id="aiFab" aria-expanded="false" aria-controls="aiPanel"><svg class="leo" viewBox="0 0 120 120" aria-hidden="true">
+<defs><clipPath id="lcA"><circle cx="60" cy="60" r="58"/></clipPath><linearGradient id="lbgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b4686"/><stop offset="1" stop-color="#0b1f3a"/></linearGradient><linearGradient id="lhrA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b48863"/><stop offset="1" stop-color="#8a6446"/></linearGradient></defs>
+<g clip-path="url(#lcA)">
+<circle cx="60" cy="60" r="58" fill="url(#lbgA)"/>
+<ellipse cx="60" cy="31" rx="11" ry="9" fill="url(#lhrA)"/>
+<path d="M22 120c2-22 16-32 38-32s36 10 38 32z" fill="#1c2028"/>
+<path d="M49 88l11 18 11-18" fill="#f6eedd"/><circle cx="53" cy="88" r="1.6" fill="#fbf6ec"/><circle cx="56" cy="91" r="1.6" fill="#fbf6ec"/><circle cx="60" cy="92" r="1.6" fill="#fbf6ec"/><circle cx="64" cy="91" r="1.6" fill="#fbf6ec"/><circle cx="67" cy="88" r="1.6" fill="#fbf6ec"/>
+<rect x="53" y="74" width="14" height="16" rx="6" fill="#f2c9a8"/>
+<ellipse cx="60" cy="58" rx="22" ry="25" fill="#f7d6bc"/>
+<path d="M37 60c-2-20 9-33 23-33s25 13 23 33c-3-11-11-18-23-18s-20 7-23 18z" fill="url(#lhrA)"/><circle cx="37.5" cy="65" r="1.6" fill="#d9b44a"/><circle cx="82.5" cy="65" r="1.6" fill="#d9b44a"/>
+<ellipse cx="51" cy="60" rx="3.4" ry="4" fill="#fff"/><ellipse cx="69" cy="60" rx="3.4" ry="4" fill="#fff"/>
+<circle cx="51.4" cy="60.6" r="2.6" fill="#3b82c4"/><circle cx="69.4" cy="60.6" r="2.6" fill="#3b82c4"/>
+<circle cx="51.4" cy="60.8" r="1.2" fill="#0b1f3a"/><circle cx="69.4" cy="60.8" r="1.2" fill="#0b1f3a"/>
+<circle cx="52.3" cy="59.6" r=".7" fill="#fff"/><circle cx="70.3" cy="59.6" r=".7" fill="#fff"/>
+<g fill="none" stroke="#b8892c" stroke-width="1.4"><rect x="45" y="55" width="12" height="10" rx="4"/><rect x="63" y="55" width="12" height="10" rx="4"/><path d="M57 59q3-1.5 6 0"/></g><path d="M47 52.5q4-2.5 8 0M65 52.5q4-2.5 8 0" stroke="#7a573c" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<ellipse cx="45" cy="67" rx="3.5" ry="2" fill="#f4a8a0" opacity=".55"/><ellipse cx="75" cy="67" rx="3.5" ry="2" fill="#f4a8a0" opacity=".55"/>
+<path d="M54 70q6 5 12 0" stroke="#b5524a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<g class="leo-hand"><path d="M92 112l-6-24" stroke="#1c2028" stroke-width="10" stroke-linecap="round"/><ellipse cx="86" cy="82" rx="7" ry="8" fill="#f7d6bc"/><path d="M80 76v-6M84 74v-8M88 74v-7M92 77v-5" stroke="#f7d6bc" stroke-width="3.6" stroke-linecap="round"/></g>
+</g>
+<circle cx="60" cy="60" r="58" fill="none" stroke="#d9b44a" stroke-width="2.5"/>
+</svg> Perguntar à Judite</button>
+<section class="ai-panel" id="aiPanel" hidden aria-label="Judite, assistente do Kit">
+  <div class="ai-head"><svg class="leo" viewBox="0 0 120 120" aria-hidden="true">
+<defs><clipPath id="lcB"><circle cx="60" cy="60" r="58"/></clipPath><linearGradient id="lbgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b4686"/><stop offset="1" stop-color="#0b1f3a"/></linearGradient><linearGradient id="lhrB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b48863"/><stop offset="1" stop-color="#8a6446"/></linearGradient></defs>
+<g clip-path="url(#lcB)">
+<circle cx="60" cy="60" r="58" fill="url(#lbgB)"/>
+<ellipse cx="60" cy="31" rx="11" ry="9" fill="url(#lhrB)"/>
+<path d="M22 120c2-22 16-32 38-32s36 10 38 32z" fill="#1c2028"/>
+<path d="M49 88l11 18 11-18" fill="#f6eedd"/><circle cx="53" cy="88" r="1.6" fill="#fbf6ec"/><circle cx="56" cy="91" r="1.6" fill="#fbf6ec"/><circle cx="60" cy="92" r="1.6" fill="#fbf6ec"/><circle cx="64" cy="91" r="1.6" fill="#fbf6ec"/><circle cx="67" cy="88" r="1.6" fill="#fbf6ec"/>
+<rect x="53" y="74" width="14" height="16" rx="6" fill="#f2c9a8"/>
+<ellipse cx="60" cy="58" rx="22" ry="25" fill="#f7d6bc"/>
+<path d="M37 60c-2-20 9-33 23-33s25 13 23 33c-3-11-11-18-23-18s-20 7-23 18z" fill="url(#lhrB)"/><circle cx="37.5" cy="65" r="1.6" fill="#d9b44a"/><circle cx="82.5" cy="65" r="1.6" fill="#d9b44a"/>
+<ellipse cx="51" cy="60" rx="3.4" ry="4" fill="#fff"/><ellipse cx="69" cy="60" rx="3.4" ry="4" fill="#fff"/>
+<circle cx="51.4" cy="60.6" r="2.6" fill="#3b82c4"/><circle cx="69.4" cy="60.6" r="2.6" fill="#3b82c4"/>
+<circle cx="51.4" cy="60.8" r="1.2" fill="#0b1f3a"/><circle cx="69.4" cy="60.8" r="1.2" fill="#0b1f3a"/>
+<circle cx="52.3" cy="59.6" r=".7" fill="#fff"/><circle cx="70.3" cy="59.6" r=".7" fill="#fff"/>
+<g fill="none" stroke="#b8892c" stroke-width="1.4"><rect x="45" y="55" width="12" height="10" rx="4"/><rect x="63" y="55" width="12" height="10" rx="4"/><path d="M57 59q3-1.5 6 0"/></g><path d="M47 52.5q4-2.5 8 0M65 52.5q4-2.5 8 0" stroke="#7a573c" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<ellipse cx="45" cy="67" rx="3.5" ry="2" fill="#f4a8a0" opacity=".55"/><ellipse cx="75" cy="67" rx="3.5" ry="2" fill="#f4a8a0" opacity=".55"/>
+<path d="M54 70q6 5 12 0" stroke="#b5524a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<g class="leo-hand"><path d="M92 112l-6-24" stroke="#1c2028" stroke-width="10" stroke-linecap="round"/><ellipse cx="86" cy="82" rx="7" ry="8" fill="#f7d6bc"/><path d="M80 76v-6M84 74v-8M88 74v-7M92 77v-5" stroke="#f7d6bc" stroke-width="3.6" stroke-linecap="round"/></g>
+</g>
+<circle cx="60" cy="60" r="58" fill="none" stroke="#d9b44a" stroke-width="2.5"/>
+</svg><div><strong>Judite</strong><small>Assistente do Kit, com o apoio do Claude</small></div><button type="button" class="ai-x" id="aiX" aria-label="Fechar">×</button></div>
+  <div class="ai-log" id="aiLog" aria-live="polite"></div>
+  <div class="ai-sug" id="aiSug"></div>
+  <form class="ai-form" id="aiForm"><input id="aiIn" autocomplete="off" placeholder="Escreve o número ou a tua pergunta…" aria-label="Pergunta"><button type="submit" id="aiSend">Enviar</button></form>
+</section>
+<footer>Feito por alunos, para alunos. Não é um canal oficial da Universidade Lusíada.</footer>
+</main>
+
+<script>
+{
+const LINK = {"Comunidade": "BXpqvbu3RtS0waGf6LV7Pf", "Documentos": "K5qrMU4pvZV0TSW1vjaJab", "Serviço Social": "LKgjGk3zt96FSVGE5v1ey6", "Psicologia e Educação": "INF7wl4HVi9LIbVXqax48C", "Economia e Empresa": "D5vS0r0a4jd4ogavaV7kkQ", "Arquitetura e Artes": "COdJ7S5BCe61twO6RzJZzm", "Direito": "EvP6rC4HoqzIWZ9lHpf0fG", "Eventos": "CuTP25PTMSMIkCSnvxkiKl", "Sala de Convívio": "Fds6m9LcsNq0Vh9en0OzEM"};
+const G = [
+  ["Gerais", [
+    ["C", "Comunicados", "Avisos importantes. Só os administradores publicam."],
+    ["SC", "Sala de Convívio", "Conversa à vontade com malta de todos os cursos."],
+    ["E", "Eventos", "Conferências, workshops, festas e iniciativas dos núcleos."],
+    ["D", "Documentos", "Regulamentos, calendários, formulários e as ferramentas do kit."]
+  ]],
+  ["Faculdades", [
+    ["Dir", "Direito", "Faculdade de Direito"],
+    ["Arq", "Arquitetura e Artes", "Faculdade de Arquitetura e Artes"],
+    ["Eco", "Economia e Empresa", "Faculdade de Ciências da Economia e da Empresa"],
+    ["Psi", "Psicologia e Educação", "Instituto de Psicologia e Ciências da Educação"],
+    ["SS", "Serviço Social", "Instituto Superior de Serviço Social de Lisboa"]
+  ]],
+  ["Acesso restrito", [
+    ["DT", "Delegados de Turma", "Só para delegados e subdelegados de turma.", 1],
+    ["CP", "Conselho Pedagógico", "Só para os membros estudantes do Conselho.", 1]
+  ]]
+];
+document.getElementById("groups").innerHTML = G.map(([s, l]) => `<div class="sec">${s}</div><div class="groups">${l.map(([a, n, d, lock]) => { const u = LINK[n]; const inner = `<i>${a}</i><div><h3>${n}</h3><p>${d}</p>${u ? "<em>Entrar no grupo →</em>" : lock ? `<button type="button" class="ask" data-g="${n}">Pede acesso a um administrador →</button>` : n === "Comunicados" ? "<em>Entras automaticamente com a comunidade</em>" : ""}</div>`; return u ? `<a class="g" href="https://chat.whatsapp.com/${u}" target="_blank" rel="noopener">${inner}</a>` : `<div class="g${lock ? " lock" : ""}">${inner}</div>`; }).join("")}</div>`).join("");
+
+
+const CAL = [
+  ["2026-09-01", null, "Início do ano escolar"],
+  ["2026-09-09", null, "Início das aulas do 1.º semestre"],
+  ["2026-12-19", "2027-01-02", "Férias de Natal", "f"],
+  ["2027-01-04", null, "Início das frequências e exames do 1.º semestre"],
+  ["2027-02-10", null, "Início das aulas do 2.º semestre"],
+  ["2027-03-20", "2027-03-29", "Férias da Páscoa (inclui a Sexta-feira Santa, a 26)", "f"],
+  ["2027-03-22", null, "Dia da Universidade Lusíada"],
+  ["2027-05-27", null, "Corpo de Deus, feriado nacional", "f"],
+  ["2027-05-31", null, "Início das frequências e exames do 2.º semestre"],
+  ["2027-06-10", null, "Dia de Portugal, feriado nacional", "f"],
+  ["2027-06-26", null, "Sessão solene de entrega das cartas de curso, Lisboa"],
+  ["2027-07-01", null, "Início dos exames da 2.ª época"],
+  ["2027-08-31", null, "Fim do ano escolar"],
+  ["2027-09-15", "2027-10-29", "Exames de finalistas para conclusão do curso"]
+];
+const M = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const pd = x => { const [y, m, d] = x.split("-").map(Number); return new Date(y, m - 1, d); };
+const fd = x => { const d = pd(x); return `${d.getDate()} ${M[d.getMonth()]}`; };
+const now0 = new Date(); const td = new Date(now0.getFullYear(), now0.getMonth(), now0.getDate());
+let nxt = null;
+document.getElementById("cal").innerHTML = CAL.map(([a, b, t, f]) => {
+  const end = pd(b || a), st = pd(a), past = end < td, cur = st <= td && end >= td;
+  if (!past && !nxt) nxt = [a, b, t, cur];
+  const y = pd(a).getFullYear();
+  return `<li class="${past ? "past" : ""}${cur ? " now" : ""}${f ? " f" : ""}"><time>${fd(a)}${b ? " – " + fd(b) : ""} ${b ? "" : y}</time><span>${t}${f ? "<em>sem aulas</em>" : ""}${cur ? "<em>agora</em>" : ""}</span></li>`;
+}).join("");
+const nx = document.getElementById("next");
+if (nxt){
+  const days = Math.round((pd(nxt[0]) - td) / 864e5);
+  nx.innerHTML = `<small>${nxt[3] ? "A decorrer" : "Próxima data"}</small><strong>${nxt[2]}</strong><span>${fd(nxt[0])}${nxt[1] ? " a " + fd(nxt[1]) : ""}${!nxt[3] ? ` · ${days === 1 ? "amanhã" : days === 0 ? "hoje" : "daqui a " + days + " dias"}` : ""}</span>`;
+  const hn = document.getElementById("heroNext"); if (hn) hn.innerHTML = nx.innerHTML;
+} else { nx.remove(); document.querySelector(".hero-card")?.remove(); }
+
+document.querySelector('a[href="#calendario"]')?.addEventListener("click", () => { document.getElementById("calbox").open = true; });
+document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
+  try{ await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copiado"; }catch(e){ b.textContent = "Não deu para copiar"; }
+  const old = b.dataset.l || (b.dataset.l = b.dataset.copy.includes("@") ? "Copiar e-mail" : "Copiar número"); setTimeout(() => b.textContent = old, 1800);
+}));
+
+const OR = [{"c":"Direito","y":{"1":[["Introdução ao Estudo do Direito","01-25 01-26"],["Metodologia de Investigação e Tecnologia da Informação","01-27"],["Fundamentos de Direito Comum Europeu","01-28 01-29"],["Teoria Geral do Poder Público","02-01 02-02"],["Ética","02-03"],["Introdução à Economia","02-04 02-05"]],"2":[["Direito Internacional Público","01-25 01-26"],["Organização Judiciária","01-27 01-28"],["Direito da Actividade Administrativa","01-29 02-01"],["Direitos Fundamentais","02-02 02-03"],["Teoria Geral do Negócio Jurídico","02-04 02-05"]],"3":[["Direito Processual Civil Executivo e Recursos","01-22 01-25"],["Direitos Reais","01-26 01-27"],["Teoria da Infração Penal","01-28 01-29"],["Direito da Responsabilidade","02-01 02-02"],["Direito Comercial da Empresa","02-03 02-04"]],"4":[["Contratos Públicos","01-25 01-26"],["Direito Económico","01-25 01-26"],["Direito Internacional Privado","01-27 01-28"],["Opção I – Contratos Civis","01-29 02-01"],["Opção I – Organizações Económicas Internacionais","01-29"],["Opção I e II – Práticas Forenses","01-29 02-01"],["Opção II – Direito Internacional Económico","02-02 02-03"],["Opção II – Crimes em Especial","02-02 02-03"],["Contencioso do Poder Público","02-04 02-05"]]}},{"c":"Arquitetura","y":{"1":[["Introdução ao Desenho","01-25 01-26"],["Matemática","01-27 01-28"],["Geometria","01-29 02-01"],["Introdução à História da Arte","02-03 02-04"]],"2":[["Fundamentos de Desenho de Comunicação","01-22"],["Ergonomia","01-26 01-27"],["História da Arte Moderna","01-28 01-29"],["Tecnologias Digitais 2D","02-02 02-03"],["Materiais","02-04 02-05"]],"3":[["Estática","01-25 01-26"],["Geografia Física","01-27"],["História da Arquitetura","01-29"],["Introdução à Teoria da Arquitetura","02-01"],["Edificações","02-03"],["Design Inclusivo","02-05"]],"4":[["Cidade e Território","01-26"],["Sociologia Urbana","01-28"],["História da Arquitetura Portuguesa Medieval","01-29"],["Urbanismo","02-01"]]}},{"c":"Artes e Comunicação Multimédia","y":{"1":[["Desenho","01-25"],["História das Artes em Movimento","01-27"],["Teoria da Comunicação","01-29"],["Estudos da Imagem","02-01"],["Ética","02-02"],["Formação Musical","02-04"]],"2":[["Design Digital","01-26"],["Computação Gráfica e Sonora","01-28"],["Ilustração 2D","01-29"],["Redes Informáticas","02-02"],["Música para Imagens","02-03"],["Fotografia Contemporânea","02-05"]]}},{"c":"Design","y":{"1":[["Ergonomia","01-20"],["Introdução ao Desenho de Observação","01-25"],["Geometria","01-28"],["Introdução às Tecnologias Digitais","02-02"]],"2":[["Fundamentos de Desenho de Comunicação","01-21"],["Tecnologias Digitais 2D","01-27"],["Materiais e Tecnologias","02-01"],["História do Design","02-03"]],"3":[["Processos de Fabrico","01-19"],["Design Digital","01-26"],["Teoria da Comunicação","01-29"]]}},{"c":"Economia","y":{"1":[["Matemáticas Gerais","01-26"],["Introdução ao Estudo do Direito","01-28"],["Macroeconomia","02-01"],["Contabilidade Financeira","02-03"],["Análise de Dados","02-05"]],"2":[["Sistemas de Informação em Gestão","01-25"],["Economia Internacional","01-27"],["Econometria","02-02"]],"3":[["Finanças Públicas","01-26"],["Mercados Financeiros","01-28"],["Economia Portuguesa e Europeia","02-01"],["Opção 2 – Economia Política","02-03"],["Opção 1 – Economia do Desporto","02-05"]]}},{"c":"Engenharia Informática","y":{"1":[["Sistemas Digitais","01-25"],["Introdução à Análise Matemática","01-27"],["Álgebra Linear","01-29"],["Introdução à Programação","02-02"],["Análise de Sistemas","02-04"]],"2":[["Complementos de Análise Matemática","01-26"],["Física","01-28"],["Algoritmos e Estruturas de Dados","02-01"]],"3":[["Introdução à Gestão","01-25"],["Redes de Computadores","01-27"],["Sistemas Operativos","01-29"],["Teoria da Computação","02-02"],["Inteligência Artificial","02-04"]]}},{"c":"Gestão de Empresas","y":{"1":[["Matemáticas Gerais","01-26"],["Introdução ao Estudo do Direito","01-28"],["Introdução à Gestão","02-01"],["Contabilidade Financeira","02-03"],["Análise de Dados","02-05"]],"2":[["Sistemas de Informação em Gestão","01-25"],["Gestão da Cadeia de Abastecimento","01-27"],["Economia Portuguesa e Europeia","01-29"],["Contabilidade de Gestão","02-02"],["Direito Económico","02-04"]],"3":[["Marketing","01-26"],["Opção 1 – Empreendedorismo, Liderança e Negociação","01-28"],["Estratégia de Recursos Humanos","02-01"],["Planeamento e Controlo de Gestão","02-03"],["Gestão de Operações","02-05"]]}},{"c":"Gestão das Organizações Desportivas","y":{"1":[["Introdução à Gestão","01-25"],["Matemáticas Gerais","01-27"],["Actividades Desportivas","01-29"],["Análise de Dados","02-02"],["Introdução ao Estudo do Direito","02-04"]],"2":[["Contabilidade Geral","01-26"],["Exercício e Saúde","01-28"],["Gestão de Recursos Humanos","02-01"],["Complementos de Anatomofisiologia","02-03"],["Economia do Desporto","02-05"]],"3":[["Sociologia do Desporto","01-25"],["Gestão das Empresas Desportivas","01-27"],["Desporto e Relações Internacionais","01-29"],["Psicologia do Desporto","02-02"],["Gestão de Operações","02-05"]]}},{"c":"Gestão de Recursos Humanos","y":{"1":[["Introdução à Gestão","01-25"],["Psicologia","01-27"],["Contabilidade de Gestão","01-29"],["Análise e Tratamento de Dados","02-02"],["Introdução ao Direito","02-04"]],"2":[["Sistemas de Informação em Gestão de Recursos Humanos","01-26"],["Comportamento Organizacional","01-28"],["Legislação Laboral","02-01"],["Teoria das Organizações","02-03"],["Análise Financeira e Orçamental","02-05"]],"3":[["Negociação","01-25"],["Gestão de Carreiras","01-27"],["Gestão do Desempenho","01-29"],["Gestão de Equipas","02-02"],["Opção 1 – Empreendedorismo e Liderança","02-04"]]}},{"c":"Gestão do Turismo","y":{"1":[["Análise de Dados","02-05"]],"2":[["Marketing","01-26"],["Contabilidade Financeira","01-26|02-03"]]}},{"c":"Jazz e Música Moderna","y":{"1":[["Laboratório de Leitura e Improvisação Básica","01-27"],["Opção – Psicologia da Performance","01-28"],["Instrumento Principal I","02-01"],["História do Jazz I","02-02"],["Formação Auditiva I","02-03"],["Classe de Conjunto I","02-04"],["Harmonia I","02-05"]],"2":[["Culturas Musicais do Mundo","01-28"],["Técnicas de Áudio","01-29"],["Instrumento Principal III","02-01"],["Ensemble I","02-02"],["Formação Auditiva III","02-03"],["Classe de Conjunto III","02-04"],["Harmonia III","02-05"]],"3":[["História da Música Ocidental I","01-27"],["Ética e Deontologia Profissional","01-28"],["Instrumento Principal V","02-01"],["Composição e Arranjo I","02-02"],["Instrumento Complementar","02-03"],["Classe de Conjunto V","02-04"],["Improvisação Avançada I","02-05"]]}},{"c":"Marketing","y":{"1":[["Introdução à Gestão","01-25"],["Matemáticas Gerais","01-27"],["Marketing","01-29"],["Análise de Dados","02-02"],["Introdução ao Estudo do Direito","02-04"]],"2":[["Psicologia do Consumo","01-26"],["Comportamento Organizacional","01-28"],["Gestão de Equipas, Conflito e Negociação","02-02"],["Direito Económico","02-04"],["Publicidade e Mercados","02-05"]],"3":[["Gestão de Produto e Marca","01-25"],["Gestão de Recursos Humanos","01-27"],["Lançamento de Novos Produtos","01-29"],["Complementos de Publicidade e Mercados","02-01"],["Auditoria em Marketing","02-03"]]}},{"c":"Psicologia","y":{"1":[["Psicologia do Desenvolvimento da Criança e do Adolescente","01-22"],["Psicologia da Aprendizagem","01-26"],["Introdução Histórica à Psicologia","01-28"],["Introdução às Ciências da Vida","02-02"],["Análise e Tratamento de Dados","02-04 02-05"]],"2":[["Neuropsicopatologia","01-25"],["Psicologia da Linguagem","01-27"],["Métodos Quantitativos","01-29"],["Teorias da Psicologia","02-01"],["Psicologia da Motivação e das Emoções","02-03"],["Psicopatologia","02-05"]],"3":[["Avaliação Psicológica I","01-26"],["Análise de Documentos","01-28"],["Psicologia da Educação","02-01"],["Opção II – Psicologia do Desporto","02-02"],["Psicologias Aplicadas","02-04"],["Opção I – Psicologia Multicultural","02-05"]]}},{"c":"Relações Internacionais","y":{"1":[["Sociologia das Relações Internacionais","01-25"],["Introdução às Relações Internacionais","01-27"],["Metodologia de Investigação e Tecnologias da Informação","01-29"],["Introdução ao Estudo do Direito","02-01"],["Introdução à Economia","02-03"],["Introdução à Ciência Política","02-05"]],"2":[["Geopolítica e Geoestratégia","01-26"],["História Diplomática de Portugal (Contemporânea)","01-28"],["Organizações Económicas Internacionais","01-29"],["Teoria das Relações Internacionais","02-02"],["Direito Constitucional","02-04"]],"3":[["Política Externa Portuguesa Actual","01-22"],["Espaço Euro-Atlântico","01-25"],["Política Externa dos Estados","01-27"],["Ásia (Questões Políticas, Económicas e Sociais)","02-01"],["Direito da União Europeia","02-03"]]}}];
+const MS = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const oc = document.getElementById("oc"), oy = document.getElementById("oy"), ol = document.getElementById("ol");
+oc.innerHTML = OR.map((x, i) => `<option value="${i}">${x.c}</option>`).join("");
+const od = s => { const [m, d] = s.split("-").map(Number); return new Date(2027, m - 1, d); };
+const fdo = s => { const d = od(s); return `${d.getDate()} ${MS[d.getMonth()]}`; };
+function oYears(){ const y = Object.keys(OR[oc.value].y); oy.innerHTML = y.map(k => `<option value="${k}">${k}.º ano</option>`).join(""); }
+function oList(){
+  const rows = OR[oc.value].y[oy.value] || [];
+  ol.innerHTML = rows.slice().sort((a, b) => a[1].localeCompare(b[1])).map(([n, ds]) => {
+    const alt = ds.includes("|"), list = ds.split(alt ? "|" : " ");
+    const first = od(list[0]), last = od(list[list.length - 1]);
+    const label = list.length === 1 ? fdo(list[0]) : alt ? list.map(fdo).join(" ou ") : `${fdo(list[0])} e ${fdo(list[1])}`;
+    const days = Math.round((first - td) / 864e5);
+    const when = last < td ? "Já passou" : days <= 0 ? "A decorrer" : days === 1 ? "Amanhã" : `Daqui a ${days} dias`;
+    return `<li class="${last < td ? "past" : ""}"><b>${n}</b><time>${label}</time><small>${when}</small></li>`;
+  }).join("");
+  try{ localStorage.setItem("kit-orais", JSON.stringify([oc.value, oy.value])); }catch(e){}
+}
+try{ const v = JSON.parse(localStorage.getItem("kit-orais")); if (v && OR[v[0]]){ oc.value = v[0]; oYears(); if (OR[v[0]].y[v[1]]) oy.value = v[1]; } else oYears(); }catch(e){ oYears(); }
+oc.addEventListener("change", () => { oYears(); oList(); });
+oy.addEventListener("change", oList);
+oList();
+
+
+const DIC = [
+  ["Unidade curricular (UC)", "É o nome oficial de uma cadeira. Quando vês «UC» num documento, quer dizer cadeira."],
+  ["Ficha da unidade curricular", "Documento de cada cadeira com o programa, a bibliografia e os elementos de avaliação. É lá que vês como a cadeira é avaliada."],
+  ["Avaliação contínua", "A nota que vais construindo ao longo do semestre: intervenções orais, ponto escrito, trabalhos e outros elementos."],
+  ["Fator", "O peso de cada elemento na nota. Um elemento com fator 3 vale três vezes mais do que um com fator 1. Faz as contas na <a href='calculadora/'>calculadora de média</a>."],
+  ["Ponto escrito", "O teste escrito da avaliação contínua. É obrigatório e costuma ter fator 3."],
+  ["Intervenções orais", "A tua participação nas aulas ao longo do semestre. Na maior parte das cadeiras vale tanto como o ponto escrito."],
+  ["Oral", "Prova oral com o professor, em datas marcadas pela universidade. Vê as datas da tua cadeira em <a href='#orais'>Datas das orais</a>."],
+  ["Dispensar", "Se a média da avaliação contínua chegar a 11,5 (que arredonda para 12), dispensas a frequência e não precisas de ir. Mesmo assim, podes tentar subir a nota com uma melhoria de classificação."],
+  ["Frequência", "A prova para quem não dispensou. Basta tirar 9,5 (arredonda para 10) para fazer a cadeira. O período de frequências começa a 4 de janeiro no 1.º semestre e a 31 de maio no 2.º."],
+  ["Melhoria de classificação", "Prova oral para subir a nota de uma cadeira. Quem dispensou a frequência inscreve-se em 5 dias úteis a contar de 4 de janeiro, com esse dia incluído, ou seja, até 8 de janeiro."],
+  ["Arredondamento", "As notas são arredondadas às unidades: 9,5 passa a 10 e 11,5 passa a 12."],
+  ["2.ª época", "Período de exames a partir de 1 de julho, para quem ainda não fez a cadeira. Confirma as regras no regulamento."],
+  ["Faltas", "Tens de estar presente em pelo menos 70% das aulas de cada cadeira, por isso podes dar até 30% de faltas injustificadas. Conta-as no <a href='faltas/'>contador de faltas</a>."],
+  ["ECTS", "Os créditos de cada cadeira, que medem o trabalho que ela exige. Um ano de curso tem normalmente 60 ECTS."],
+  ["Delegado de turma", "O aluno eleito para representar a turma junto dos professores e da faculdade. É a quem levas problemas e sugestões da turma."],
+  ["Conselho Pedagógico", "Órgão que trata de assuntos pedagógicos, com 10 alunos eleitos, divididos pelas diferentes faculdades."]
+];
+document.getElementById("dic").innerHTML = DIC.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join("");
+document.querySelector('a[href="#orais"]')?.addEventListener("click", () => { document.getElementById("orbox").open = true; });
+document.querySelector('a[href="#caloiro"]')?.addEventListener("click", () => { document.getElementById("dicbox").open = true; });
+
+
+{
+  let ctx = null, timer = null, cur = null;
+  const F = {g:392,a:440,C:523.25,D:587.33,E:659.25,F:698.46,G:783.99,A:880};
+  const T = {
+    natal: ["E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 E1 D1 D1 E1 D2 G2 E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 G1 G1 F1 D1 C4", .26],
+    ano: ["g1 C1.5 C.5 C1 E1 D1.5 C.5 D1 E.5 D.5 C1.5 C.5 E1 G1 A3 A1 G1.5 E.5 E1 C1 D1.5 C.5 D1 E.5 D.5 C1.5 a.5 a1 g1 C3", .42]
+  };
+  const notes = k => T[k][0].split(" ").map(x => [F[x[0]], parseFloat(x.slice(1))]);
+  function play(k){
+    const beat = T[k][1]; let t = ctx.currentTime + .05;
+    for (const [f, d] of notes(k)){
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "triangle"; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.05, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + d * beat * .95);
+      o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + d * beat);
+      t += d * beat;
+    }
+    timer = setTimeout(() => cur === k && play(k), (t - ctx.currentTime + 1.5) * 1000);
+  }
+  async function stop(){ clearTimeout(timer); cur = null; try{ await ctx?.close(); }catch(e){} ctx = null; document.querySelectorAll(".mus").forEach(b => { b.setAttribute("aria-pressed", "false"); b.textContent = b.dataset.l; }); }
+  document.querySelectorAll(".mus").forEach(b => b.addEventListener("click", async () => {
+    try{
+      const k = b.dataset.tune, was = cur === k;
+      await stop();
+      if (was) return;
+      ctx = new (window.AudioContext || window.webkitAudioContext)(); await ctx.resume();
+      cur = k; b.setAttribute("aria-pressed", "true"); b.textContent = "♪ Parar música"; play(k);
+    }catch(e){ b.remove(); }
+  }));
+}
+
+
+{
+  const pop = document.getElementById("pop");
+  const CL = document.documentElement.classList, KEYP = CL.contains("isex") ? "kit-freq" : CL.contains("isny") ? "kit-anonovo" : "kit-natal";
+  let seen = false; try{ seen = sessionStorage.getItem(KEYP) === "1"; }catch(e){}
+  if ((CL.contains("isfest") || CL.contains("isex")) && !seen){
+    pop.hidden = false;
+    const x = document.getElementById("popx");
+    const close = () => { pop.hidden = true; try{ sessionStorage.setItem(KEYP, "1"); }catch(e){} };
+    x.addEventListener("click", close);
+    pop.addEventListener("click", e => { if (e.target === pop) close(); });
+    addEventListener("keydown", e => { if (e.key === "Escape" && !pop.hidden) close(); });
+    setTimeout(() => x.focus(), 50);
+  }
+}
+
+
+
+
+{
+  const req = document.getElementById("req"), $q = id => document.getElementById(id);
+  let grp = "";
+  const isDel = () => grp === "Delegados de Turma";
+  function msg(){
+    const nome = $q("rq-nome").value.trim() || "___", curso = $q("rq-curso").value.trim() || "___";
+    return isDel()
+      ? `Olá, o meu nome é ${nome}. Sou delegado(a) do ${$q("rq-ano").value}.º ano do curso de ${curso} e gostaria de pedir acesso ao grupo dos Delegados de Turma.`
+      : `Olá, o meu nome é ${nome}. Sou membro eleito do Conselho Pedagógico, pelo curso de ${curso}, e gostaria de pedir acesso ao grupo do Conselho Pedagógico.`;
+  }
+  function upd(){
+    const m = msg(); $q("rqp").textContent = m;
+    const ok = $q("rq-nome").value.trim() && $q("rq-curso").value.trim() ;
+    document.querySelector(".rqb").classList.toggle("off", !ok);
+    $q("rq-t").href = "https://wa.me/351928225871?text=" + encodeURIComponent(m);
+    $q("rq-i").href = "https://wa.me/351932109999?text=" + encodeURIComponent(m);
+  }
+  document.getElementById("groups").addEventListener("click", e => {
+    const b = e.target.closest(".ask"); if (!b) return;
+    grp = b.dataset.g;
+    $q("reqt").textContent = "Pedir acesso: " + grp;
+    $q("reqs").textContent = "Preenche os teus dados. A mensagem fica pronta para enviares por WhatsApp a um dos administradores.";
+    $q("rq-anol").style.display = isDel() ? "" : "none";
+    req.hidden = false; upd(); setTimeout(() => $q("rq-nome").focus(), 50);
+  });
+  $q("reqf").addEventListener("input", upd);
+  $q("reqf").addEventListener("submit", e => e.preventDefault());
+  const close = () => { req.hidden = true; };
+  $q("rqx").addEventListener("click", close);
+  req.addEventListener("click", e => { if (e.target === req) close(); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && !req.hidden) close(); });
+}
+
+const R = [
+  ["Respeito acima de tudo.", "Não são permitidos insultos, discriminação, assédio ou ataques pessoais."],
+  ["Cada coisa no seu grupo.", "Conversa na Sala de Convívio, eventos em Eventos, dúvidas do curso no grupo da tua faculdade."],
+  ["Sem spam nem publicidade não autorizada.", "Correntes, links suspeitos e vendas não são permitidos."],
+  ["Conteúdo impróprio é proibido.", "Inclui imagens íntimas ou sexuais, conteúdo violento e partilhar fotos ou dados de alguém sem autorização."],
+  ["Privacidade.", "Não partilhes números, conversas privadas ou informações pessoais de colegas e professores."],
+  ["Integridade académica.", "É proibido partilhar respostas, enunciados ou resoluções durante testes e exames. Partilhar apontamentos e estudar em conjunto é bem-vindo."],
+  ["Informação fiável.", "Confirma antes de partilhar. Os avisos oficiais estão nos Comunicados."],
+  ["Não é um canal oficial.", "Para assuntos formais, contacta os serviços da Universidade Lusíada."]
+];
+document.getElementById("rules").innerHTML = R.map(([t, d]) => `<li><strong>${t}</strong>${d}</li>`).join("");
+{
+  const SEC = {grupos:"Grupos",ferramentas:"Ferramentas",orais:"Datas das orais",calendario:"Calendário",caloiro:"Dicionário do caloiro",contactos:"Contactos",regras:"Regras"};
+  const OPEN = {orais:"orbox",calendario:"calbox",caloiro:"dicbox",regras:"regras"};
+  const fmtOR = OR.map(c => c.c + ": " + Object.entries(c.y).map(([y, l]) => y + ".º ano — " + l.map(([n, d]) => n + " (" + d.split(/[ |]/).map(x => { const [m, dd] = x.split("-"); return +dd + "/" + +m; }).join(d.includes("|") ? " ou " : " e ") + ")").join("; ")).join(" | ")).join("\n");
+  const KNOW = [
+    "SITE: Kit do Estudante Lusíada, para estudantes da Universidade Lusíada de Lisboa. Feito por alunos, não oficial.",
+    "SECÇÕES: Grupos [[grupos]] (comunidade WhatsApp: Comunicados, Sala de Convívio, Eventos, Documentos, grupos de Direito, Arquitetura e Artes, Economia e Empresa, Psicologia e Educação, Serviço Social; restritos: Delegados de Turma e Conselho Pedagógico, pede-se acesso a um administrador). Botão 'Entrar na comunidade' no topo.",
+    "FERRAMENTAS [[ferramentas]]: Calculadora de média (elementos com fatores; dispensa da frequência com média de 11,5; quem não dispensa vai à frequência e passa com 9,5), Contador de faltas (dias da semana e aulas por dia, limite de 30% de faltas injustificadas, 2.º semestre), Datas das orais [[orais]], Dicionário do caloiro [[caloiro]].",
+    "CALENDÁRIO [[calendario]]: " + CAL.map(([a, b, t]) => t + ": " + a + (b ? " a " + b : "")).join("; "),
+    "ORAIS DO 1.º SEMESTRE 2026/2027 (data dia/mês, 2027):\n" + fmtOR,
+    "DICIONÁRIO: " + DIC.map(([t, d]) => t + ": " + d.replace(/<[^>]+>/g, "")).join(" "),
+    "REGRAS DA COMUNIDADE [[regras]]: " + R.map(([t, d]) => t + " " + d).join(" "),
+    "CONTACTOS [[contactos]]: Lusíada Lisboa telefone +351 213 611 500, e-mail info@lis.ulusiada.pt, Rua da Junqueira 188 a 198, Lisboa. Dúvidas ou erros no site: Tomás Ferro (928 225 871) ou Igor Coelho (932 109 999), secção no fim da página.",
+    "NÃO HÁ NO SITE: horários das aulas, datas das frequências por cadeira, plano de Serviço Social."
+  ].join("\n\n");
+  const SYS = "És a Judite, a assistente do Kit do Estudante Lusíada. Respondes em português de Portugal, de forma curta e simpática (2 a 4 frases), só sobre o site e a informação abaixo. Quando a resposta está numa secção, termina com o marcador dessa secção, por exemplo [[calendario]]. Marcadores possíveis: [[grupos]] [[ferramentas]] [[orais]] [[calendario]] [[caloiro]] [[contactos]] [[regras]]. Se a informação não estiver abaixo, diz que não tens essa informação e sugere falar com o Tomás ou o Igor [[contactos]]. Nunca inventes datas, regras ou contactos. Não uses markdown.\n\nINFORMAÇÃO DO SITE:\n" + KNOW;
+  const FAQ = [
+    [/calend|f[ée]rias|natal|p[áa]scoa|semestre|in[íi]cio|aulas come/i, "O calendário escolar está na secção Calendário, com a data que está a decorrer em destaque e o ano todo.", "calendario"],
+    [/oral|orais/i, "As datas das orais do 1.º semestre estão em Datas das orais: escolhe o curso e o ano e aparecem todas as cadeiras.", "orais"],
+    [/m[ée]dia|nota|dispens|fator/i, "Para calcular a média usa a Calculadora de média, nas Ferramentas. Com 11,5 dispensas a frequência.", "ferramentas"],
+    [/falta|presen/i, "O Contador de faltas, nas Ferramentas, diz-te quantas faltas ainda podes dar (limite de 30%).", "ferramentas"],
+    [/grupo|whatsapp|comunidade|entrar/i, "Os grupos estão na secção Grupos: toca num para entrares diretamente.", "grupos"],
+    [/regra/i, "As regras da comunidade estão no fim da página.", "regras"],
+    [/contact|telefone|e-?mail|secretaria|ligar/i, "Os contactos da Lusíada estão em Contactos.", "contactos"],
+    [/palavra|significa|ects|caloiro|o que [ée]/i, "Vê o Dicionário do caloiro, com as palavras académicas explicadas.", "caloiro"]
+  ];
+  const $a = id => document.getElementById(id);
+  const fab = $a("aiFab"), panel = $a("aiPanel"), log = $a("aiLog"), form = $a("aiForm"), inp = $a("aiIn"), send = $a("aiSend");
+  let sample = null, hist = [], busy = false;
+
+  const TREE = [
+    ["Grupos e comunidade", [
+      ["Como entro na comunidade?", "Toca em «Entrar na comunidade», no topo da página. Depois de entrares, escolhe os grupos que te interessam: Sala de Convívio, Eventos, Documentos e o da tua faculdade. [[grupos]]"],
+      ["Que grupos existem?", "Há os gerais (Comunicados, Sala de Convívio, Eventos e Documentos), um por faculdade (Direito, Arquitetura e Artes, Economia e Empresa, Psicologia e Educação, Serviço Social) e dois restritos: Delegados de Turma e Conselho Pedagógico. [[grupos]]"],
+      ["Como entro num grupo restrito?", "No cartão do grupo toca em «Pede acesso a um administrador». Escreve o teu nome e curso, e a mensagem fica pronta para enviares ao Tomás ou ao Igor por WhatsApp. [[grupos]]"],
+      ["Onde vejo os avisos oficiais?", "No grupo Comunicados. Entras nele automaticamente quando entras na comunidade, e só os administradores publicam lá. [[grupos]]"]
+    ]],
+    ["Média e avaliação", [
+      ["Como calculo a minha média?", "Abre a Calculadora de média: escolhe os elementos da tua cadeira (com o fator de cada um ou «Não se aplica») e escreve as notas. A média aparece logo. [[ferramentas]]"],
+      ["Como dispenso a frequência?", "Com uma média de avaliação contínua de 11,5 ou mais, que arredonda para 12, dispensas a frequência. [[ferramentas]]"],
+      ["E se não dispensar?", "Vais à frequência, e basta tirares 9,5 (arredonda para 10) para fazeres a cadeira. [[ferramentas]]"],
+      ["O que é um fator?", "É o peso de cada elemento na nota. Orais com fator 3 e escrito com fator 3 valem 50% cada; escrito com fator 3 e trabalhos com fator 2 ficam 60% e 40%. [[caloiro]]"],
+      ["Como faço melhoria de nota?", "A melhoria de classificação é oral. Quem dispensou inscreve-se em 5 dias úteis a contar de 4 de janeiro, com esse dia incluído, ou seja, até 8 de janeiro. [[caloiro]]"]
+    ]],
+    ["Faltas", [
+      ["Quantas faltas posso dar?", "Tens de estar presente em pelo menos 70% das aulas de cada cadeira, por isso podes dar até 30% de faltas injustificadas. [[ferramentas]]"],
+      ["Como uso o contador de faltas?", "No Contador de faltas escolhes os dias em que tens a cadeira e quantas aulas tens em cada dia. Ele conta as aulas do semestre e diz-te quantas faltas ainda podes dar. [[ferramentas]]"],
+      ["E se o professor faltar?", "No contador, carrega no + de «Aulas não dadas». Essa aula sai da contagem e o teu limite é recalculado. [[ferramentas]]"]
+    ]],
+    ["Datas e calendário", [
+      ["Quando são as orais?", "As orais do 1.º semestre são entre 19 de janeiro e 5 de fevereiro. Em Datas das orais escolhes o curso e o ano e vês a data de cada cadeira. [[orais]]"],
+      ["Quando começam as frequências?", "No 1.º semestre começam a 4 de janeiro, e no 2.º semestre a 31 de maio. [[calendario]]"],
+      ["Quando começa o 2.º semestre?", "As aulas do 2.º semestre começam a 10 de fevereiro de 2027. [[calendario]]"],
+      ["Quando são as férias?", "Férias de Natal de 19 de dezembro a 2 de janeiro, e férias da Páscoa de 20 a 29 de março. [[calendario]]"],
+      ["Onde estão os horários das aulas?", "Os horários das aulas ainda não estão no site. Para já, pede-os à secretaria da tua faculdade. [[contactos]]"]
+    ]],
+    ["Contactos e ajuda", [
+      ["Contacto da universidade", "Lusíada Lisboa: telefone +351 213 611 500 e e-mail info@lis.ulusiada.pt. Ao ligar, há um menu para chegares ao serviço certo. [[contactos]]"],
+      ["Encontrei um erro no site", "Manda mensagem ao Tomás Ferro (928 225 871) ou ao Igor Coelho (932 109 999). Os contactos estão no fim da página. [[contactos]]"],
+      ["Quais são as regras da comunidade?", "Respeito, cada coisa no seu grupo, sem spam, sem conteúdo impróprio, privacidade, integridade académica, informação fiável e lembrar que não é um canal oficial. [[regras]]"]
+    ]],
+    ["Palavras académicas", [
+      ["O que é uma UC?", "É a unidade curricular, o nome oficial de uma cadeira. [[caloiro]]"],
+      ["O que são ECTS?", "São os créditos de cada cadeira, que medem o trabalho que ela exige. Um ano de curso tem normalmente 60 ECTS. [[caloiro]]"],
+      ["O que é a 2.ª época?", "É o período de exames a partir de 1 de julho, para quem ainda não fez a cadeira. Confirma as regras no regulamento. [[caloiro]]"],
+      ["Ver todas as palavras", "No Dicionário do caloiro tens todas as palavras explicadas em duas linhas. [[caloiro]]"]
+    ]]
+  ];
+  let level = "top", topic = -1;
+  const sug = () => $a("aiSug");
+  function chips(list){
+    const box = sug(); box.innerHTML = ""; box.hidden = false;
+    list.forEach(([label, fn, cls]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = label; if (cls) b.className = cls; b.addEventListener("click", fn); box.append(b); });
+    log.scrollTop = log.scrollHeight;
+  }
+  function home(say){
+    level = "top"; topic = -1;
+    if (say) msg("a", "Sobre o que queres saber? Toca num tema ou escreve o número.");
+    chips(TREE.map(([t], i) => [(i + 1) + ". " + t, () => openTopic(i)]));
+  }
+  function openTopic(i){
+    level = "topic"; topic = i;
+    msg("u", TREE[i][0]);
+    msg("a", "Sobre " + TREE[i][0].toLowerCase() + ", posso ajudar com isto:");
+    showQs();
+  }
+  function showQs(){
+    chips([...TREE[topic][1].map(([q], j) => [(j + 1) + ". " + q, () => answer(j)]), ["← Outros temas", () => home(true), "back"]]);
+  }
+  function answer(j){
+    const [q, a] = TREE[topic][1][j];
+    msg("u", q); msg("a", a); showQs();
+  }
+  function render(el, text){
+    el.textContent = "";
+    const parts = text.split(/\[\[(\w+)\]\]/);
+    parts.forEach((p, i) => {
+      if (i % 2 === 0){ if (p) el.append(document.createTextNode(p.replace(/\s+$/, i === parts.length - 1 ? "" : " "))); }
+      else if (SEC[p]){ const a = document.createElement("a"); a.href = "#" + p; a.textContent = "Ir para " + SEC[p] + " →"; a.addEventListener("click", () => { if (OPEN[p]) document.getElementById(OPEN[p]).open = true; }); el.append(a); }
+    });
+  }
+  function msg(role, text){ const d = document.createElement("div"); d.className = "ai-m " + role; render(d, text); log.append(d); log.scrollTop = log.scrollHeight; return d; }
+  function faq(q){ for (const [re, t, sec] of FAQ) if (re.test(q)) return t + " [[" + sec + "]]"; return "Não encontrei isso no site. Fala com o Tomás ou o Igor, que te ajudam. [[contactos]]"; }
+  async function ask(q){
+    if (busy || !q.trim()) return;
+    const n = parseInt(q.trim(), 10);
+    if (/^\d+\.?$/.test(q.trim())){
+      inp.value = "";
+      if (level === "top" && TREE[n - 1]) return openTopic(n - 1);
+      if (level === "topic" && TREE[topic][1][n - 1]) return answer(n - 1);
+    }
+    busy = true; send.disabled = true;
+    msg("u", q); inp.value = "";
+    const out = msg("a", "…");
+    if (!sample){ render(out, faq(q)); busy = false; send.disabled = false; level === "topic" ? showQs() : home(false); return; }
+    hist.push({role:"user", content:q}); hist = hist.slice(-8);
+    try{
+      const r = await sample([{role:"user", content:SYS + "\n\n(Início da conversa.)"}, {role:"assistant", content:"Combinado."}, ...hist], {cache:false, onText: ({text}) => { render(out, text); log.scrollTop = log.scrollHeight; }});
+      render(out, r.text); hist.push({role:"assistant", content:r.text});
+    }catch(e){
+      hist.pop();
+      render(out, e?.code === "rate_limited" ? "Estou com muitos pedidos. Tenta daqui a pouco." : faq(q));
+    }
+    busy = false; send.disabled = false; inp.focus();
+    level === "topic" ? showQs() : home(false);
+  }
+  msg("a", "Olá! Sou a Judite, a assistente do Kit do Estudante. Escolhe um tema: grupos, média, faltas, datas, contactos ou palavras académicas. Toca num tema ou escreve o número.");
+  home(false);
+  fab.addEventListener("click", () => { const o = panel.hidden; panel.hidden = !o; fab.setAttribute("aria-expanded", o); if (o) setTimeout(() => inp.focus(), 50); });
+  $a("aiX").addEventListener("click", () => { panel.hidden = true; fab.setAttribute("aria-expanded", "false"); });
+  form.addEventListener("submit", e => { e.preventDefault(); ask(inp.value); });
+
+  const hi = $a("aiHi");
+  let hiSeen = false; try{ hiSeen = sessionStorage.getItem("leo-hi") === "1"; }catch(e){}
+  const hideHi = () => { hi.hidden = true; try{ sessionStorage.setItem("leo-hi", "1"); }catch(e){} };
+  if (!hiSeen) setTimeout(() => { if (panel.hidden && document.getElementById("pop").hidden) hi.hidden = false; }, 3500);
+  $a("aiHiX").addEventListener("click", e => { e.stopPropagation(); hideHi(); });
+  hi.addEventListener("click", () => { hideHi(); fab.click(); });
+  fab.addEventListener("click", hideHi);
+}
+
+}
+</script>
+<style id="v2">
+:root{--navy:#0f2b55;--navy2:#0a1f40;--bg:light-dark(#f4f6fb,#081427);--card:light-dark(#fff,#0f2242);--ink:light-dark(#0c1a33,#eef2f9);--soft:light-dark(#5a6780,#9fb0c8);--line:light-dark(#e3e7ef,#1d3459);--yel:#f8cc1b;--sh:0 1px 2px rgb(12 26 51/.06),0 8px 24px rgb(12 26 51/.08)}
+body{font-feature-settings:"ss01";-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+/* nav */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;padding:10px max(16px,calc((100% - 1100px)/2));background:rgb(10 31 64/.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgb(255 255 255/.08)}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;white-space:nowrap}
+.mk{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--yel);color:var(--navy2);font-weight:800}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{color:#cfd8e8;text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.links a:hover{background:rgb(255 255 255/.08);color:#fff}
+@media(max-width:640px){.top{flex-wrap:wrap;gap:6px}.links{margin-left:0;width:100%}.links a{padding:6px 10px}}
+/* hero */
+header{background:radial-gradient(900px 420px at 85% -10%,rgb(248 204 27/.22),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgb(64 120 220/.35),transparent 60%),linear-gradient(160deg,#123566,var(--navy2));padding:48px 16px 64px}
+header::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgb(255 255 255/.045) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255/.045) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
+.isfest header{background-color:var(--navy2)}
+header .in{max-width:1100px;position:relative;z-index:1}
+header h1{font-size:clamp(40px,7.5vw,72px);letter-spacing:-.03em;line-height:1;margin:0 0 18px}
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);gap:28px}}
+header .sub{font-size:clamp(17px,2.2vw,20px);color:#c9d4e6;max-width:46ch;margin:0}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.join{display:inline-flex;align-items:center;gap:10px;background:var(--yel);color:#0a1f40;border-radius:14px;padding:14px 22px;font-weight:800;font-size:17px;box-shadow:0 8px 24px rgb(248 204 27/.25);transition:transform .15s,box-shadow .15s}
+.join svg{width:22px;height:22px}
+.join:hover{filter:none;transform:translateY(-1px);box-shadow:0 12px 30px rgb(248 204 27/.35)}
+.ghost{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:14px;border:1px solid rgb(255 255 255/.25);color:#fff;text-decoration:none;font-weight:700;background:rgb(255 255 255/.04)}
+.ghost:hover{background:rgb(255 255 255/.1)}
+header .join{margin-top:0}
+.stats{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;padding:0;margin:30px 0 0}
+.stats li{display:flex;align-items:baseline;gap:8px;color:#aebcd3;font-size:14px}
+.stats b{font-size:28px;color:#fff;font-weight:800;letter-spacing:-.02em}
+.hero-card{background:rgb(255 255 255/.07);border:1px solid rgb(255 255 255/.14);border-radius:22px;padding:20px 22px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 20px 50px rgb(0 0 0/.25);color:#fff}
+.hc-top{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#aebcd3;margin-bottom:10px}
+.dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgb(74 222 128/.2)}
+#heroNext small{display:block;color:var(--yel);font-weight:700;font-size:13px}
+#heroNext strong{display:block;font-size:22px;line-height:1.25;margin:4px 0}
+#heroNext span{color:#c9d4e6;font-size:15px}
+.hero-card a{display:inline-block;margin-top:14px;color:var(--yel);font-weight:700;font-size:14px;text-decoration:none}
+/* layout */
+main{max-width:1100px;padding:8px 16px 64px}
+h2.t{font-size:clamp(26px,3.4vw,34px);letter-spacing:-.02em;margin:56px 0 6px}
+.lead{font-size:16px;max-width:60ch;margin-bottom:20px}
+.sec{text-transform:none;font-size:13px;letter-spacing:0;color:var(--soft);margin:22px 0 10px}
+/* cards */
+.g,.tool,.cal,.contact,.rep,details,.calbox,.orl{box-shadow:var(--sh)}
+.g{border-color:var(--line);border-radius:16px;padding:16px;transition:transform .15s,box-shadow .15s,border-color .15s}
+a.g:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgb(12 26 51/.06),0 14px 34px rgb(12 26 51/.12);border-color:var(--line)}
+.g i{border-radius:12px;background:linear-gradient(145deg,#1b4686,var(--navy2));color:#fff;font-size:14px}
+.g.lock i{background:linear-gradient(145deg,#ffe066,var(--yel));color:#0a1f40}
+.g em{color:#1b4fa0}
+.groups{gap:12px}
+.tools{gap:16px}
+.tool{border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--sh);grid-template-columns:60px minmax(0,1fr)}
+.tool:hover{transform:translateY(-3px);border-color:var(--line);box-shadow:0 2px 4px rgb(12 26 51/.06),0 18px 40px rgb(12 26 51/.14)}
+.tool svg{width:60px;height:60px;border-radius:16px}
+.tool h2{font-size:20px;letter-spacing:-.01em}
+.tool b{background:none;color:#1b4fa0;padding:0;font-size:14px}
+.tool b::after{content:" →"}
+details,.calbox{border-color:var(--line);border-radius:18px}
+summary{font-size:19px}
+.next{background:linear-gradient(145deg,#173f7a,var(--navy2));border-radius:20px}
+.contact,.rep,.pc{border-color:var(--line)}
+.rep{border-radius:22px;padding:24px}
+.btn.call{box-shadow:0 6px 18px rgb(248 204 27/.25)}
+footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .g em,:root:not([data-theme=light]) .tool b{color:var(--yel)}}
+:root[data-theme=dark] .g em,:root[data-theme=dark] .tool b{color:var(--yel)}
+</style>
+<style id="v3">
+:root{--navy:#0b1f3a;--navy2:#07152a;--yel:#d9b44a;--gold:linear-gradient(135deg,#f3dc93,#d4a838 55%,#b98a22);--bg:light-dark(#f6f7f9,#060f1f);--card:light-dark(#fff,#0c1b33);--line:light-dark(#e6e8ee,#1a2d4d);--ink:light-dark(#0b1a30,#eef2f9);--sh:0 1px 1px rgb(11 26 48/.04),0 10px 30px rgb(11 26 48/.06)}
+h1,h2.t,.tool h2,summary,.rep h2,.popc h2,#heroNext strong,.next strong{font-family:"Playfair Display",Georgia,serif;font-weight:700;letter-spacing:-.01em}
+header h1{font-size:clamp(42px,7.5vw,78px);letter-spacing:-.02em;line-height:1.02}
+header h1 span{font-style:italic;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top{background:rgb(7 21 42/.78);border-bottom:1px solid rgb(217 180 74/.18)}
+.mk{background:var(--gold);color:var(--navy2);font-family:"Playfair Display",serif;font-style:italic;font-size:19px;border-radius:50%}
+.brand span:last-child{font-family:"Playfair Display",serif;font-size:18px;font-weight:600;letter-spacing:.01em}
+.links a{color:#c4cede;font-weight:500}
+.links a:hover{color:#f3dc93;background:none}
+header{background:radial-gradient(800px 380px at 88% -5%,rgb(217 180 74/.16),transparent 62%),radial-gradient(700px 520px at -10% 115%,rgb(52 96 170/.28),transparent 60%),linear-gradient(165deg,#0f2a52,var(--navy2) 70%);padding:64px 16px 80px}
+header::after{background-image:linear-gradient(rgb(217 180 74/.05) 1px,transparent 1px),linear-gradient(90deg,rgb(217 180 74/.05) 1px,transparent 1px);background-size:56px 56px}
+header .sub{color:#b9c5d9;font-weight:400}
+.join{background:var(--gold);color:#1a1305;border-radius:999px;padding:15px 26px;box-shadow:0 10px 30px rgb(212 168 56/.28),inset 0 1px 0 rgb(255 255 255/.5)}
+.join:hover{box-shadow:0 14px 36px rgb(212 168 56/.4),inset 0 1px 0 rgb(255 255 255/.5)}
+.ghost{border-radius:999px;border-color:rgb(217 180 74/.45);color:#f3dc93}
+.ghost:hover{background:rgb(217 180 74/.08)}
+.stats{gap:10px 36px;border-top:1px solid rgb(217 180 74/.18);padding-top:22px;margin-top:36px}
+.stats b{font-family:"Playfair Display",serif;font-size:34px;font-weight:600;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-card{border-radius:24px;border:1px solid rgb(217 180 74/.25);background:linear-gradient(160deg,rgb(255 255 255/.08),rgb(255 255 255/.02))}
+.hc-top{letter-spacing:.02em}
+#heroNext small,.hero-card a{color:#f3dc93}
+#heroNext strong{font-size:26px;font-weight:600}
+main{padding-top:24px}
+h2.t{font-size:clamp(30px,4vw,42px);margin:72px 0 8px;font-weight:600}
+.lead{color:var(--soft);font-size:16.5px}
+.sec{font-size:12.5px;font-weight:700;color:#9a7a1f;letter-spacing:.06em;text-transform:uppercase}
+.g{border-radius:18px;padding:18px;box-shadow:var(--sh)}
+.g i{background:var(--navy);color:#f3dc93;font-family:"Playfair Display",serif;font-style:italic;font-weight:600;font-size:15px;border:1px solid rgb(217 180 74/.35);border-radius:50%}
+.g.lock i{background:var(--gold);color:#1a1305;border:0}
+.g h3{font-size:16.5px;font-weight:700}
+.g em,.tool b,.ask{color:#9a7a1f}
+.tool{border-radius:24px;padding:26px;gap:20px}
+.tool svg{border-radius:50%}
+.tool h2{font-size:23px;font-weight:600}
+details,.calbox,.contact,.rep{border-radius:22px}
+summary{font-size:21px;font-weight:600}
+.next{background:linear-gradient(160deg,#123462,var(--navy2));border:1px solid rgb(217 180 74/.25)}
+.next small{color:#f3dc93}
+.btn.call{background:var(--gold);color:#1a1305;border-radius:999px}
+.btn.sec{border-radius:999px}
+.rep h2{font-size:26px;font-weight:600}
+.pc{border-radius:18px}
+.popc{background:linear-gradient(160deg,#123462,var(--navy2));border-radius:26px}
+.popc h2{font-weight:600}
+footer{font-family:"Playfair Display",serif;font-style:italic;font-size:15px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .g em,:root:not([data-theme=light]) .tool b,:root:not([data-theme=light]) .ask,:root:not([data-theme=light]) .sec{color:#e3c46a}}
+:root[data-theme=dark] .g em,:root[data-theme=dark] .tool b,:root[data-theme=dark] .ask,:root[data-theme=dark] .sec{color:#e3c46a}
+</style>
+<style id="festive2">
+.hat{width:1.45em;top:-.9em;left:-.42em;filter:drop-shadow(0 4px 6px rgb(0 0 0/.35))}
+.pophat{width:78px!important}
+.isxmas header .xmas:not(.ny):not(.ex),.isny header .xmas.ny,.isex header .xmas.ex{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:10px 12px 10px 16px;border-radius:999px;background:linear-gradient(135deg,rgb(120 10 24/.55),rgb(60 6 14/.55));border:1px solid rgb(232 198 106/.45);box-shadow:0 10px 30px rgb(0 0 0/.25),inset 0 1px 0 rgb(255 255 255/.08);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#f6e7c1;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;font-size:17px;width:fit-content;max-width:100%}
+.isny header .xmas.ny,.isex header .xmas.ex{background:linear-gradient(135deg,rgb(217 180 74/.22),rgb(217 180 74/.08));color:#f6e7c1}
+header .xmas span{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-style:normal;font-weight:400;font-size:14.5px;color:#e8d8b4!important}
+.orn{width:22px;height:22px;flex:none}
+.mus{margin-left:auto;border:1px solid rgb(232 198 106/.6)!important;background:transparent!important;color:#f3dc93!important;border-radius:999px;padding:6px 14px;min-height:38px;font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-style:normal;font-size:13px;font-weight:700;letter-spacing:.02em;transition:background .2s}
+.mus:hover{background:rgb(232 198 106/.12)!important}
+.mus[aria-pressed=true]{background:var(--gold,#d9b44a)!important;color:#1a1305!important}
+@media(max-width:600px){.isxmas header .xmas:not(.ny):not(.ex),.isny header .xmas.ny,.isex header .xmas.ex{border-radius:20px}}
+</style>
+<style id="ai">
+.ai-fab{position:fixed;right:16px;bottom:16px;z-index:40;display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 20px;border:0;border-radius:999px;background:var(--gold,#d9b44a);color:#1a1305;font:inherit;font-weight:800;font-size:15px;box-shadow:0 12px 30px rgb(11 26 48/.3),inset 0 1px 0 rgb(255 255 255/.5);cursor:pointer}
+.ai-spark{font-size:18px}
+.ai-panel{position:fixed;right:16px;bottom:78px;z-index:45;width:min(400px,calc(100vw - 32px));height:min(560px,calc(100vh - 120px));display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 70px rgb(11 26 48/.35);overflow:hidden;animation:pup .3s ease}
+.ai-panel[hidden]{display:none}
+.ai-head{display:flex;align-items:center;gap:10px;padding:16px 18px;background:linear-gradient(160deg,#123462,#07152a);color:#fff}
+.ai-head strong{display:block;font-family:"Playfair Display",Georgia,serif;font-size:19px;font-weight:600}
+.ai-head small{color:#e3c46a;font-size:12.5px}
+.ai-x{margin-left:auto;width:40px;height:40px;border:0;border-radius:50%;background:rgb(255 255 255/.1);color:#fff;font-size:22px;cursor:pointer}
+.ai-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.ai-m{max-width:88%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.ai-m.u{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:6px}
+.ai-m.a{align-self:flex-start;background:color-mix(in srgb,var(--line) 60%,transparent);color:var(--ink);border-bottom-left-radius:6px}
+.ai-m a{display:inline-block;margin:6px 6px 0 0;padding:4px 12px;border-radius:999px;background:var(--gold,#d9b44a);color:#1a1305;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap}
+.ai-sug[hidden]{display:none}
+.ai-sug{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 10px}
+.ai-sug{max-height:46%;overflow-y:auto}
+.ai-sug button.back{border-style:dashed;color:var(--soft)}
+.ai-sug button{text-align:left;border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;min-height:36px}
+.ai-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.ai-form input{flex:1;min-height:46px;border:1px solid var(--line);border-radius:999px;padding:0 16px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
+.ai-form button{min-height:46px;padding:0 18px;border:0;border-radius:999px;background:var(--navy);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.ai-form button:disabled{opacity:.5}
+body{padding-bottom:70px}
+</style>
+<style id="leo">
+.ai-fab{padding:0 20px 0 6px;gap:10px}
+.ai-fab .leo{width:46px;height:46px;margin:-8px 0;filter:drop-shadow(0 4px 8px rgb(0 0 0/.25))}
+.ai-head .leo{width:46px;height:46px;flex:none}
+.leo-hand{transform-origin:88px 104px;animation:wave 2.6s ease-in-out infinite}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(-14deg)}20%,40%{transform:rotate(10deg)}50%{transform:rotate(-6deg)}}
+.ai-hi{position:fixed;right:12px;bottom:70px;z-index:41;display:flex;flex-direction:column;align-items:flex-end;cursor:pointer;animation:rise .6s cubic-bezier(.2,.9,.3,1.15)}
+.leo-big{width:150px;height:auto;margin:0 18px -6px 0;filter:drop-shadow(0 12px 18px rgb(0 0 0/.28));-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
+.leo-arm{transform-origin:150px 190px;animation:wave2 2.4s ease-in-out infinite}
+@keyframes wave2{0%,55%,100%{transform:rotate(0)}10%,30%{transform:rotate(-12deg)}20%,40%{transform:rotate(8deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+.ai-bub{position:relative;max-width:240px;padding:12px 34px 12px 16px;border-radius:18px 18px 6px 18px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 16px 40px rgb(11 26 48/.22);font-weight:700;font-size:15px;line-height:1.4}
+.ai-hi span{font-weight:400;color:var(--soft);font-size:14px}
+.ai-hi[hidden]{display:none}
+.ai-hi-x{position:absolute;top:4px;right:6px;width:28px;height:28px;border:0;background:none;color:var(--soft);font-size:18px;cursor:pointer}
+.kicker{margin:-6px 0 18px;color:#e3c46a;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:17px}
+</style>
+<style id="cd">
+.cdbox{display:none}
+.isny .cdbox{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 22px;color:#f6e7c1}
+.cdbox .cl{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:17px}
+.cdg{display:flex;gap:8px}
+.cdg div{min-width:62px;padding:8px 6px 6px;border-radius:14px;background:rgb(255 255 255/.07);border:1px solid rgb(217 180 74/.35);text-align:center}
+.cdg b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:28px;line-height:1;font-weight:700;background:linear-gradient(135deg,#f3dc93,#d4a838 55%,#b98a22);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.cdg span{font-size:11px;color:#c9d4e6}
+@media(max-width:420px){.cdg div{min-width:54px}.cdg b{font-size:24px}}
+</style>
+<script>
+{
+  const T = new Date(2027, 0, 1, 0, 0, 0), $c = id => document.getElementById(id), p = n => String(n).padStart(2, "0");
+  function tick(){
+    if (!document.documentElement.classList.contains("isny")) return;
+    const ms = T - Date.now();
+    if (ms <= 0){ $c("cdl").textContent = "Já é 2027! Feliz Ano Novo 🎉"; document.querySelector(".cdg").style.display = "none"; return; }
+    const s = Math.floor(ms / 1000);
+    $c("cdD").textContent = Math.floor(s / 86400); $c("cdH").textContent = p(Math.floor(s % 86400 / 3600)); $c("cdM").textContent = p(Math.floor(s % 3600 / 60)); $c("cdS").textContent = p(s % 60);
+    setTimeout(tick, 1000 - Date.now() % 1000 + 5);
+  }
+  tick();
+}
+</script>
+<style id="freq">
+/* ===== Época de frequências (classe .isex, 4 jan – 6 fev) ===== */
+.fxpaper,.cap,.fsheet,.pomo-btn{display:none}
+.isex header{position:relative;overflow:hidden}
+.isex .fxpaper{display:block;position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+   linear-gradient(90deg,transparent 0 calc(5% - 1px),rgb(229 72 77/.38) calc(5% - 1px) calc(5% + 1px),transparent calc(5% + 1px)),
+   repeating-linear-gradient(180deg,transparent 0 35px,rgb(160 190 240/.075) 35px 36px);
+  -webkit-mask:linear-gradient(180deg,#000 55%,transparent);mask:linear-gradient(180deg,#000 55%,transparent)}
+.isex header .in{position:relative;z-index:1}
+.fxpaper span{position:absolute;bottom:-60px;font-family:"Playfair Display",Georgia,serif;color:#e3c46a;opacity:0;animation:fqfloat linear infinite}
+@keyframes fqfloat{0%{transform:translateY(0) rotate(-8deg);opacity:0}12%{opacity:.16}85%{opacity:.12}100%{transform:translateY(-760px) rotate(10deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.fxpaper span{display:none}}
+/* capelo no K */
+.isex .hat{display:none!important}
+.isex .cap{display:block;position:absolute;left:-.16em;top:-.6em;width:1.15em;pointer-events:none;filter:drop-shadow(0 4px 6px rgb(0 0 0/.4));transform:rotate(-12deg)}
+.isex .cap .tas{transform-origin:96px 30px;animation:tas 2.6s ease-in-out infinite}
+@keyframes tas{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(9deg)}}
+.isex header h1{margin-top:.9em}
+/* cartão da época */
+.isex header .xmas.ex{display:block;max-width:600px;width:auto;margin:0 0 20px;padding:18px 20px 16px;border-radius:22px;
+  background:linear-gradient(160deg,rgb(255 255 255/.09),rgb(255 255 255/.03));border:1px solid rgb(217 180 74/.45);
+  box-shadow:0 18px 40px rgb(0 0 0/.3),inset 0 1px 0 rgb(255 255 255/.08);color:#f6e7c1;font-style:normal}
+.fq-top{display:flex;align-items:flex-start;gap:14px}
+.fq-ic{flex:0 0 46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#f3dc93,#d4a838 55%,#b98a22)}
+.fq-ic svg{width:28px;height:28px}
+header .xmas.ex .fq-tag{display:block;font:700 11px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;font-size:11px!important;font-weight:700!important;color:#e3c46a!important;margin-bottom:3px}
+header .xmas.ex .fq-tt{display:block;font:italic 600 22px/1.2 "Playfair Display",Georgia,serif!important;color:#fff!important;font-size:22px!important;font-style:italic!important;font-weight:600!important}
+.isex header .xmas.ex .fq-sub{display:block;font:400 14.5px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;color:#d8c9a6!important;margin-top:2px}
+.fq-bar{position:relative;height:8px;border-radius:99px;background:rgb(255 255 255/.1);margin:16px 0 7px;overflow:hidden}
+.fq-bar i{position:absolute;inset:0 auto 0 0;border-radius:inherit;background:linear-gradient(90deg,#b98a22,#f3dc93);box-shadow:0 0 12px rgb(243 220 147/.5);transition:width .8s}
+.fq-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 12.5px/1.3 "Plus Jakarta Sans",system-ui,sans-serif;color:#c9d4e6}
+.fq-tip{margin:12px 0 0!important;padding:10px 12px;border-radius:12px;background:rgb(7 21 42/.55);border-left:3px solid #e5484d;font:400 14px/1.45 "Plus Jakarta Sans",system-ui,sans-serif!important;color:#e6ecf6!important;max-width:none!important}
+.fq-tip b{color:#e3c46a}
+.fq-alert{margin:10px 0 0!important;padding:9px 12px;border-radius:12px;background:rgb(229 72 77/.16);border:1px solid rgb(229 72 77/.45);font:600 13.5px/1.4 "Plus Jakarta Sans",system-ui,sans-serif!important;color:#ffd9da!important;max-width:none!important}
+.fq-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.fq-act button{min-height:40px;padding:0 16px;border-radius:999px;font:700 14px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;border:1px solid rgb(217 180 74/.6);background:transparent;color:#f3dc93}
+.fq-act button.pri{border:0;background:linear-gradient(135deg,#f3dc93,#d4a838 55%,#b98a22);color:#1a1305}
+/* modo foco */
+.pomo{position:fixed;left:16px;bottom:16px;z-index:45;width:250px;padding:16px;border-radius:22px;background:#0b1f3a;color:#fff;border:1px solid rgb(217 180 74/.5);box-shadow:0 20px 50px rgb(0 0 0/.45);font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.pomo[hidden]{display:none}
+.pomo-h{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;color:#e3c46a}
+.pomo-h button{border:0;background:none;color:#c9d4e6;font-size:20px;cursor:pointer;min-width:32px;min-height:32px}
+.pomo-r{position:relative;width:150px;height:150px;margin:8px auto}
+.pomo-r svg{width:100%;height:100%;transform:rotate(-90deg)}
+.pomo-r .t{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.pomo-r b{font:700 34px "Playfair Display",Georgia,serif;font-variant-numeric:tabular-nums}
+.pomo-r small{color:#c9d4e6;font-size:12.5px}
+.pomo-c{display:flex;gap:8px}
+.pomo-c button{flex:1;min-height:40px;border-radius:999px;font-weight:700;cursor:pointer;border:1px solid rgb(217 180 74/.6);background:transparent;color:#f3dc93}
+.pomo-c button.pri{border:0;background:linear-gradient(135deg,#f3dc93,#d4a838 55%,#b98a22);color:#1a1305}
+.pomo-n{margin:10px 0 0;text-align:center;font-size:12.5px;color:#c9d4e6}
+/* pop-up como folha de frequência */
+.isex .popc{position:relative!important;background:#fbf8f1!important;color:#1d2a44!important;border:0!important;
+  background-image:linear-gradient(90deg,transparent 0 33px,rgb(229 72 77/.55) 33px 35px,transparent 35px),repeating-linear-gradient(180deg,transparent 0 27px,rgb(70 110 180/.16) 27px 28px)!important;
+  box-shadow:0 30px 70px rgb(0 0 0/.5)!important;padding-left:52px!important;text-align:left!important;overflow:visible!important}
+.isex .popbook{display:none!important}
+.isex .fsheet{display:block;margin:0 0 14px}
+.fs-h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:8px;border-bottom:2px solid #0b1f3a;font:700 10.5px/1.3 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#0b1f3a}
+.fs-f{display:grid;gap:4px;margin-top:10px;font:400 13px "Plus Jakarta Sans",system-ui,sans-serif;color:#5b6475}
+.fs-f i{font:italic 600 16px "Playfair Display",Georgia,serif;color:#1c3f8f}
+.fs-stamp{position:absolute;right:-14px;top:-20px;width:92px;height:92px;border-radius:50%;border:3px solid #d7263d;color:#d7263d;display:grid;place-content:center;text-align:center;transform:rotate(12deg);background:rgb(255 255 255/.7);box-shadow:0 0 0 4px rgb(215 38 61/.12);animation:stamp .6s .5s cubic-bezier(.2,1.6,.4,1) both}
+.fs-stamp b{font:italic 700 38px/1 "Playfair Display",Georgia,serif}
+.fs-stamp small{font:700 10px "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+@keyframes stamp{from{transform:rotate(12deg) scale(2.2);opacity:0}to{transform:rotate(12deg) scale(1);opacity:1}}
+.isex .popc h2{color:#0b1f3a!important;font-family:"Playfair Display",Georgia,serif!important}
+.isex .popc .popq{color:#2b3a55!important;font-style:normal!important}
+.isex .popc button#popx{background:linear-gradient(135deg,#f3dc93,#d4a838 55%,#b98a22)!important;color:#1a1305!important;border:0!important}
+@media(max-width:520px){.fs-stamp{width:76px;height:76px;right:-8px;top:-26px}.fs-stamp b{font-size:30px}.pomo{left:12px;right:12px;width:auto}}
+</style>
+<script>
+{
+  const CL = document.documentElement.classList;
+  const D0 = new Date(2027,0,4), S2 = new Date(2027,1,10), MEL = new Date(2027,0,9);
+  const TIPS = [
+    "Estuda em blocos de 25 minutos com 5 de pausa. O modo foco aqui ao lado faz a contagem por ti.",
+    "Começa pela matéria que te parece mais difícil, enquanto a cabeça está fresca.",
+    "Resume cada capítulo numa página. Se não cabe, ainda não está claro.",
+    "Explica a matéria em voz alta, como se a ensinasses a um colega.",
+    "Resolve provas de anos anteriores com o relógio a contar.",
+    "Dorme bem na véspera: é durante o sono que a memória arruma o que estudaste.",
+    "Faz pausas a sério: água, uma volta curta e o telemóvel longe.",
+    "Confirma na véspera a sala, a hora e o material que podes levar.",
+    "Lê o enunciado todo antes de começar a escrever.",
+    "Reparte o tempo da prova pelas perguntas, de acordo com a cotação.",
+    "Revê primeiro as tuas notas das aulas, depois os manuais.",
+    "Tens dúvidas? Pergunta no grupo do teu curso: alguém já passou por isso."
+  ];
+  const day = 864e5, now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const n = Math.max(1, Math.floor((today - D0) / day) + 1), tot = Math.round((S2 - D0) / day);
+  const left = Math.max(0, Math.round((S2 - today) / day));
+  const cap = '<svg viewBox="0 0 120 80" aria-hidden="true"><defs><linearGradient id="cpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a3550"/><stop offset="1" stop-color="#05080f"/></linearGradient><linearGradient id="cpo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3dc93"/><stop offset=".6" stop-color="#d4a838"/><stop offset="1" stop-color="#b98a22"/></linearGradient></defs><path d="M30 34v18c0 8 14 13 30 13s30-5 30-13V34z" fill="url(#cpg)"/><path d="M60 8L4 30l56 22 56-22z" fill="url(#cpg)" stroke="#3b4a6b" stroke-width="1.5"/><path d="M60 14L18 30" stroke="#fff" stroke-opacity=".12" stroke-width="3"/><circle cx="60" cy="30" r="4" fill="url(#cpo)"/><g class="tas"><path d="M60 30C80 30 96 30 96 30v26" stroke="url(#cpo)" stroke-width="3" fill="none"/><path d="M91 54h10l2 16H89z" fill="url(#cpo)"/></g></svg>';
+
+  /* capelo */
+  document.querySelectorAll(".hl").forEach(h => { const s = document.createElement("span"); s.className = "cap"; s.innerHTML = cap; h.appendChild(s); });
+  /* fundo de folha + símbolos */
+  const hd = document.querySelector("header");
+  if (hd){
+    const fx = document.createElement("div"); fx.className = "fxpaper"; fx.setAttribute("aria-hidden","true");
+    const G = ["§","✎","20","∑","A+","⚖","✓","π","§","✎","19","★"];
+    G.forEach((g,i) => { const s = document.createElement("span"); s.textContent = g; s.style.left = (6 + i*8 + (i%3)*2) + "%"; s.style.fontSize = (18 + (i*7)%22) + "px"; s.style.animationDuration = (16 + (i*5)%12) + "s"; s.style.animationDelay = (-i*2.3) + "s"; fx.appendChild(s); });
+    hd.prepend(fx);
+  }
+  /* cartão da época */
+  const ex = document.querySelector("header .xmas.ex");
+  if (ex){
+    const mel = today < MEL ? '<p class="fq-alert">Dispensaste a alguma cadeira? A inscrição na melhoria é até 8 de janeiro.</p>' : "";
+    ex.innerHTML = '<div class="fq-top"><span class="fq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1305" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h11l5 5v11H4z"/><path d="M15 4v5h5"/><path d="M8 13h8M8 17h5"/></svg></span><div><span class="fq-tag">Época de frequências · 1.º semestre</span><span class="fq-tt">Boa sorte nas frequências!</span><span class="fq-sub">Estudo, foco e confiança, família Lusíada.</span></div></div>'
+      + '<div class="fq-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + tot + '" aria-valuenow="' + Math.min(n,tot) + '"><i style="width:' + Math.min(100, n / tot * 100).toFixed(1) + '%"></i></div>'
+      + '<div class="fq-meta"><span>Dia ' + n + ' da época</span><span>' + (left ? "Faltam " + left + " dias para o 2.º semestre (10 fev)" : "Começa hoje o 2.º semestre") + '</span></div>'
+      + '<p class="fq-tip"><b>Dica do dia:</b> ' + TIPS[(n - 1) % TIPS.length] + '</p>' + mel
+      + '<div class="fq-act"><button type="button" class="pri" id="fqFocus">⏱ Modo foco</button></div>';
+  }
+  /* folha de frequência no pop-up */
+  const pc = document.querySelector("#pop .popc");
+  if (pc){
+    const fs = document.createElement("div"); fs.className = "fsheet"; fs.setAttribute("aria-hidden","true");
+    fs.innerHTML = '<div class="fs-h"><span>Universidade Lusíada de Lisboa</span><span>Folha de frequência</span></div><div class="fs-f"><span>Nome: <i>Família Lusíada</i></span><span>Época: <i>Frequências do 1.º semestre</i></span></div><div class="fs-stamp"><b>20</b><small>valores</small></div>';
+    pc.prepend(fs);
+  }
+  /* modo foco (pomodoro 25/5) */
+  const P = document.createElement("div"); P.className = "pomo"; P.hidden = true; P.setAttribute("role","dialog"); P.setAttribute("aria-label","Modo foco");
+  P.innerHTML = '<div class="pomo-h"><span>⏱ Modo foco</span><button type="button" aria-label="Fechar" id="pmX">×</button></div><div class="pomo-r"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" stroke="rgb(255 255 255/.1)" stroke-width="7" fill="none"/><circle id="pmRing" cx="50" cy="50" r="44" stroke="#e3c46a" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><div class="t"><b id="pmT">25:00</b><small id="pmM">Estudo</small></div></div><div class="pomo-c"><button type="button" class="pri" id="pmGo">Começar</button><button type="button" id="pmR">Reiniciar</button></div><p class="pomo-n" id="pmN">25 min de estudo, 5 de pausa.</p>';
+  document.body.appendChild(P);
+  const $p = id => document.getElementById(id);
+  const LEN = {e:25*60e3, p:5*60e3};
+  let mode = "e", end = 0, rem = LEN.e, timer = 0, done = 0, ac;
+  const beep = () => { try{ ac = ac || new (window.AudioContext||window.webkitAudioContext)(); [0,.25,.5].forEach((d,i) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + d; o.frequency.value = [660,880,990][i]; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.08,t+.02); g.gain.exponentialRampToValueAtTime(.001,t+.35); o.connect(g).connect(ac.destination); o.start(t); o.stop(t+.4); }); }catch(e){} };
+  const draw = () => { const s = Math.ceil(rem/1000); $p("pmT").textContent = String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0"); $p("pmM").textContent = mode === "e" ? "Estudo" : "Pausa"; $p("pmRing").style.stroke = mode === "e" ? "#e3c46a" : "#4ade80"; $p("pmRing").style.strokeDashoffset = (276.5 * (1 - rem/LEN[mode])).toFixed(1); };
+  const tick = () => { rem = Math.max(0, end - Date.now()); if (!rem){ beep(); if (mode === "e"){ done++; $p("pmN").textContent = "Blocos concluídos: " + done + ". Faz uma pausa."; } else $p("pmN").textContent = "Blocos concluídos: " + done + ". De volta ao estudo!"; mode = mode === "e" ? "p" : "e"; rem = LEN[mode]; end = Date.now() + rem; } draw(); };
+  const stop = () => { clearInterval(timer); timer = 0; $p("pmGo").textContent = "Continuar"; };
+  $p("pmGo").onclick = () => { if (timer){ stop(); return; } try{ ac = ac || new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} end = Date.now() + rem; timer = setInterval(tick, 250); $p("pmGo").textContent = "Pausar"; };
+  $p("pmR").onclick = () => { stop(); mode = "e"; rem = LEN.e; $p("pmGo").textContent = "Começar"; draw(); };
+  $p("pmX").onclick = () => { P.hidden = true; };
+  document.addEventListener("click", e => { if (e.target.closest("#fqFocus")){ P.hidden = !P.hidden; } });
+  draw();
+}
+</script>
+</body>
+</html>
