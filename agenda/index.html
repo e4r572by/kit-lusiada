@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A minha agenda · Kit do Estudante Lusíada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1f3a;--navy2:#07152a;--ink:#14213d;--mut:#5b6475;--line:#e6e0d2;--bg:#f6f4ef;--gold:#d4a838;--goldg:linear-gradient(135deg,#f3dc93,#d4a838 55%,#b98a22)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
+button,input,select,textarea{font:inherit}
+header{position:relative;overflow:hidden;background:radial-gradient(1200px 400px at 80% -10%,#163a6b 0,transparent 60%),linear-gradient(180deg,var(--navy),var(--navy2));color:#fff;padding:22px 16px 64px}
+header .in,main{max-width:960px;margin:0 auto}
+.kback{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin:0 0 18px;padding:0 16px 0 12px;border-radius:999px;border:1px solid rgb(217 180 74/.55);background:rgb(255 255 255/.06);color:#f3dc93;font:700 14px "Plus Jakarta Sans",system-ui,sans-serif;text-decoration:none}
+.kback svg{width:18px;height:18px}
+h1{margin:0;font:700 clamp(34px,7vw,50px)/1.05 "Playfair Display",Georgia,serif}
+h1 span{font-style:italic;background:var(--goldg);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker{margin:8px 0 10px;color:#e3c46a;font:italic 600 17px "Playfair Display",Georgia,serif}
+header p.lead{margin:0;color:#d4dceb;max-width:60ch;font-size:16.5px}
+.login{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;padding:12px 14px;border-radius:16px;background:rgb(255 255 255/.07);border:1px solid rgb(217 180 74/.35);color:#e6ecf6;font-size:14.5px;max-width:640px}
+.login[hidden]{display:none}
+.login button{margin-left:auto;min-height:38px;padding:0 16px;border-radius:999px;border:0;background:var(--goldg);color:#1a1305;font-weight:700;cursor:pointer}
+main{position:relative;z-index:1;margin-top:-40px;padding:0 16px 48px}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 40px rgb(11 31 58/.08)}
+.cal{padding:18px 18px 20px}
+.cal-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.cal-h h2{margin:0 auto 0 4px;font:700 26px/1.2 "Playfair Display",Georgia,serif;color:var(--navy)}
+.ib{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;display:grid;place-items:center}
+.ib svg{width:20px;height:20px}
+.pill{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--navy);font-weight:700;cursor:pointer}
+.pri{min-height:42px;padding:0 18px;border-radius:999px;border:0;background:var(--goldg);color:#1a1305;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.wd{padding:4px 0 6px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.d{position:relative;min-height:104px;padding:6px 6px 8px;border-radius:14px;border:1px solid var(--line);background:#fff;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:3px;overflow:hidden;color:var(--ink)}
+.d:hover{border-color:#cdbf98}
+.d.out{background:#faf8f3;color:#a3a9b5}
+.d.hol{background:#fdf3f3}
+.d.today .n{background:var(--navy);color:#fff}
+.d.sel{outline:3px solid var(--gold);outline-offset:-1px}
+.d .n{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 4px;border-radius:13px;font-weight:700;font-size:13.5px}
+.chip{display:block;padding:2px 6px;border-radius:6px;font-size:11.5px;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.chip.sch{background:#eef1f6;color:#33415c;font-weight:600}
+.more{font-size:11px;font-weight:700;color:var(--mut);padding-left:4px}
+.dots{display:none;gap:3px;flex-wrap:wrap;margin-top:auto}
+.dots i{width:7px;height:7px;border-radius:50%}
+.T-freq{background:#c2263b}.T-oral{background:#7b3fd1}.T-teste{background:#e07a12}.T-trab{background:#1f7a4d}.T-aula{background:#1c5fb8}.T-outro{background:#5b6475}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:14px;font-size:13px;color:var(--mut)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.panel{padding:18px}
+.panel h3{margin:0 0 4px;font:700 21px/1.25 "Playfair Display",Georgia,serif;color:var(--navy)}
+.panel .sub{margin:0 0 12px;color:var(--mut);font-size:14px}
+.ev{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:14px;border:1px solid var(--line);margin-top:8px;background:#fff;width:100%;text-align:left;cursor:pointer;color:var(--ink)}
+.ev:hover{border-color:#cdbf98}
+.ev .bar{flex:0 0 6px;align-self:stretch;border-radius:3px}
+.ev b{display:block;font-size:15px}
+.ev small{display:block;color:var(--mut);font-size:13px}
+.ev .when{margin-left:auto;flex:0 0 auto;font-size:12.5px;font-weight:700;color:var(--navy);background:#f3efe4;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.ev.sch{cursor:default;background:#f8f9fb}
+.empty{margin:8px 0 0;padding:14px;border-radius:14px;background:#faf8f3;color:var(--mut);font-size:14px}
+.addday{margin-top:12px}
+.note{margin:18px 0 0;color:var(--mut);font-size:13px}
+/* modal */
+.ov{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgb(3 10 22/.6);backdrop-filter:blur(3px)}
+.ov[hidden]{display:none}
+.box{position:relative;width:min(460px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:24px 22px 20px;border-radius:24px;background:#fff;box-shadow:0 30px 80px rgb(0 0 0/.4)}
+.box h2{margin:0 0 14px;font:italic 700 26px/1.2 "Playfair Display",Georgia,serif;color:var(--navy)}
+.x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:none;font-size:24px;color:var(--mut);cursor:pointer}
+.f{display:grid;gap:12px}
+.f label{display:grid;gap:5px;font-size:13px;font-weight:700;color:#33415c}
+.f input,.f textarea{min-height:46px;padding:10px 12px;border-radius:12px;border:1px solid #d9d3c4;background:#fff;color:var(--ink);font-size:16px}
+.f textarea{min-height:80px;resize:vertical}
+.f input:focus,.f textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.row2{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}
+.tipos{display:flex;flex-wrap:wrap;gap:6px}
+.tipos button{min-height:38px;padding:0 12px;border-radius:999px;border:1px solid #d9d3c4;background:#fff;color:var(--ink);font-weight:700;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.tipos button i{width:9px;height:9px;border-radius:50%}
+.tipos button[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:#fff}
+.acts{display:flex;gap:8px;margin-top:4px}
+.acts .pri{flex:1;justify-content:center;min-height:48px}
+.del{min-height:48px;padding:0 16px;border-radius:999px;border:1px solid #f0b8bd;background:#fff;color:#b4232f;font-weight:700;cursor:pointer}
+.err{margin:0;color:#b4232f;font-size:13.5px}
+.err:empty{display:none}
+@media(max-width:760px){
+  .cols{grid-template-columns:1fr}
+  .d{min-height:58px;padding:4px;align-items:center}
+  .d .chip,.d .more{display:none}
+  .d .dots{display:flex;justify-content:center}
+  .cal{padding:14px 10px 16px}
+  .grid{gap:4px}
+  .cal-h h2{font-size:22px;width:100%;margin:0 0 4px 4px;order:-1}
+  .ev{flex-wrap:wrap}
+  .ev .when{order:-1;margin:0 0 2px 18px;flex-basis:auto}
+  .ev .bar{min-height:36px}
+}
+</style>
+</head>
+<body>
+<header><div class="in">
+<a class="kback" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Voltar ao Kit do Estudante</a>
+<h1>A minha <span>agenda</span></h1>
+<p class="kicker">Estudantes da Universidade Lusíada de Lisboa</p>
+<p class="lead">Aponta as frequências, as orais, os testes e as entregas de trabalhos, e vê tudo mês a mês, junto com as datas do calendário escolar.</p>
+<div class="login" id="loginHint" hidden><span>Sem conta, a agenda fica guardada só neste telemóvel. Entra para a teres em qualquer lado.</span><button type="button" id="loginBtn">Entrar ou criar conta</button></div>
+</div></header>
+
+<main>
+<section class="card cal" aria-label="Calendário do mês">
+  <div class="cal-h">
+    <h2 id="mes"></h2>
+    <button type="button" class="ib" id="prev" aria-label="Mês anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <button type="button" class="pill" id="hoje">Hoje</button>
+    <button type="button" class="ib" id="next" aria-label="Mês seguinte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+    <button type="button" class="pri" id="novo">＋ Novo evento</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="legend" id="legend"></div>
+</section>
+
+<div class="cols">
+  <section class="card panel" aria-labelledby="diaT">
+    <h3 id="diaT">Dia</h3>
+    <p class="sub" id="diaS"></p>
+    <div id="diaL"></div>
+    <button type="button" class="pri addday" id="addDay">＋ Adicionar neste dia</button>
+  </section>
+  <section class="card panel" aria-labelledby="proxT">
+    <h3 id="proxT">Próximos eventos</h3>
+    <p class="sub">Os teus próximos eventos e as datas do calendário escolar.</p>
+    <div id="prox"></div>
+  </section>
+</div>
+<p class="note">Ferramenta feita por alunos, não é oficial. Confirma sempre as datas com os professores e os avisos da Universidade.</p>
+<div style="display:flex;justify-content:center;margin:24px 0 0"><a class="kback" href="../" style="margin:0;background:#0b1f3a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Voltar ao Kit do Estudante</a></div>
+</main>
+
+<div class="ov" id="ov" hidden>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="fT">
+    <button type="button" class="x" id="fX" aria-label="Fechar">×</button>
+    <h2 id="fT">Novo evento</h2>
+    <form class="f" id="form">
+      <div><div style="font-size:13px;font-weight:700;color:#33415c;margin-bottom:6px">Tipo</div><div class="tipos" id="tipos"></div></div>
+      <label>Cadeira ou título<input id="fTit" maxlength="80" required placeholder="Ex.: Direito Constitucional"></label>
+      <div class="row2"><label>Data<input type="date" id="fData" required></label><label>Hora (opcional)<input type="time" id="fHora"></label></div>
+      <label>Notas (opcional)<textarea id="fNotas" maxlength="400" placeholder="Sala, matéria, o que levar…"></textarea></label>
+      <p class="err" id="fErr"></p>
+      <div class="acts"><button type="button" class="del" id="fDel" hidden>Apagar</button><button type="submit" class="pri">Guardar</button></div>
+    </form>
+  </div>
+</div>
+
+<script>
+{
+const KEY = "agenda-lusiada-v1";
+const TIPOS = [["freq","Frequência"],["oral","Oral"],["teste","Teste"],["trab","Trabalho"],["aula","Aula"],["outro","Outro"]];
+const TN = Object.fromEntries(TIPOS);
+const CAL = [
+  ["2026-09-01", null, "Início do ano escolar"],
+  ["2026-09-09", null, "Início das aulas do 1.º semestre"],
+  ["2026-12-19", "2027-01-02", "Férias de Natal", "f"],
+  ["2027-01-04", null, "Início das frequências e exames do 1.º semestre"],
+  ["2027-02-10", null, "Início das aulas do 2.º semestre"],
+  ["2027-03-20", "2027-03-29", "Férias da Páscoa", "f"],
+  ["2027-03-22", null, "Dia da Universidade Lusíada"],
+  ["2027-05-27", null, "Corpo de Deus, feriado nacional", "f"],
+  ["2027-05-31", null, "Início das frequências e exames do 2.º semestre"],
+  ["2027-06-10", null, "Dia de Portugal, feriado nacional", "f"],
+  ["2027-06-26", null, "Entrega das cartas de curso, Lisboa"],
+  ["2027-07-01", null, "Início dos exames da 2.ª época"],
+  ["2027-08-31", null, "Fim do ano escolar"],
+  ["2027-09-15", "2027-10-29", "Exames de finalistas", "f"]
+];
+const MES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const DSEM = ["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const todayISO = () => iso(new Date());
+
+let state = {e: []};
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} window.KitConta?.guardar("agenda", state); }
+try{ const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.e)) state = s; }catch(e){}
+
+const now = new Date();
+let vy = now.getFullYear(), vm = now.getMonth(), sel = todayISO(), editId = null, tipo = "freq";
+
+function schoolOn(ds){
+  return CAL.filter(([a, b]) => b ? (ds >= a && ds <= b) : ds === a);
+}
+function evsOn(ds){
+  return state.e.filter(e => e.d === ds).sort((a, b) => (a.h || "99").localeCompare(b.h || "99"));
+}
+function fmtDia(ds){ const d = parse(ds); return DSEM[d.getDay()] + ", " + d.getDate() + " de " + MES[d.getMonth()]; }
+function rel(ds){
+  const n = Math.round((parse(ds) - parse(todayISO())) / 864e5);
+  return n === 0 ? "hoje" : n === 1 ? "amanhã" : n < 0 ? "passou" : n < 7 ? "daqui a " + n + " dias" : n < 14 ? "daqui a 1 semana" : n < 60 ? "daqui a " + Math.round(n / 7) + " semanas" : "daqui a " + Math.round(n / 30) + " meses";
+}
+
+function renderGrid(){
+  $("mes").textContent = MES[vm].replace(/^./, c => c.toUpperCase()) + " de " + vy;
+  const first = new Date(vy, vm, 1), start = new Date(first); start.setDate(1 - ((first.getDay() + 6) % 7));
+  let h = ["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"].map(w => `<div class="wd">${w}</div>`).join("");
+  const t = todayISO();
+  for (let i = 0; i < 42; i++){
+    const d = new Date(start); d.setDate(start.getDate() + i);
+    if (i === 35 && d.getMonth() !== vm) break;
+    const ds = iso(d), ev = evsOn(ds), sc = schoolOn(ds), hol = sc.some(x => x[3] === "f");
+    const items = [...ev.map(e => `<span class="chip T-${e.tipo}">${e.h ? e.h + " " : ""}${esc(e.t)}</span>`), ...sc.filter(x => !x[1] || x[0] === ds).map(x => `<span class="chip sch">${esc(x[2])}</span>`)];
+    const cls = ["d", d.getMonth() !== vm ? "out" : "", hol ? "hol" : "", ds === t ? "today" : "", ds === sel ? "sel" : ""].join(" ");
+    const lab = d.getDate() + " de " + MES[d.getMonth()] + (ev.length ? ", " + ev.length + " evento" + (ev.length > 1 ? "s" : "") : "");
+    h += `<button type="button" class="${cls}" data-d="${ds}" aria-label="${lab}"><span class="n">${d.getDate()}</span>${items.slice(0, 3).join("")}${items.length > 3 ? `<span class="more">+${items.length - 3}</span>` : ""}<span class="dots">${ev.map(e => `<i class="T-${e.tipo}"></i>`).join("")}${sc.length && !ev.length ? '<i style="background:#b8c0cf"></i>' : ""}</span></button>`;
+  }
+  $("grid").innerHTML = h;
+}
+function renderDay(){
+  $("diaT").textContent = fmtDia(sel).replace(/^./, c => c.toUpperCase());
+  const ev = evsOn(sel), sc = schoolOn(sel);
+  $("diaS").textContent = ev.length ? ev.length + " evento" + (ev.length > 1 ? "s" : "") : "Sem eventos teus neste dia.";
+  $("diaL").innerHTML = sc.map(x => `<div class="ev sch"><span class="bar" style="background:#b8c0cf"></span><div><b>${esc(x[2])}</b><small>Calendário escolar</small></div></div>`).join("")
+    + ev.map(e => `<button type="button" class="ev" data-id="${e.id}"><span class="bar T-${e.tipo}"></span><div><b>${esc(e.t)}</b><small>${TN[e.tipo]}${e.h ? " · " + e.h : ""}${e.n ? " · " + esc(e.n) : ""}</small></div></button>`).join("");
+}
+function renderProx(){
+  const t = todayISO();
+  const mine = state.e.filter(e => e.d >= t).map(e => ({...e, s: 0}));
+  const sch = CAL.filter(x => (x[1] || x[0]) >= t).map(x => ({d: x[0] < t ? t : x[0], t: x[2], s: 1, end: x[1]}));
+  const all = [...mine, ...sch].sort((a, b) => a.d.localeCompare(b.d) || a.s - b.s || (a.h || "99").localeCompare(b.h || "99")).slice(0, 8);
+  $("prox").innerHTML = all.length ? all.map(e => e.s
+    ? `<div class="ev sch"><span class="bar" style="background:#b8c0cf"></span><div><b>${esc(e.t)}</b><small>Calendário escolar · ${fmtDia(e.d)}</small></div><span class="when">${rel(e.d)}</span></div>`
+    : `<button type="button" class="ev" data-id="${e.id}"><span class="bar T-${e.tipo}"></span><div><b>${esc(e.t)}</b><small>${TN[e.tipo]} · ${fmtDia(e.d)}${e.h ? ", " + e.h : ""}</small></div><span class="when">${rel(e.d)}</span></button>`).join("")
+    : `<p class="empty">Ainda não tens eventos. Carrega em «Novo evento» para começares.</p>`;
+}
+function render(){ renderGrid(); renderDay(); renderProx(); }
+
+$("legend").innerHTML = TIPOS.map(([k, n]) => `<span><i class="T-${k}"></i>${n}</span>`).join("") + '<span><i style="background:#b8c0cf"></i>Calendário escolar</span>';
+$("tipos").innerHTML = TIPOS.map(([k, n]) => `<button type="button" data-t="${k}" aria-pressed="false"><i class="T-${k}"></i>${n}</button>`).join("");
+$("tipos").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; tipo = b.dataset.t; markTipo(); });
+function markTipo(){ $("tipos").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === tipo)); }
+
+function openForm(id, ds){
+  editId = id || null;
+  const e = id ? state.e.find(x => x.id === id) : null;
+  tipo = e ? e.tipo : "freq"; markTipo();
+  $("fT").textContent = e ? "Editar evento" : "Novo evento";
+  $("fTit").value = e ? e.t : ""; $("fData").value = e ? e.d : (ds || sel); $("fHora").value = e ? (e.h || "") : ""; $("fNotas").value = e ? (e.n || "") : "";
+  $("fDel").hidden = !e; $("fErr").textContent = "";
+  $("ov").hidden = false; setTimeout(() => $("fTit").focus(), 30);
+}
+const closeForm = () => { $("ov").hidden = true; };
+$("fX").onclick = closeForm;
+$("ov").addEventListener("click", e => { if (e.target === $("ov")) closeForm(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("ov").hidden) closeForm(); });
+$("form").onsubmit = e => {
+  e.preventDefault();
+  const t = $("fTit").value.trim(), d = $("fData").value;
+  if (!t || !/^\d{4}-\d{2}-\d{2}$/.test(d)){ $("fErr").textContent = "Escreve um título e escolhe a data."; return; }
+  if (!editId && state.e.length >= 500){ $("fErr").textContent = "Chegaste ao limite de 500 eventos. Apaga alguns antigos."; return; }
+  const ev = {id: editId || (Date.now().toString(36) + Math.random().toString(36).slice(2, 6)), t, tipo, d, h: $("fHora").value || "", n: $("fNotas").value.trim()};
+  state.e = state.e.filter(x => x.id !== ev.id).concat(ev);
+  sel = d; const dd = parse(d); vy = dd.getFullYear(); vm = dd.getMonth();
+  save(); render(); closeForm();
+};
+$("fDel").onclick = () => {
+  if (!editId || !confirm("Apagar este evento?")) return;
+  state.e = state.e.filter(x => x.id !== editId); save(); render(); closeForm();
+};
+
+$("grid").addEventListener("click", e => { const b = e.target.closest("[data-d]"); if (!b) return; sel = b.dataset.d; const d = parse(sel); if (d.getMonth() !== vm){ vy = d.getFullYear(); vm = d.getMonth(); } render(); if (matchMedia("(max-width:760px)").matches) $("diaT").scrollIntoView({behavior:"smooth", block:"start"}); });
+document.addEventListener("click", e => { const b = e.target.closest(".ev[data-id]"); if (b) openForm(b.dataset.id); });
+$("prev").onclick = () => { vm--; if (vm < 0){ vm = 11; vy--; } renderGrid(); };
+$("next").onclick = () => { vm++; if (vm > 11){ vm = 0; vy++; } renderGrid(); };
+$("hoje").onclick = () => { const n = new Date(); vy = n.getFullYear(); vm = n.getMonth(); sel = todayISO(); render(); };
+$("novo").onclick = () => openForm(null, sel);
+$("addDay").onclick = () => openForm(null, sel);
+
+/* conta */
+const hint = () => { $("loginHint").hidden = !window.KitConta || !!window.KitConta.utilizador?.(); };
+window.addEventListener("kitconta", hint);
+$("loginBtn").onclick = () => window.KitConta?.abrir("entrar");
+(window.KitContaQ = window.KitContaQ || []).push(["agenda", () => state, d => { if (d && Array.isArray(d.e)){ state = d; try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} render(); } }, () => { state = {e: []}; try{ localStorage.removeItem(KEY); }catch(e){} render(); }]);
+render();
+setTimeout(hint, 400);
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="../conta.js"></script>
+</body>
+</html>

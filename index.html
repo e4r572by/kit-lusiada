@@ -125,7 +125,7 @@ header p{margin:0;color:#d4dceb;max-width:56ch;font-size:17px}
 <div class="hero"><div class="hl-l">
 <p class="sub">A comunidade de estudantes da Universidade Lusíada de Lisboa no WhatsApp e as ferramentas para o dia a dia, num só link.</p>
 <div class="ctas"><a class="join" href="https://chat.whatsapp.com/BXpqvbu3RtS0waGf6LV7Pf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>Entrar na comunidade</a><a class="ghost" href="#ferramentas">Ver ferramentas</a></div>
-<ul class="stats"><li><b>11</b><span>grupos</span></li><li><b>14</b><span>cursos com datas de orais</span></li><li><b>3</b><span>ferramentas</span></li></ul>
+<ul class="stats"><li><b>11</b><span>grupos</span></li><li><b>14</b><span>cursos com datas de orais</span></li><li><b>4</b><span>ferramentas</span></li></ul>
 </div>
 <aside class="hero-card" aria-label="Próxima data"><div class="hc-top"><span class="dot"></span>Calendário escolar</div><div id="heroNext"></div><a href="#calendario">Ver calendário completo →</a></aside>
 </div>
@@ -182,6 +182,10 @@ a.g:hover{border-color:var(--yel)}
   <a class="tool" href="faltas/">
     <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#143665"/><rect x="14" y="18" width="36" height="32" rx="5" fill="#fff"/><rect x="14" y="18" width="36" height="9" rx="4" fill="#fad00c"/><path d="M23 38l6 6 12-12" stroke="#143665" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <div><h2>Contar as minhas faltas</h2><p>Marca os dias das aulas e vê quantas faltas ainda podes dar.</p><b>Abrir</b></div>
+  </a>
+  <a class="tool" href="agenda/">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#143665"/><rect x="14" y="18" width="36" height="32" rx="5" fill="#fff"/><rect x="14" y="18" width="36" height="9" rx="4" fill="#fad00c"/><rect x="20" y="13" width="4" height="9" rx="2" fill="#fff"/><rect x="40" y="13" width="4" height="9" rx="2" fill="#fff"/><circle cx="25" cy="36" r="3" fill="#c2263b"/><circle cx="35" cy="36" r="3" fill="#7b3fd1"/><circle cx="25" cy="44" r="3" fill="#1f7a4d"/><rect x="32" y="41" width="12" height="6" rx="2" fill="#fad00c"/></svg>
+    <div><h2>A minha agenda</h2><p>Aponta frequências, orais, testes e trabalhos e vê tudo mês a mês.</p><b>Abrir</b></div>
   </a>
   <a class="tool" href="#calendario">
     <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#143665"/><rect x="14" y="18" width="36" height="32" rx="5" fill="#fff"/><rect x="14" y="18" width="36" height="9" rx="4" fill="#fad00c"/><rect x="20" y="32" width="7" height="6" rx="1" fill="#143665"/><rect x="30" y="32" width="7" height="6" rx="1" fill="#143665"/><rect x="40" y="32" width="5" height="6" rx="1" fill="#fad00c"/><rect x="20" y="41" width="7" height="5" rx="1" fill="#143665"/></svg>
@@ -653,6 +657,7 @@ document.getElementById("rules").innerHTML = R.map(([t, d]) => `<li><strong>${t}
     [/calend|f[ée]rias|natal|p[áa]scoa|semestre|in[íi]cio|aulas come/i, "O calendário escolar está na secção Calendário, com a data que está a decorrer em destaque e o ano todo.", "calendario"],
     [/oral|orais/i, "As datas das orais do 1.º semestre estão em Datas das orais: escolhe o curso e o ano e aparecem todas as cadeiras.", "orais"],
     [/m[ée]dia|nota|dispens|fator/i, "Para calcular a média usa a Calculadora de média, nas Ferramentas. Com 11,5 dispensas a frequência.", "ferramentas"],
+    [/agenda|evento|apontar|marcar/i, "A Agenda, nas Ferramentas, deixa-te apontar frequências, orais, testes e trabalhos e vê-los mês a mês, junto com o calendário escolar. Com conta, fica guardada em qualquer telemóvel.", "ferramentas"],
     [/falta|presen/i, "O Contador de faltas, nas Ferramentas, diz-te quantas faltas ainda podes dar (limite de 30%).", "ferramentas"],
     [/grupo|whatsapp|comunidade|entrar/i, "Os grupos estão na secção Grupos: toca num para entrares diretamente.", "grupos"],
     [/regra/i, "As regras da comunidade estão no fim da página.", "regras"],

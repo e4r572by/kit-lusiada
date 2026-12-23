@@ -187,6 +187,7 @@
       nome = ""; btn.classList.remove("in"); btn.innerHTML = icon + "<span>Entrar</span>";
       if (antes) limparLocal();
     }
+    window.dispatchEvent(new CustomEvent("kitconta", { detail: { user, nome } }));
   }
   sb.auth.onAuthStateChange((ev, s) => {
     setTimeout(() => {
@@ -196,7 +197,7 @@
     }, 0);
   });
 
-  window.KitConta = { guardar, ligar };
+  window.KitConta = { guardar, ligar, utilizador: () => user, abrir: v => show(v || (user ? "conta" : "entrar")) };
   (window.KitContaQ || []).forEach(a => ligar(...a));
   window.KitContaQ = { push: a => ligar(...a) };
 })();
