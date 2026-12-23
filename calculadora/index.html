@@ -86,6 +86,7 @@ header small{display:block;margin-top:10px;color:var(--yel);font-size:14px}
   </div>
 </div>
 <header><div class="in">
+<a class="kback" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Voltar ao Kit do Estudante</a>
 <div class="xmas" role="note"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v2h-4z" fill="#e8c66a"/><circle cx="12" cy="14" r="8" fill="url(#ob)"/><defs><radialGradient id="ob" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff8f8f"/><stop offset=".5" stop-color="#c8102e"/><stop offset="1" stop-color="#6d0a12"/></radialGradient></defs><path d="M5 13c3 2 11 2 14 0" stroke="#e8c66a" stroke-width="1.2" fill="none"/></svg>Feliz Natal! <span>Boas Festas</span><button class="mus" type="button" data-tune="natal" data-l="♪ Música de Natal" aria-pressed="false">♪ Música de Natal</button></div><div class="xmas ny" role="note">Feliz Ano Novo! Bom 2027 🎉 <button class="mus" type="button" data-tune="ano" data-l="♪ Música de Ano Novo" aria-pressed="false">♪ Música de Ano Novo</button></div>
 <div class="xmas ex" role="note">Boa sorte nas frequências! 📚</div>
 <div class="cdbox" role="timer" aria-label="Contagem decrescente para 2027"><span class="cl" id="cdl">Faltam para 2027</span><div class="cdg"><div><b id="cdD">0</b><span>dias</span></div><div><b id="cdH">00</b><span>horas</span></div><div><b id="cdM">00</b><span>min</span></div><div><b id="cdS">00</b><span>seg</span></div></div></div>
@@ -154,6 +155,7 @@ h2{font-size:20px;margin:30px 0 4px}
   <p><strong>Deixa vazia a nota que ainda não tens</strong> e a calculadora diz-te quanto precisas de tirar para dispensar a frequência (11,5).</p>
   <p>Ferramenta feita por alunos, não é oficial. As regras de cada cadeira estão na ficha da unidade curricular e no regulamento da Lusíada. Confirma sempre lá.</p>
 </section>
+<div class="kback-end"><a class="kback" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Voltar ao Kit do Estudante</a></div>
 </main>
 
 <script>
@@ -504,5 +506,13 @@ header .xmas.ex .fq-tt{display:block;font:italic 600 22px/1.2 "Playfair Display"
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="../conta.js"></script>
+<style id="kback">
+.kback{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin:0 0 18px;padding:0 16px 0 12px;border-radius:999px;border:1px solid rgb(217 180 74/.55);background:rgb(255 255 255/.06);color:#f3dc93;font:700 14px "Plus Jakarta Sans",system-ui,sans-serif;text-decoration:none}
+.kback:hover{background:rgb(217 180 74/.15)}
+.kback svg{width:18px;height:18px}
+.kback-end{display:flex;justify-content:center;margin:28px 0 8px}
+.kback-end .kback{margin:0;background:#0b1f3a;color:#f3dc93}
+header .in{position:relative;z-index:1}
+</style>
 </body>
 </html>
