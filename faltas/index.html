@@ -149,7 +149,8 @@ main{max-width:760px;margin:-48px auto 0;padding:0 16px 40px;position:relative;z
     <li>Sem aulas no Corpo de Deus, quinta-feira, 27 de maio</li>
   </ul>
   <p><strong>Aulas não dadas:</strong> se um professor faltar ou a faculdade fechar num dia de aulas, carrega no + de «Aulas não dadas». Essa aula sai da contagem e o teu limite de faltas é recalculado.</p>
-  <p> As faltas ficam guardadas só neste telemóvel. Ferramenta feita por alunos, não é oficial: confirma as regras de assiduidade no regulamento da Lusíada.</p>
+  <p><strong>Aulas extra:</strong> se houver uma reposição ou uma aula a mais fora do horário habitual, carrega no + de «Aulas extra». Essa aula entra na contagem e o limite de faltas sobe de acordo.</p>
+  <p>As faltas ficam guardadas neste telemóvel e, se entrares com a tua conta, ficam também guardadas na conta. Ferramenta feita por alunos, não é oficial: confirma as regras de assiduidade no regulamento da Lusíada.</p>
 </section>
 <div class="kback-end"><a class="kback" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Voltar ao Kit do Estudante</a></div>
 </main>
@@ -181,15 +182,15 @@ let state = {c:[{n:"", d:{}, f:0}]};
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} window.KitConta?.guardar("faltas", state); }
 
 function out(c){
-  const k0 = count(c.d), f = int(c.f), x = Math.min(int(c.x), k0.total);
-  const k = {total: k0.total - x, left: k0.left};
+  const k0 = count(c.d), f = int(c.f), x = Math.min(int(c.x), k0.total), e = int(c.e);
+  const k = {total: k0.total - x + e, left: k0.left};
   if (!k.total) return {cls:"", w:0, stats:"", html:`<div class="hint">Toca nos dias em que tens esta cadeira.</div>`};
   const max = Math.floor(k.total * 0.3), rest = max - f, w = Math.min(100, f / Math.max(max, 1) * 100);
   const cls = rest < 0 ? "no" : rest <= Math.max(1, Math.round(max * 0.25)) ? "warn" : "ok";
   const tt = rest < 0 ? "Passaste o limite de faltas" : rest === 0 ? "Não podes dar mais nenhuma falta" : rest === 1 ? "Só podes dar mais 1 falta" : `Ainda podes dar ${rest} faltas`;
   return {cls, w,
-    stats:`<div><b>${k.total}</b><span>aulas que contam${x ? ` (${x} não dada${x > 1 ? "s" : ""})` : ""}</span></div><div><b>${k.left}</b><span>aulas por dar</span></div><div><b>${max}</b><span>faltas permitidas</span></div>`,
-    html:`<div class="out"><span class="n">${Math.max(rest, 0)}</span><div><div class="t">${tt}</div><div class="sub">${f} de ${max} faltas usadas${rest < 0 ? ` · ${-rest} a mais` : ""}</div></div></div>`};
+    stats:`<div><b>${k.total}</b><span>aulas que contam${x || e ? ` (${[x ? x + " não dada" + (x > 1 ? "s" : "") : "", e ? e + " extra" : ""].filter(Boolean).join(", ")})` : ""}</span></div><div><b>${k.left}</b><span>aulas por dar</span></div><div><b>${max}</b><span>faltas permitidas</span></div>`,
+    html:`<div class="out"><span class="n">${Math.max(rest, 0)}</span><div><div class="t">${tt}</div><div class="sub">${f} de ${max} faltas usadas${rest < 0 ? ` · ${-rest} a mais` : ""}</div></div></div><p class="aviso-cal"><b>⚠ Atenção:</b> confirma sempre pelo calendário o número de aulas que ainda vais ter. Este contador pode ter erros.</p>`};
 }
 
 function render(){
@@ -205,6 +206,7 @@ function render(){
       <div class="stats" id="st${i}">${o.stats}</div>
       <div class="fal"><span class="lab" style="margin:0">Faltas injustificadas</span><div class="step"><button type="button" data-m="${i}" aria-label="Menos uma falta">−</button><input id="f${i}" data-i="${i}" data-k="f" inputmode="numeric" value="${int(c.f)}" aria-label="Faltas injustificadas"><button type="button" data-p="${i}" aria-label="Mais uma falta">+</button></div></div>
       <div class="fal"><span class="lab" style="margin:0">Aulas não dadas<br><small>professor faltou, faculdade fechou…</small></span><div class="step"><button type="button" data-xm="${i}" aria-label="Menos uma aula não dada">−</button><input id="x${i}" data-i="${i}" data-k="x" inputmode="numeric" value="${int(c.x)}" aria-label="Aulas não dadas"><button type="button" data-xp="${i}" aria-label="Mais uma aula não dada">+</button></div></div>
+      <div class="fal"><span class="lab" style="margin:0">Aulas extra<br><small>reposições, aulas a mais…</small></span><div class="step"><button type="button" data-em="${i}" aria-label="Menos uma aula extra">−</button><input id="e${i}" data-i="${i}" data-k="e" inputmode="numeric" value="${int(c.e)}" aria-label="Aulas extra"><button type="button" data-ep="${i}" aria-label="Mais uma aula extra">+</button></div></div>
       <div id="o${i}">${o.html}</div>
       <div class="bar" aria-hidden="true"><i id="b${i}" style="width:${o.w}%"></i></div>
     </section>`;
@@ -225,6 +227,8 @@ $("list").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.del !== undefined){ state.c.splice(+b.dataset.del, 1); if (!state.c.length) state.c.push({n:"", d:{}, f:0}); render(); save(); return; }
   if (b.dataset.w){ const c = state.c[b.dataset.i]; c.d[b.dataset.w] = c.d[b.dataset.w] ? 0 : 1; render(); save(); return; }
+  const ei = b.dataset.ep ?? b.dataset.em;
+  if (ei !== undefined){ const c = state.c[ei]; c.e = Math.max(0, int(c.e) + (b.dataset.ep !== undefined ? 1 : -1)); $("e" + ei).value = c.e; update(+ei); save(); return; }
   const xi = b.dataset.xp ?? b.dataset.xm;
   if (xi !== undefined){ const c = state.c[xi]; c.x = Math.max(0, int(c.x) + (b.dataset.xp !== undefined ? 1 : -1)); $("x" + xi).value = c.x; update(+xi); save(); return; }
   const i = b.dataset.p ?? b.dataset.m; if (i === undefined) return;
@@ -506,6 +510,10 @@ header .xmas.ex .fq-tt{display:block;font:italic 600 22px/1.2 "Playfair Display"
 .kback-end{display:flex;justify-content:center;margin:28px 0 8px}
 .kback-end .kback{margin:0;background:#0b1f3a;color:#f3dc93}
 header .in{position:relative;z-index:1}
+</style>
+<style id="avisocal">
+.aviso-cal{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#fff6db;border:1px solid #e8c66a;border-left:4px solid #d4a838;color:#5a4205;font-size:13.5px;line-height:1.45}
+.aviso-cal b{color:#7a5500}
 </style>
 </body>
 </html>
