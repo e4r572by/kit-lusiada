@@ -660,8 +660,8 @@ const R = [
 ];
 document.getElementById("rules").innerHTML = R.map(([t, d]) => `<li><strong>${t}</strong>${d}</li>`).join("");
 {
-  const SEC = {grupos:"Grupos",ferramentas:"Ferramentas",orais:"Datas das orais",calendario:"Calendário",caloiro:"Dicionário do caloiro",contactos:"Contactos",regras:"Regras"};
-  const OPEN = {orais:"orbox",calendario:"calbox",caloiro:"dicbox",regras:"regras"};
+  const SEC = {grupos:"Grupos",ferramentas:"Ferramentas",frequencias:"Datas das frequências",orais:"Datas das orais",calendario:"Calendário",caloiro:"Dicionário do caloiro",contactos:"Contactos",regras:"Regras"};
+  const OPEN = {frequencias:"frbox",orais:"orbox",calendario:"calbox",caloiro:"dicbox",regras:"regras"};
   const fmtOR = OR.map(c => c.c + ": " + Object.entries(c.y).map(([y, l]) => y + ".º ano — " + l.map(([n, d]) => n + " (" + d.split(/[ |]/).map(x => { const [m, dd] = x.split("-"); return +dd + "/" + +m; }).join(d.includes("|") ? " ou " : " e ") + ")").join("; ")).join(" | ")).join("\n");
   const KNOW = [
     "SITE: Kit do Estudante Lusíada, para estudantes da Universidade Lusíada de Lisboa. Feito por alunos, não oficial.",
@@ -762,7 +762,34 @@ document.getElementById("rules").innerHTML = R.map(([t, d]) => `<li><strong>${t}
     });
   }
   function msg(role, text){ const d = document.createElement("div"); d.className = "ai-m " + role; render(d, text); log.append(d); log.scrollTop = log.scrollHeight; return d; }
-  function faq(q){ for (const [re, t, sec] of FAQ) if (re.test(q)) return t + " [[" + sec + "]]"; return "Não encontrei isso no site. Fala com o Tomás ou o Igor, que te ajudam. [[contactos]]"; }
+  function datas(q){
+    const F = window.FREQ, E = window.EX2; if (!F) return null;
+    const nz = x => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/^Opção [IVX0-9]* ?· ?/i, "").replace(/[^a-z0-9]+/gi, " ").trim().toLowerCase();
+    const STOP = new Set(["de","do","da","dos","das","e","a","o","ao","as","os","em","no","na"]);
+    const qn = " " + nz(q) + " ", ex2 = /2\.?\s*[ªa]?\s*epoca|recurso|segunda epoca/.test(qn);
+    if (/ ora(l|is) /.test(qn) && !/ frequ/.test(qn)) return null;
+    const p = window.KitConta?.perfil?.() || {};
+    const hits = [];
+    for (const [curso, anos] of Object.entries(F)) for (const [ano, rows] of Object.entries(anos)) for (const r of rows){
+      const n = nz(r[0]); if (n.length < 3) continue;
+      let sc = 0;
+      if (qn.includes(" " + n + " ")) sc = 100 + n.length;
+      else { const w = n.split(" ").filter(x => x.length > 2 && !STOP.has(x)); if (w.length >= 2){ const k = w.filter(x => qn.includes(" " + x + " ")).length; if (k === w.length) sc = 50 + n.length; } }
+      if (!sc) continue;
+      if (p.curso === curso) sc += 1000; if (p.curso === curso && String(p.ano) === ano) sc += 500;
+      hits.push({sc, curso, ano, r});
+    }
+    if (!hits.length) return null;
+    hits.sort((a, b) => b.sc - a.sc);
+    const top = hits[0].sc >= 1000 ? hits.filter(h => h.curso === hits[0].curso) : hits;
+    const best = top.filter(h => nz(h.r[0]) === nz(top[0].r[0])).slice(0, 5);
+    const MS = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"], DS = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+    const fd = (d, h) => { const [y, m, dd] = d.split("-").map(Number), dt = new Date(y, m - 1, dd); return DS[dt.getDay()] + ", " + dd + " de " + MS[m - 1] + ", às " + h.replace(":", "h"); };
+    const linhas = best.map(h => { const ex = (E?.[h.curso]?.[h.ano] || []).find(x => nz(x[0]) === nz(h.r[0]));
+      return (best.length > 1 || h.sc < 1000 ? h.curso + " (" + h.ano + ".º ano): " : "") + (ex2 && ex ? "exame da 2.ª época a " + fd(ex[1], ex[2]) : "1.ª frequência a " + fd(h.r[1], h.r[2]) + (ex ? "; exame da 2.ª época a " + fd(ex[1], ex[2]) : "")) + "."; });
+    return "📅 " + best[0].r[0] + "\n" + linhas.join("\n") + "\nConfirma sempre na Secretaria Virtual até 48 horas antes. [[frequencias]]";
+  }
+  function faq(q){ const dd = datas(q); if (dd) return dd; for (const [re, t, sec] of FAQ) if (re.test(q)) return t + " [[" + sec + "]]"; return "Não encontrei isso no site. Fala com o Tomás ou o Igor, que te ajudam. [[contactos]]"; }
   async function ask(q){
     if (busy || !q.trim()) return;
     const n = parseInt(q.trim(), 10);
@@ -1205,6 +1232,7 @@ header .xmas.ex .fq-tt{display:block;font:italic 600 22px/1.2 "Playfair Display"
 }
 </script>
 <script src="frequencias.js"></script>
+<script src="exames2.js"></script>
 <script>
 {
   const F = window.FREQ || {}, fc = document.getElementById("fc"), fy = document.getElementById("fy"), fl = document.getElementById("fl");
