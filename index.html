@@ -768,9 +768,12 @@ document.getElementById("rules").innerHTML = R.map(([t, d]) => `<li><strong>${t}
     const STOP = new Set(["de","do","da","dos","das","e","a","o","ao","as","os","em","no","na"]);
     const qn = " " + nz(q) + " ", ex2 = /2\.?\s*[ªa]?\s*epoca|recurso|segunda epoca/.test(qn);
     if (/ ora(l|is) /.test(qn) && !/ frequ/.test(qn)) return null;
-    const intent = /frequ|exame|recurso|epoca|data|quando|dia|hora/.test(qn);
+    const intent = /freq|exame|recurso|epoca|data|quando|dia|hora/.test(qn);
     const COMUM = new Set(["eu","tu","me","se","ja","ha","um","so","la","sim","nao","oi","ola","qual","que","dia","hora","data","isso","uma"]);
     const toks = qn.trim().split(" ").filter(x => x.length >= 2 && !STOP.has(x) && !COMUM.has(x));
+    const INT = new Set(["frequencia","frequencias","freq","exame","exames","recurso","epoca","segunda","quando","data","datas","hora","horas","dia","cadeira","cadeiras","primeira","1a","2a","qual","e","sao","era","vai","ser","tenho","minha","meu","da","das"]);
+    const cw = toks.filter(x => !INT.has(x) && x.length >= 3);
+    const quase = (x, y) => { if (Math.abs(x.length - y.length) > 1) return false; let i = 0, j = 0, d = 0; while (i < x.length && j < y.length){ if (x[i] === y[j]){ i++; j++; continue; } if (++d > 1) return false; if (x.length > y.length) i++; else if (y.length > x.length) j++; else { i++; j++; } } return d + (x.length - i) + (y.length - j) <= 1; };
     const p = window.KitConta?.perfil?.() || {};
     const hits = [];
     for (const [curso, anos] of Object.entries(F)) for (const [ano, rows] of Object.entries(anos)) for (const r of rows){
@@ -779,20 +782,24 @@ document.getElementById("rules").innerHTML = R.map(([t, d]) => `<li><strong>${t}
       const sig = n.split(" ").filter(x => x && !STOP.has(x)), sigla = sig.map(x => /^[ivx]+$/.test(x) ? x : x[0]).join("");
       if (qn.includes(" " + n + " ")) sc = 100 + n.length;
       else if (intent && sigla.length >= 2 && toks.includes(sigla)) sc = 80 + n.length;
+      else if (cw.length){ const nw = n.split(" "); if (cw.every(c => nw.some(w => w === c || (c.length >= 4 && w.startsWith(c)) || (c.length >= 5 && quase(c, w))))) sc = 40 + Math.round(10 * cw.length / sig.length); }
       else { const w = n.split(" ").filter(x => x.length > 2 && !STOP.has(x)); if (w.length >= 2){ const k = w.filter(x => qn.includes(" " + x + " ")).length; if (k === w.length) sc = 50 + n.length; } }
       if (!sc) continue;
+      const parcial = sc < 80;
       if (p.curso === curso) sc += 1000; if (p.curso === curso && String(p.ano) === ano) sc += 500;
-      hits.push({sc, curso, ano, r});
+      hits.push({sc, curso, ano, r, parcial});
     }
     if (!hits.length) return null;
     hits.sort((a, b) => b.sc - a.sc);
     const top = hits[0].sc >= 1000 ? hits.filter(h => h.curso === hits[0].curso) : hits;
-    const best = top.filter(h => nz(h.r[0]) === nz(top[0].r[0])).slice(0, 5);
+    let best = top.filter(h => nz(h.r[0]) === nz(top[0].r[0])).slice(0, 5);
+    if (top[0].parcial){ const nomes = new Set(top.map(h => nz(h.r[0]))); if (nomes.size > 5) return "Há muitas cadeiras com esse nome. Escreve um bocadinho mais, por exemplo «frequência de Direito Constitucional» ou a sigla, como «OJ». [[frequencias]]"; const seen = new Set(); best = top.filter(h => { const k = h.curso + "|" + nz(h.r[0]); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 5); }
     const MS = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"], DS = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
     const fd = (d, h) => { const [y, m, dd] = d.split("-").map(Number), dt = new Date(y, m - 1, dd); return DS[dt.getDay()] + ", " + dd + " de " + MS[m - 1] + ", às " + h.replace(":", "h"); };
     const linhas = best.map(h => { const ex = (E?.[h.curso]?.[h.ano] || []).find(x => nz(x[0]) === nz(h.r[0]));
-      return (best.length > 1 || h.sc < 1000 ? h.curso + " (" + h.ano + ".º ano): " : "") + (ex2 && ex ? "exame da 2.ª época a " + fd(ex[1], ex[2]) : "1.ª frequência a " + fd(h.r[1], h.r[2]) + (ex ? "; exame da 2.ª época a " + fd(ex[1], ex[2]) : "")) + "."; });
-    return "📅 " + best[0].r[0] + "\n" + linhas.join("\n") + "\nConfirma sempre na Secretaria Virtual até 48 horas antes. [[frequencias]]";
+      const varios = new Set(best.map(b => nz(b.r[0]))).size > 1;
+      return (varios ? h.r[0] + (h.sc < 1000 ? " (" + h.curso + ", " + h.ano + ".º ano)" : "") + ": " : best.length > 1 || h.sc < 1000 ? h.curso + " (" + h.ano + ".º ano): " : "") + (ex2 && ex ? "exame da 2.ª época a " + fd(ex[1], ex[2]) : "1.ª frequência a " + fd(h.r[1], h.r[2]) + (ex ? "; exame da 2.ª época a " + fd(ex[1], ex[2]) : "")) + "."; });
+    return "📅 " + (new Set(best.map(b => nz(b.r[0]))).size > 1 ? "Encontrei estas cadeiras:" : best[0].r[0]) + "\n" + linhas.join("\n") + "\nConfirma sempre na Secretaria Virtual até 48 horas antes. [[frequencias]]";
   }
   function faq(q){ const dd = datas(q); if (dd) return dd; for (const [re, t, sec] of FAQ) if (re.test(q)) return t + " [[" + sec + "]]"; return "Não encontrei isso no site. Fala com o Tomás ou o Igor, que te ajudam. [[contactos]]"; }
   async function ask(q){
