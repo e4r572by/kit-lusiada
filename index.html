@@ -536,7 +536,7 @@ const DIC = [
   ["Faltas", "Tens de estar presente em pelo menos 70% das aulas de cada cadeira, por isso podes dar até 30% de faltas injustificadas. Conta-as no <a href='faltas/'>contador de faltas</a>."],
   ["ECTS", "Os créditos de cada cadeira, que medem o trabalho que ela exige. Um ano de curso tem normalmente 60 ECTS."],
   ["Delegado de turma", "O aluno eleito para representar a turma junto dos professores e da faculdade. É a quem levas problemas e sugestões da turma."],
-  ["Conselho Pedagógico", "Órgão que trata de assuntos pedagógicos, com 10 alunos eleitos, divididos pelas diferentes faculdades."]
+  ["Conselho Pedagógico", "Órgão que trata de assuntos pedagógicos, com alunos e professores, divididos pelas diferentes faculdades."]
 ];
 document.getElementById("dic").innerHTML = DIC.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join("");
 document.querySelector('a[href="#orais"]')?.addEventListener("click", () => { document.getElementById("orbox").open = true; });
