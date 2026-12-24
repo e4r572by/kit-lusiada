@@ -277,15 +277,16 @@ $("novo").onclick = () => openForm(null, sel);
 $("addDay").onclick = () => openForm(null, sel);
 
 /* conta */
-const hint = () => { $("loginHint").hidden = !window.KitConta || !!window.KitConta.utilizador?.(); };
-window.addEventListener("kitconta", hint);
+let authOk = false;
+const hint = () => { $("loginHint").hidden = !authOk || !window.KitConta || !!window.KitConta.utilizador?.(); };
+window.addEventListener("kitconta", () => { authOk = true; hint(); });
 $("loginBtn").onclick = () => window.KitConta?.abrir("entrar");
 (window.KitContaQ = window.KitContaQ || []).push(["agenda", () => state, d => { if (d && Array.isArray(d.e)){ state = d; try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} render(); } }, () => { state = {e: []}; try{ localStorage.removeItem(KEY); }catch(e){} render(); }]);
 render();
-setTimeout(hint, 400);
+setTimeout(() => { authOk = true; hint(); }, 4000);
 }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="../conta.js"></script>
+<script src="../conta.js?v=3"></script>
 </body>
 </html>

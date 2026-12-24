@@ -127,7 +127,10 @@ header p{margin:0;color:#d4dceb;max-width:56ch;font-size:17px}
 <div class="ctas"><a class="join" href="https://chat.whatsapp.com/BXpqvbu3RtS0waGf6LV7Pf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>Entrar na comunidade</a><a class="ghost" href="#ferramentas">Ver ferramentas</a></div>
 <ul class="stats"><li><b>11</b><span>grupos</span></li><li><b>14</b><span>cursos com datas de orais</span></li><li><b>4</b><span>ferramentas</span></li></ul>
 </div>
+<div class="hero-side">
+<section class="mp" id="mp" hidden aria-live="polite"></section>
 <aside class="hero-card" aria-label="Próxima data"><div class="hc-top"><span class="dot"></span>Calendário escolar</div><div id="heroNext"></div><a href="#calendario">Ver calendário completo →</a></aside>
+</div>
 </div>
 </div></header>
 
@@ -1115,7 +1118,69 @@ header .xmas.ex .fq-tt{display:block;font:italic 600 22px/1.2 "Playfair Display"
   draw();
 }
 </script>
+<style id="meuprox">
+.hero-side{display:grid;gap:14px;align-content:end}
+.mp{border-radius:24px;padding:18px 20px;color:#fff;background:linear-gradient(160deg,rgb(217 180 74/.2),rgb(217 180 74/.05));border:1px solid rgb(217 180 74/.55);box-shadow:0 20px 50px rgb(0 0 0/.28)}
+.mp[hidden]{display:none}
+.mp-top{display:flex;align-items:center;gap:8px;font:700 12px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#e3c46a}
+.mp-top i{width:9px;height:9px;border-radius:50%}
+.mp h3{margin:8px 0 2px;font:italic 700 22px/1.2 "Playfair Display",Georgia,serif;color:#fff}
+.mp .mp-q{margin:0;color:#d8c9a6;font-size:14px}
+.mp-cd{display:flex;gap:8px;margin:14px 0 12px}
+.mp-cd div{flex:1;min-width:0;padding:8px 4px 6px;border-radius:14px;background:rgb(7 21 42/.55);border:1px solid rgb(217 180 74/.35);text-align:center}
+.mp-cd b{display:block;font:700 26px/1 "Playfair Display",Georgia,serif;font-variant-numeric:tabular-nums;background:linear-gradient(135deg,#f3dc93,#d4a838 55%,#b98a22);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mp-cd span{font-size:11px;color:#c9d4e6}
+.mp-now{margin:14px 0 12px;padding:10px 12px;border-radius:14px;background:rgb(7 21 42/.55);font-weight:700;color:#f3dc93}
+.mp a{color:#f3dc93;font-weight:700;font-size:14px;text-decoration:none}
+.mp-empty h3{font-size:20px}
+.mp-empty .go{display:inline-flex;margin-top:12px;min-height:40px;align-items:center;padding:0 16px;border-radius:999px;background:linear-gradient(135deg,#f3dc93,#d4a838 55%,#b98a22);color:#1a1305!important}
+.T-freq{background:#e0475b}.T-oral{background:#9b6bf0}.T-teste{background:#f0943a}.T-trab{background:#3aa872}.T-aula{background:#4a8ae8}.T-outro{background:#9aa4b5}
+</style>
+<script>
+{
+  const KEY = "agenda-lusiada-v1", NOMES = {freq:"Frequência", oral:"Oral", teste:"Teste", trab:"Entrega de trabalho", aula:"Aula", outro:"Evento"};
+  const PRI = ["freq","oral","teste","trab"];
+  const box = document.getElementById("mp"); if (!box){ } else {
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const MES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+  let state = {e: []}, timer = 0;
+  const ler = () => { try{ const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.e)) state = s; }catch(e){} };
+  const alvo = e => { const [y, m, d] = e.d.split("-").map(Number); const [h, mi] = (e.h || "00:00").split(":").map(Number); return new Date(y, m - 1, d, h || 0, mi || 0); };
+  function proximo(){
+    const agora = Date.now();
+    const fut = state.e.map(e => ({e, t: alvo(e), fim: alvo(e).getTime() + (e.h ? 3 * 36e5 : 864e5)})).filter(x => x.fim > agora).sort((a, b) => a.t - b.t);
+    return fut.find(x => PRI.includes(x.e.tipo)) || fut[0] || null;
+  }
+  function render(){
+    clearTimeout(timer);
+    const p = proximo();
+    if (!p){
+      box.className = "mp mp-empty"; box.hidden = false;
+      box.innerHTML = '<div class="mp-top">A tua contagem decrescente</div><h3>Quando é a tua próxima frequência?</h3><p class="mp-q">Aponta as frequências e as orais na agenda e vês aqui quanto tempo falta.</p><a class="go" href="agenda/">Abrir a agenda</a>';
+      return;
+    }
+    const e = p.e, d = p.t, nome = NOMES[e.tipo] || "Evento";
+    const quando = d.getDate() + " de " + MES[d.getMonth()] + (e.h ? ", às " + e.h.replace(":", "h") : "");
+    box.className = "mp"; box.hidden = false;
+    box.innerHTML = `<div class="mp-top"><i class="T-${esc(e.tipo)}"></i>A tua próxima ${nome === "Oral" || nome === "Frequência" || nome === "Aula" || nome === "Entrega de trabalho" ? nome.toLowerCase() : "data"}</div><h3>${esc(e.t)}</h3><p class="mp-q">${nome} · ${quando}</p><div id="mpC"></div><a href="agenda/">Ver a minha agenda →</a>`;
+    tick();
+  }
+  function tick(){
+    const c = document.getElementById("mpC"); if (!c) return;
+    const p = proximo(); if (!p){ render(); return; }
+    const ms = p.t - Date.now();
+    if (ms <= 0){ c.innerHTML = '<div class="mp-now">É hoje! Boa sorte! 🍀</div>'; timer = setTimeout(render, 60000); return; }
+    const s = Math.floor(ms / 1000), pad = n => String(n).padStart(2, "0");
+    c.innerHTML = `<div class="mp-cd" role="timer"><div><b>${Math.floor(s / 86400)}</b><span>dias</span></div><div><b>${pad(Math.floor(s % 86400 / 3600))}</b><span>horas</span></div><div><b>${pad(Math.floor(s % 3600 / 60))}</b><span>min</span></div><div><b>${pad(s % 60)}</b><span>seg</span></div></div>`;
+    timer = setTimeout(tick, 1000 - Date.now() % 1000 + 5);
+  }
+  ler(); render();
+  window.addEventListener("storage", ev => { if (ev.key === KEY){ ler(); render(); } });
+  (window.KitContaQ = window.KitContaQ || []).push(["agenda", () => state, d => { if (d && Array.isArray(d.e)){ state = d; try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} render(); } }, () => { state = {e: []}; try{ localStorage.removeItem(KEY); }catch(e){} render(); }]);
+  }
+}
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="conta.js"></script>
+<script src="conta.js?v=3"></script>
 </body>
 </html>
