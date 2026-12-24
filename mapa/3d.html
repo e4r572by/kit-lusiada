@@ -127,6 +127,15 @@ D.b.forEach(b => {
   [[-15, 3], [0, 3], [15, 3]].forEach(([x, y]) => { const hp = new THREE.Path(); hp.moveTo(x - 3.5, y); hp.lineTo(x + 3.5, y); hp.lineTo(x + 3.5, y + 6); hp.absarc(x, y + 6, 3.5, 0, Math.PI, false); hp.lineTo(x - 3.5, y); wall.holes.push(hp); });
   const wm = new THREE.Mesh(new THREE.ExtrudeGeometry(wall, {depth: 2, bevelEnabled: false}), new THREE.MeshStandardMaterial({color: "#d65a6a", roughness: .8})); wm.position.set(0, 0, -14); wm.castShadow = true; gp.add(wm);
   const trim = new THREE.Mesh(new THREE.BoxGeometry(61, 1, 3), new THREE.MeshStandardMaterial({color: "#f6f1e8"})); trim.position.set(0, 12, -13); gp.add(trim); }
+// entrada junto ao G: escada que abre para os lados, muro baixo e rampa ao longo do parque até perto do fim do H
+{ const P = (x, y) => [x / 2.6 - 700 / 2.6, y / 2.6 - 950 / 2.6], st = new THREE.MeshStandardMaterial({color: "#ddd6c8", roughness: .9}), mu = new THREE.MeshStandardMaterial({color: "#c9c2b3", roughness: .9});
+  const [ex, ez] = P(905, 722);
+  for (let i = 0; i < 7; i++){ const w = 5 + (i < 3 ? i * .6 : 1.8 + (i - 2) * 1.8), d = new THREE.Mesh(new THREE.BoxGeometry(1.4, .45 * (i + 1), w), st);
+    d.position.set(ex - i * 1.4, .225 * (i + 1), ez); d.castShadow = d.receiveShadow = true; sc.add(d); }
+  const [r1x, r1z] = P(888, 712), [r2x, r2z] = P(888, 300), L = Math.hypot(r2x - r1x, r2z - r1z), ang = Math.atan2(r2x - r1x, r2z - r1z), H = 3.2;
+  const ramp = new THREE.Mesh(new THREE.BoxGeometry(5, .4, Math.hypot(L, H)), st); ramp.position.set((r1x + r2x) / 2 + 2.5, H / 2, (r1z + r2z) / 2); ramp.rotation.set(Math.atan2(H, L), ang, 0, "YXZ"); ramp.receiveShadow = true; sc.add(ramp);
+  const wall = new THREE.Mesh(new THREE.BoxGeometry(.6, 1.8, L), mu); wall.position.set((r1x + r2x) / 2 + 5.4, .9 + H / 2, (r1z + r2z) / 2); wall.rotation.y = ang; wall.castShadow = true; sc.add(wall);
+  const rail = new THREE.Mesh(new THREE.BoxGeometry(.25, .25, Math.hypot(L, H)), new THREE.MeshStandardMaterial({color: "#4a4f55", metalness: .6, roughness: .4})); rail.position.set((r1x + r2x) / 2, H / 2 + 2.2, (r1z + r2z) / 2); rail.rotation.set(Math.atan2(H, L), ang, 0, "YXZ"); sc.add(rail); }
 // bancos e candeeiros ao longo do caminho central
 { const J = D.jard, mid = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
   const bm = new THREE.MeshStandardMaterial({color: "#e9e3d6"}), lm = new THREE.MeshStandardMaterial({color: "#1f3b2c"}), lg = new THREE.MeshStandardMaterial({color: "#ffd27a", emissive: "#ffb733", emissiveIntensity: .6});
