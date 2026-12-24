@@ -209,6 +209,10 @@ a.g:hover{border-color:var(--yel)}
     <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#143665"/><path d="M14 20c6-3 12-3 18 1v26c-6-4-12-4-18-1z" fill="#fff"/><path d="M50 20c-6-3-12-3-18 1v26c6-4 12-4 18-1z" fill="#fad00c"/></svg>
     <div><h2>Dicionário do caloiro</h2><p>Frequência, oral, dispensar, ECTS: o que quer dizer cada palavra.</p><b>Abrir</b></div>
   </a>
+  <a class="tool" href="mapa/">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#143665"/><path d="M14 18l12-5 12 5 12-5v33l-12 5-12-5-12 5z" fill="#fff"/><path d="M26 13v33M38 18v33" stroke="#143665" stroke-width="2"/><circle cx="44" cy="22" r="7" fill="#fad00c"/></svg>
+    <div><h2>Mapa da faculdade</h2><p>Onde fica cada sala, auditório e a cafetaria, no Polo do Palácio.</p><b>Abrir mapa</b></div>
+  </a>
 </section>
 
 <style>
@@ -679,6 +683,7 @@ document.getElementById("rules").innerHTML = R.map(([t, d]) => `<li><strong>${t}
   ].join("\n\n");
   const SYS = "És a Judite, a assistente do Kit do Estudante Lusíada. Respondes em português de Portugal, de forma curta e simpática (2 a 4 frases), só sobre o site e a informação abaixo. Quando a resposta está numa secção, termina com o marcador dessa secção, por exemplo [[calendario]]. Marcadores possíveis: [[grupos]] [[ferramentas]] [[orais]] [[calendario]] [[caloiro]] [[contactos]] [[regras]]. Se a informação não estiver abaixo, diz que não tens essa informação e sugere falar com o Tomás ou o Igor [[contactos]]. Nunca inventes datas, regras ou contactos. Não uses markdown.\n\nINFORMAÇÃO DO SITE:\n" + KNOW;
   const FAQ = [
+    [/onde (e|é|fica)|sala \d|\b\d[efh]\b|audit[oó]rio|mapa|cafetaria|bar\b|planta/i, "Tens o mapa da faculdade com todas as salas: escreve o nome da sala, por exemplo 3F ou Auditório 2, e o mapa mostra onde fica.", "mapa"],
     [/palavra.?passe|password|senha|esqueci/i, "Se te esqueceste da palavra-passe, toca em «Entrar» e depois em «Esqueci-me da palavra-passe». Recebes um email com um link para escolheres outra.", "conta"],
     [/\bturma|grupo de ot|\bots?\b|orienta[çc][ãa]o tutorial/i, "Põe a tua turma no perfil (toca no teu nome no topo). Em Direito escolhe também o grupo de OT, por exemplo OTB5. A agenda passa a mostrar só o teu horário de OT e as frequências da tua turma.", "conta"],
     [/atraso|cadeiras? por fazer|anos anteriores/i, "No teu perfil, em «Cadeiras em atraso», marca as cadeiras de anos anteriores que ainda tens por fazer. As frequências, os exames e as orais delas aparecem na tua agenda.", "conta"],
@@ -776,6 +781,7 @@ document.getElementById("rules").innerHTML = R.map(([t, d]) => `<li><strong>${t}
     const parts = text.split(/\[\[(\w+)\]\]/);
     parts.forEach((p, i) => {
       if (i % 2 === 0){ if (p) el.append(document.createTextNode(p.replace(/\s+$/, i === parts.length - 1 ? "" : " "))); }
+      else if (p === "mapa"){ const a = document.createElement("a"); a.href = "mapa/"; a.textContent = "Abrir o mapa →"; el.append(a); }
       else if (p === "conta"){ const a = document.createElement("a"); a.href = "#"; a.textContent = "Abrir a minha conta →"; a.addEventListener("click", ev => { ev.preventDefault(); window.KitConta?.abrir(); }); el.append(a); }
       else if (SEC[p]){ const a = document.createElement("a"); a.href = "#" + p; a.textContent = "Ir para " + SEC[p] + " →"; a.addEventListener("click", () => { if (OPEN[p]) document.getElementById(OPEN[p]).open = true; }); el.append(a); }
     });

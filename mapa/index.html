@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../img/emblema.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa da faculdade</title>
+<meta name="description" content="Mapa do Polo do Palácio da Universidade Lusíada de Lisboa: onde fica cada sala, auditório e serviço.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#143665;--bg:light-dark(#f3f1ec,#0c1d36);--card:light-dark(#fff,#132a4d);--ink:light-dark(#10213b,#eef2f8);--soft:light-dark(#5b6678,#a9b6c9);--line:light-dark(#dcd8cf,#24406b);--yel:#fad00c;--ok:light-dark(#1d7a3e,#5fd38a);--warn:light-dark(#a35d00,#ffc266);--no:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>{const d=new Date(),c=document.documentElement.classList;if(d<new Date(2026,11,26))c.add("isxmas","isfest");else if(d<new Date(2027,0,4))c.add("isny","isfest");else if(d<new Date(2027,1,7))c.add("isex")}</script>
+</head>
+<body>
+<style>
+header{background:var(--navy);color:#fff;padding:24px 16px 64px}
+header .in{max-width:1040px;margin:0 auto}
+header h1{font:italic 700 clamp(30px,6vw,46px)/1.05 "Playfair Display",Georgia,serif;margin:10px 0 8px}
+header p{margin:0;color:#d4dceb;max-width:620px}
+.kback{display:inline-flex;align-items:center;gap:6px;color:#f3dc93;text-decoration:none;font-weight:700;font-size:14px}
+.kback svg{width:18px;height:18px}
+main{max-width:1040px;margin:-44px auto 40px;padding:0 16px;display:grid;gap:16px}
+@media(min-width:860px){main{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 10px 30px rgb(0 0 0/.08)}
+#mapa{width:100%;height:auto;display:block;max-height:78vh}
+.site{fill:light-dark(#ece7dc,#1b3157);stroke:light-dark(#c9c1b0,#2b4673);stroke-width:1.5}
+.bd{stroke:rgb(0 0 0/.18);stroke-width:1;filter:url(#sh);transition:opacity .2s}
+.bl{font:800 15px "Plus Jakarta Sans",sans-serif;fill:#fff;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:rgb(0 0 0/.25);stroke-width:2px}
+.jl{font:800 11px "Plus Jakarta Sans",sans-serif;letter-spacing:.2em;fill:#4f6b3d;text-anchor:middle;pointer-events:none}
+.pin{cursor:pointer}.pin.sm circle{stroke-width:2}.pin circle{fill:#fff;stroke:#143665;stroke-width:2.4}.pin .pc{fill:#143665;stroke:none}
+.pin.on circle{fill:#d4a838;stroke:#fff;stroke-width:2.6}.pin.on circle:first-child{r:12}.pin.on .pc{fill:#fff}
+.pin.on{animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.75}}
+.dim .bd{opacity:.35}.dim .bd.hl{opacity:1}
+.leg{margin:10px 0 0;font-size:13px;color:var(--soft)}
+.srch{width:100%;min-height:48px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:light-dark(#fff,#0f2140)}
+.info{margin:14px 0 0;padding:14px;border-radius:16px;background:light-dark(#fbf6e6,#1b3157);border:1px solid light-dark(#ead9a3,#3b5582)}
+.info[hidden]{display:none}.info b{font-size:18px;display:block}.info span{color:var(--soft);font-size:14px}
+.grp h3{margin:18px 0 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:light-dark(#9a7413,#e3c46a)}
+.grp ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.grp button{width:100%;text-align:left;display:flex;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:none;cursor:pointer}
+.grp button small{color:var(--soft)}.grp button[aria-pressed=true]{border-color:#d4a838;background:light-dark(#fbf3da,#2a3f66)}
+.gm{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:10px 16px;border-radius:999px;border:1px solid #d4a838;color:light-dark(#7a5a0c,#f3dc93);font-weight:700;text-decoration:none}
+.none{color:var(--soft);margin:10px 0 0}
+</style>
+<header><div class="in">
+<a class="kback" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Voltar ao Kit do Estudante</a>
+<h1>Mapa da faculdade</h1>
+<p>Polo do Palácio, Campus Palácio Lázaro Leitão Aranha. Procura uma sala ou toca num ponto do mapa.</p>
+</div></header>
+<main>
+<section class="card"><div id="wrap"><svg id="mapa" viewBox="0 0 453.8 707.7" role="img" aria-label="Mapa do Polo do Palácio"><defs><filter id="sh" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity=".25"/></filter></defs><polygon class="site" points="223.1,43.1 411.5,49.2 407.7,275.0 338.5,277.7 338.5,500.0 361.5,576.9 355.8,690.4 246.2,650.8 104.6,589.2 146.2,485.4 200.0,169.2"/><polygon class="bd" data-b="" points="342.3,53.8 409.6,50.0 407.7,273.1 338.5,276.9" fill="#d7dde6"/><text class="bl" x="374.5" y="167.5">P</text><polygon class="bd" data-b="H" points="271.2,76.9 338.5,76.9 338.5,142.3 271.2,142.3" fill="#8c2f39"/><text class="bl" x="304.8" y="113.6">H</text><polygon class="bd" data-b="H" points="205.8,107.7 230.8,107.7 230.8,142.3 205.8,142.3" fill="#8c2f39"/><polygon class="bd" data-b="H" points="201.9,143.1 338.5,143.1 338.5,167.3 200.8,167.3" fill="#8c2f39"/><polygon class="bd" data-b="F" points="211.5,175.0 319.2,180.8 319.2,215.4 323.1,215.4 323.1,265.4 315.4,269.2 315.4,317.3 263.5,322.3 263.5,296.2 240.4,296.2 240.4,307.7 201.9,307.7 196.2,273.1 200.0,173.1" fill="#e08a2e"/><text class="bl" x="266.6" y="262.2">F</text><polygon class="bd" data-b="G" points="334.6,284.6 398.1,284.6 398.1,348.1 334.6,348.1" fill="#c6ccd6"/><text class="bl" x="366.2" y="346.3">G</text><polygon class="bd" data-b="D" points="180.8,288.5 192.3,288.5 159.6,484.6 148.1,484.6" fill="#d64545"/><text class="bl" x="170.2" y="390.5">D</text><polygon class="bd" data-b="J" points="196.2,319.2 328.8,321.2 273.1,526.9 150.0,523.1" fill="#b9cfa3"/><polygon class="bd" data-b="E" points="307.7,380.8 335.4,389.2 293.1,512.3 265.4,504.6" fill="#e9d64a"/><text class="bl" x="300.4" y="450.7">E</text><polygon class="bd" data-b="E" points="313.5,498.1 336.5,498.1 336.5,548.1 313.5,548.1" fill="#e9d64a"/><text class="bl" x="325.0" y="527.1">E</text><polygon class="bd" data-b="E" points="285.4,546.2 343.1,562.3 335.4,581.5 280.0,568.5" fill="#e9d64a"/><text class="bl" x="311.0" y="568.6">E</text><polygon class="bd" data-b="M" points="340.4,355.8 394.2,355.8 394.2,476.9 340.4,476.9" fill="#6c5bc4"/><text class="bl" x="367.3" y="420.3">M</text><polygon class="bd" data-b="A" points="119.2,544.2 261.5,525.0 277.7,536.5 271.2,609.6 246.2,650.0 105.8,588.5" fill="#9b2d55"/><text class="bl" x="213.6" y="579.6">A</text><polygon class="bd" data-b="B" points="246.2,611.5 319.2,611.5 303.8,654.6 246.2,650.0" fill="#3f9a9a"/><text class="bl" x="278.8" y="635.9">B</text><polygon class="bd" data-b="C" points="319.2,607.7 355.8,578.8 355.8,688.5 303.8,654.6" fill="#7fae6a"/><text class="bl" x="333.7" y="636.4">C</text><text class="jl" x="215.4" y="453.8">JARDIM</text><g class="pin" data-id="palacio" transform="translate(155.8 607.7)" tabindex="0" role="button" aria-label="Palácio"><circle r="9"/><circle class="pc" r="3.2"/></g><g class="pin" data-id="jardim" transform="translate(233.8 407.7)" tabindex="0" role="button" aria-label="Jardim"><circle r="9"/><circle class="pc" r="3.2"/></g><g class="pin" data-id="conselhos" transform="translate(219.2 296.9)" tabindex="0" role="button" aria-label="Sala dos Conselhos"><circle r="9"/><circle class="pc" r="3.2"/></g><g class="pin" data-id="6f" transform="translate(206.9 263.5)" tabindex="0" role="button" aria-label="Sala 6F"><circle r="9"/><circle class="pc" r="3.2"/></g><g class="pin" data-id="aud1" transform="translate(214.6 226.2)" tabindex="0" role="button" aria-label="Auditório 1"><circle r="9"/><circle class="pc" r="3.2"/></g><g class="pin" data-id="estudio" transform="translate(218.1 205.8)" tabindex="0" role="button" aria-label="Estúdio de audiovisuais"><circle r="9"/><circle class="pc" r="3.2"/></g><g class="pin" data-id="aud2" transform="translate(262.3 194.2)" tabindex="0" role="button" aria-label="Auditório 2"><circle r="9"/><circle class="pc" r="3.2"/></g><g class="pin" data-id="atrio" transform="translate(274.2 228.1)" tabindex="0" role="button" aria-label="Átrio dos auditórios"><circle r="9"/><circle class="pc" r="3.2"/></g><g class="pin" data-id="aud3" transform="translate(306.9 271.9)" tabindex="0" role="button" aria-label="Auditório 3"><circle r="9"/><circle class="pc" r="3.2"/></g><g class="pin" data-id="1f" transform="translate(281.5 305.8)" tabindex="0" role="button" aria-label="Sala 1F"><circle r="9"/><circle class="pc" r="3.2"/></g><g class="pin" data-id="2f" transform="translate(303.8 296.2)" tabindex="0" role="button" aria-label="Sala 2F"><circle r="9"/><circle class="pc" r="3.2"/></g><g class="pin" data-id="3f" transform="translate(313.5 246.2)" tabindex="0" role="button" aria-label="Sala 3F"><circle r="9"/><circle class="pc" r="3.2"/></g><g class="pin" data-id="4f" transform="translate(292.3 192.3)" tabindex="0" role="button" aria-label="Sala 4F"><circle r="9"/><circle class="pc" r="3.2"/></g><g class="pin" data-id="5f" transform="translate(238.5 184.6)" tabindex="0" role="button" aria-label="Sala 5F"><circle r="9"/><circle class="pc" r="3.2"/></g><g class="pin" data-id="3h" transform="translate(284.6 155.8)" tabindex="0" role="button" aria-label="Sala 3H"><circle r="9"/><circle class="pc" r="3.2"/></g><g class="pin" data-id="4h" transform="translate(284.6 125.0)" tabindex="0" role="button" aria-label="Sala 4H"><circle r="9"/><circle class="pc" r="3.2"/></g><g class="pin" data-id="6h" transform="translate(285.4 89.6)" tabindex="0" role="button" aria-label="Sala 6H"><circle r="9"/><circle class="pc" r="3.2"/></g><g class="pin" data-id="park" transform="translate(378.1 196.9)" tabindex="0" role="button" aria-label="Parque de estacionamento"><circle r="9"/><circle class="pc" r="3.2"/></g><g class="pin" data-id="6e" transform="translate(320.0 405.0)" tabindex="0" role="button" aria-label="Sala 6E"><circle r="9"/><circle class="pc" r="3.2"/></g><g class="pin" data-id="4e" transform="translate(312.3 426.2)" tabindex="0" role="button" aria-label="Sala 4E"><circle r="9"/><circle class="pc" r="3.2"/></g><g class="pin" data-id="cafe" transform="translate(272.7 466.2)" tabindex="0" role="button" aria-label="Cafetaria"><circle r="9"/><circle class="pc" r="3.2"/></g><g class="pin" data-id="dir" transform="translate(169.2 384.6)" tabindex="0" role="button" aria-label="Gabinetes dos diretores das faculdades"><circle r="9"/><circle class="pc" r="3.2"/></g><g class="pin" data-id="entrada" transform="translate(372.3 277.7)" tabindex="0" role="button" aria-label="Entrada da faculdade"><circle r="9"/><circle class="pc" r="3.2"/></g><g class="pin sm" data-id="tesouraria" transform="translate(346.2 298.1)" tabindex="0" role="button" aria-label="Tesouraria"><circle r="7"/><circle class="pc" r="2.6"/></g><g class="pin sm" data-id="estudo" transform="translate(346.2 323.1)" tabindex="0" role="button" aria-label="Sala de estudo"><circle r="7"/><circle class="pc" r="2.6"/></g><g class="pin sm" data-id="secretaria" transform="translate(366.2 298.1)" tabindex="0" role="button" aria-label="Secretaria"><circle r="7"/><circle class="pc" r="2.6"/></g><g class="pin sm" data-id="erasmus" transform="translate(386.2 298.1)" tabindex="0" role="button" aria-label="Gabinete de Erasmus"><circle r="7"/><circle class="pc" r="2.6"/></g><g class="pin sm" data-id="ilpg" transform="translate(386.2 323.1)" tabindex="0" role="button" aria-label="Instituto Lusíada de Pós-Graduação"><circle r="7"/><circle class="pc" r="2.6"/></g><g class="pin sm" data-id="acao" transform="translate(366.2 323.1)" tabindex="0" role="button" aria-label="Gabinete de Ação Social"><circle r="7"/><circle class="pc" r="2.6"/></g></svg></div><p class="leg">Desenho simplificado, não está à escala. As letras são os edifícios.</p></section>
+<section class="card">
+<input class="srch" id="q" type="search" placeholder="Ex.: 3F, auditório 2, cafetaria" aria-label="Procurar sala ou espaço" autocomplete="off">
+<div class="info" id="info" hidden aria-live="polite"></div>
+<div class="grp" id="lista"></div>
+<a class="gm" href="https://www.google.com/maps/search/?api=1&query=Universidade+Lus%C3%ADada+de+Lisboa" target="_blank" rel="noopener">📍 Como chegar (Google Maps)</a>
+</section>
+</main>
+<script>
+{
+const P = [{"id": "palacio", "n": "Palácio", "e": "A", "a": "", "t": "Edifício histórico, junto à entrada."}, {"id": "jardim", "n": "Jardim", "e": "", "a": "", "t": "O jardim no centro do campus."}, {"id": "conselhos", "n": "Sala dos Conselhos", "e": "F", "a": "Rés-do-chão", "t": ""}, {"id": "6f", "n": "Sala 6F", "e": "F", "a": "1.º andar", "t": ""}, {"id": "aud1", "n": "Auditório 1", "e": "F", "a": "Rés-do-chão", "t": "A entrada é por dentro do edifício F."}, {"id": "estudio", "n": "Estúdio de audiovisuais", "e": "F", "a": "1.º andar", "t": ""}, {"id": "aud2", "n": "Auditório 2", "e": "F", "a": "Rés-do-chão", "t": ""}, {"id": "atrio", "n": "Átrio dos auditórios", "e": "F", "a": "Rés-do-chão", "t": ""}, {"id": "aud3", "n": "Auditório 3", "e": "F", "a": "Rés-do-chão", "t": ""}, {"id": "1f", "n": "Sala 1F", "e": "F", "a": "1.º andar", "t": ""}, {"id": "2f", "n": "Sala 2F", "e": "F", "a": "1.º andar", "t": "Ao lado da 1F, entre a 1F e o Auditório 3."}, {"id": "3f", "n": "Sala 3F", "e": "F", "a": "1.º andar", "t": "Entre o Auditório 3 e a esquina do edifício."}, {"id": "4f", "n": "Sala 4F", "e": "F", "a": "1.º andar", "t": "À direita do Auditório 2."}, {"id": "5f", "n": "Sala 5F", "e": "F", "a": "1.º andar", "t": "À esquerda do Auditório 2."}, {"id": "3h", "n": "Sala 3H", "e": "H", "a": "", "t": ""}, {"id": "4h", "n": "Sala 4H", "e": "H", "a": "", "t": ""}, {"id": "6h", "n": "Sala 6H", "e": "H", "a": "", "t": ""}, {"id": "park", "n": "Parque de estacionamento", "e": "", "a": "", "t": "Parque privado."}, {"id": "6e", "n": "Sala 6E", "e": "E", "a": "1.º andar", "t": ""}, {"id": "4e", "n": "Sala 4E", "e": "E", "a": "1.º andar", "t": ""}, {"id": "cafe", "n": "Cafetaria", "e": "E", "a": "Rés-do-chão", "t": ""}, {"id": "dir", "n": "Gabinetes dos diretores das faculdades", "e": "D", "a": "", "t": "O edifício D, comprido, ao lado do jardim."}, {"id": "entrada", "n": "Entrada da faculdade", "e": "", "a": "", "t": "A porta principal, entre o edifício G e o parque de estacionamento."}, {"id": "tesouraria", "n": "Tesouraria", "e": "G", "a": "Rés-do-chão", "t": "Entras pela porta principal e viras à esquerda: a tesouraria fica logo em frente."}, {"id": "estudo", "n": "Sala de estudo", "e": "G", "a": "Rés-do-chão", "t": "De frente para a tesouraria, é a porta à esquerda."}, {"id": "secretaria", "n": "Secretaria", "e": "G", "a": "1.º andar", "t": "Sobes as escadas, viras à esquerda, depois à direita e segues em frente: é a primeira porta do lado direito."}, {"id": "erasmus", "n": "Gabinete de Erasmus", "e": "G", "a": "1.º andar", "t": "Um pouco depois da secretaria, também do lado direito."}, {"id": "ilpg", "n": "Instituto Lusíada de Pós-Graduação", "e": "G", "a": "1.º andar", "t": "A porta mesmo em frente, ao fundo do corredor da secretaria (a confirmar)."}, {"id": "acao", "n": "Gabinete de Ação Social", "e": "G", "a": "3.º andar", "t": "No último andar do edifício G."}];
+const ED = {"A": "Edifício A", "D": "Edifício D", "E": "Edifício E", "F": "Edifício F (central)", "G": "Edifício G (entrada)", "H": "Edifício H", "": "Espaços exteriores"};
+const nz = s => String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\bsala\b|\bdo\b|\bde\b|\bdos\b|\bda\b/g," ").replace(/\s+/g," ").trim();
+const $ = id => document.getElementById(id), svg = $("mapa");
+let sel = null;
+function escolher(id, scroll){
+  sel = id; const p = P.find(x => x.id === id);
+  svg.querySelectorAll(".pin").forEach(g => g.classList.toggle("on", g.dataset.id === id));
+  svg.classList.toggle("dim", !!(p && p.e));
+  svg.querySelectorAll(".bd").forEach(b => b.classList.toggle("hl", !!p && b.dataset.b === p.e));
+  document.querySelectorAll("[data-sel]").forEach(b => b.setAttribute("aria-pressed", b.dataset.sel === id));
+  const i = $("info");
+  if (!p){ i.hidden = true; return; }
+  i.hidden = false;
+  i.innerHTML = `<b>${p.n}</b><span>${[p.e ? ED[p.e] : "", p.a].filter(Boolean).join(" · ")}</span>${p.t ? `<p style="margin:6px 0 0">${p.t}</p>` : ""}`;
+  if (scroll && innerWidth < 860) svg.scrollIntoView({behavior:"smooth", block:"center"});
+}
+function lista(){
+  const q = nz($("q").value), byName = P.filter(p => nz(p.n).includes(q) || nz(p.n).replace(/ /g,"") === q.replace(/ /g,"") || p.id === q.replace(/ /g,"")), vis = !q ? P : byName.length ? byName : P.filter(p => nz(p.e + " " + p.t).includes(q));
+  const by = {}; vis.forEach(p => (by[p.e] = by[p.e] || []).push(p));
+  const ordem = ["G","F","H","E","D","A",""];
+  $("lista").innerHTML = vis.length ? ordem.filter(k => by[k]).map(k => `<h3>${ED[k]}</h3><ul>${by[k].map(p => `<li><button type="button" data-sel="${p.id}" aria-pressed="${p.id === sel}"><span>${p.n}</span><small>${p.a}</small></button></li>`).join("")}</ul>`).join("") : '<p class="none">Não encontrei esse espaço. Experimenta só o número, por exemplo 3F.</p>';
+  $("lista").querySelectorAll("[data-sel]").forEach(b => b.onclick = () => escolher(b.dataset.sel, true));
+  if (q && vis.length === 1) escolher(vis[0].id);
+}
+svg.querySelectorAll(".pin").forEach(g => { g.onclick = () => escolher(g.dataset.id); g.onkeydown = e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); escolher(g.dataset.id); } }; });
+$("q").oninput = lista;
+const h = decodeURIComponent(location.hash.slice(1)); lista(); if (h && P.some(p => p.id === h)) escolher(h);
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="../conta.js?v=14"></script>
+</body></html>
