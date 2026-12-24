@@ -70,6 +70,7 @@
   .kc-cads li>span{display:block;color:#fff;font-weight:600;margin-bottom:6px}
   .kc-cads .kc-tg,.kc-chips .kc-tg{display:flex;gap:6px}
   .kc-cads select,.kc-chips .kc-tg select{flex:1;min-width:0;padding:6px 8px;border-radius:10px;border:1px solid rgb(255 255 255/.15);background:#0f2140;color:#fff;font:inherit;font-size:13px}
+  .kc-btn{position:relative}.kc-dot{position:absolute;top:-3px;right:-3px;width:12px;height:12px;border-radius:50%;background:#e5484d;border:2px solid #0b1f3a}
   .kc-note{margin:14px 0 0;color:#97a6bf;font-size:12.5px}
   @media(max-width:600px){nav .kc-btn{margin-left:0;min-height:36px;padding:0 12px;font-size:13px}}`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
@@ -102,7 +103,7 @@
     return "Algo correu mal. Tenta outra vez daqui a pouco.";
   };
   const PRIV = BASE + "privacidade/";
-  let user = null, nome = "", curso = "", ano = null, atraso = [], titulo = "", turma = "", otg = "", pc = {};
+  let user = null, nome = "", curso = "", ano = null, atraso = [], titulo = "", turma = "", otg = "", pc = {}, anoLet = "";
   const carregarJS = (nome, test) => test() ? Promise.resolve() : new Promise(res => { const sc = document.createElement("script"); sc.src = BASE + nome; sc.onload = res; sc.onerror = res; document.head.appendChild(sc); });
   const carregarDir = () => carregarJS("direito.js", () => window.DIREITO);
   const nzc = x => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/^Opção [IVX0-9]* ?· ?/i, "").replace(/[^a-z0-9]+/gi, " ").trim().toLowerCase();
@@ -141,10 +142,21 @@
   const carregarFreq = () => window.FREQ ? Promise.resolve() : new Promise(res => { const sc = document.createElement("script"); sc.src = BASE + "frequencias.js"; sc.onload = res; sc.onerror = res; document.head.appendChild(sc); });
   const CURSOS = ["Arquitetura","Artes e Comunicação Multimédia","Design","Direito","Economia","Engenharia Informática","Gestão das Organizações Desportivas","Gestão de Empresas","Gestão de Recursos Humanos","Gestão do Turismo","Jazz e Música Moderna","Marketing","Psicologia","Relações Internacionais","Serviço Social","Outro curso"];
 
+  // Atualização do perfil no fim do ano letivo: pede a partir do dia a seguir ao último exame da 2.ª época,
+  // até "ate" (início das aulas + 2 semanas). Com ate = null, continua a pedir até a pessoa atualizar.
+  const RENOVA = { ano: "2027/2028", de: "2027-07-24", ate: null };
+  const hojeISO = () => { let t = ""; try{ t = localStorage.getItem("kc-teste-data") || ""; }catch(e){} if (/^\d{4}-\d\d-\d\d$/.test(t)) return t; const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  const emRenovacao = () => { const h = hojeISO(); return h >= RENOVA.de && (!RENOVA.ate || h <= RENOVA.ate); };
+  const falta = () => !!user && emRenovacao() && anoLet !== RENOVA.ano;
   function show(view, msg, ok){
     let h = "";
-    if (view === "conta"){
-      h = `<h2 id="kcT">Olá, ${esc(titulo ? titulo.split(" ")[0] + " " + (nome || "").split(" ")[0] : nome || "colega")}!</h2><p class="kc-sub">As tuas cadeiras, faltas e notas ficam guardadas nesta conta, em qualquer telemóvel ou computador.</p>
+    if (view === "renovar"){
+      h = `<h2 id="kcT">Novo ano letivo! 🎓</h2><p class="kc-sub">O ano letivo terminou. Atualiza o teu perfil para o site te mostrar as datas certas no ${esc(RENOVA.ano)}.</p>
+      <div class="kc-perfil"><div class="kc-sh">O que confirmar</div><ul style="margin:10px 0 0;padding-left:18px;line-height:1.7;font-size:14px"><li>O ano em que estás agora</li><li>A tua turma</li><li>A turma e o grupo de OT de cada cadeira</li><li>As cadeiras em atraso</li></ul></div>
+      <div class="kc-f"><button type="button" class="kc-go" id="kcRen">Atualizar o meu perfil</button><button type="button" class="kc-ln" id="kcLater">Agora não</button></div>
+      <p class="kc-note">Vamos continuar a lembrar-te sempre que entrares, até atualizares.</p>`;
+    } else if (view === "conta"){
+      h = `${falta() ? '<p class="kc-msg err" style="margin:0 40px 12px 0">🎓 Novo ano letivo: confirma o ano, a turma e as cadeiras, e carrega em «Guardar perfil», mesmo que esteja tudo igual.</p>' : ""}<h2 id="kcT">Olá, ${esc(titulo ? titulo.split(" ")[0] + " " + (nome || "").split(" ")[0] : nome || "colega")}!</h2><p class="kc-sub">As tuas cadeiras, faltas e notas ficam guardadas nesta conta, em qualquer telemóvel ou computador.</p>
       <div class="kc-cols"><div class="kc-col">
       <div class="kc-card" style="margin:0">${titulo ? `<span class="kc-tit">★ ${esc(titulo)}</span>` : ""}<b>${esc(nome)}</b><span>${esc(user?.email)}</span>${curso ? `<span class="kc-ca">${esc(curso)}${ano ? " · " + ano + ".º ano" : ""}${turma ? " · Turma " + esc(turma) : ""}</span>` : ""}</div>
       <form class="kc-f kc-perfil" id="kcF">
@@ -216,6 +228,8 @@
       pinta(); Promise.all([carregarFreq(), carregarDir()]).then(() => { if ($("kcCad")) pinta(); });
       $("kcCu").addEventListener("change", pinta); $("kcAn").addEventListener("change", pinta); $("kcTu").addEventListener("input", pinta);
     }
+    if ($("kcRen")) $("kcRen").onclick = async () => { await Promise.all([carregarFreq(), carregarDir()]); show("conta"); };
+    if ($("kcLater")) $("kcLater").onclick = () => close();
     if ($("kcAt")) $("kcAt").onclick = async () => { await carregarFreq(); show("atraso"); };
     body.querySelectorAll("[data-rmat]").forEach(b => b.onclick = async () => {
       const novo = atraso.filter((_, i) => i !== Number(b.dataset.rmat));
@@ -262,9 +276,9 @@
         if (view === "conta"){
           const n = $("kcN").value.trim(), cu = $("kcCu").value || null, an = $("kcAn").value ? Number($("kcAn").value) : null, tu = $("kcTu").value.trim().toUpperCase().replace(/^TURMA\s*/, "").slice(0, 6) || null
           if (!n){ $("kcM").textContent = "Escreve o teu nome."; go.disabled = false; return; }
-          const { error } = await sb.from("perfis").update({ nome: n, curso: cu, ano: an, turma: tu, ot_grupo: null, por_cadeira: pc }).eq("id", user.id);
+          const { error } = await sb.from("perfis").update(Object.assign({ nome: n, curso: cu, ano: an, turma: tu, ot_grupo: null, por_cadeira: pc }, emRenovacao() ? { ano_letivo: RENOVA.ano } : {})).eq("id", user.id);
           if (error) throw error;
-          nome = n; curso = cu || ""; ano = an; turma = tu || ""; otg = ""; pintarBotao(); avisar();
+          nome = n; curso = cu || ""; ano = an; turma = tu || ""; otg = ""; if (emRenovacao()) anoLet = RENOVA.ano; pintarBotao(); avisar();
           show("conta", "Perfil guardado.", true); return;
         }
         if (view === "atraso"){
@@ -310,18 +324,19 @@
     const el = document.getElementById("kitHello"); if (!el) return;
     el.innerHTML = `<span class="kc-star">★</span><span>Bem-vindo(a), <b>${esc(titulo || "estudante")}</b>!</span>`; el.hidden = false;
   }
-  function pintarBotao(){ btn.classList.add("in"); btn.innerHTML = icon + "<span>" + esc((nome || "A minha conta").split(" ")[0]) + "</span>"; }
+  function pintarBotao(){ btn.classList.add("in"); btn.innerHTML = icon + "<span>" + esc((nome || "A minha conta").split(" ")[0]) + "</span>" + (falta() ? '<i class="kc-dot" title="Atualiza o teu perfil"></i>' : ""); }
   function avisar(){ window.dispatchEvent(new CustomEvent("kitconta", { detail: { user, nome, curso, ano, atraso, turma, otg, pc } })); }
   async function aoMudar(u){
     const antes = user?.id; user = u || null;
     if (user){
-      const { data } = await sb.from("perfis").select("nome,curso,ano,atraso,titulo,turma,ot_grupo,por_cadeira").eq("id", user.id).maybeSingle();
-      nome = data?.nome || user.user_metadata?.nome || ""; curso = data?.curso || ""; ano = data?.ano || null; atraso = Array.isArray(data?.atraso) ? data.atraso : []; titulo = data?.titulo || ""; turma = data?.turma || ""; otg = data?.ot_grupo || ""; pc = (data?.por_cadeira && typeof data.por_cadeira === "object") ? data.por_cadeira : {};
+      const { data } = await sb.from("perfis").select("nome,curso,ano,atraso,titulo,turma,ot_grupo,por_cadeira,ano_letivo").eq("id", user.id).maybeSingle();
+      nome = data?.nome || user.user_metadata?.nome || ""; curso = data?.curso || ""; ano = data?.ano || null; atraso = Array.isArray(data?.atraso) ? data.atraso : []; titulo = data?.titulo || ""; turma = data?.turma || ""; otg = data?.ot_grupo || ""; pc = (data?.por_cadeira && typeof data.por_cadeira === "object") ? data.por_cadeira : {}; anoLet = data?.ano_letivo || "";
       boasVindas();
       pintarBotao();
+      if (falta()){ let visto = false; try{ visto = sessionStorage.getItem("kc-renova") === RENOVA.ano; sessionStorage.setItem("kc-renova", RENOVA.ano); }catch(e){} if (!visto && ov.hidden) setTimeout(() => show("renovar"), 600); }
       if (antes !== user.id) sincronizar();
     } else {
-      nome = ""; curso = ""; ano = null; atraso = []; titulo = ""; turma = ""; otg = ""; pc = {}; boasVindas(); btn.classList.remove("in"); btn.innerHTML = icon + "<span>Entrar</span>";
+      nome = ""; curso = ""; ano = null; atraso = []; titulo = ""; turma = ""; otg = ""; pc = {}; anoLet = ""; boasVindas(); btn.classList.remove("in"); btn.innerHTML = icon + "<span>Entrar</span>";
       if (antes) limparLocal();
     }
     avisar();
