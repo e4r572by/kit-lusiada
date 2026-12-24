@@ -70,7 +70,7 @@ main{position:relative;z-index:1;margin-top:-40px;padding:0 16px 48px}
 .orb label{display:inline-flex;align-items:center;gap:8px;margin-left:auto;font-weight:600;cursor:pointer}
 .orb input{width:18px;height:18px;accent-color:#9b6bf0}
 .chip.auto{background:#fff;border:1.5px dashed;padding:1px 5px}
-.A-oral{color:#5a2db3;border-color:#7b3fd1}.A-freq{color:#a11d30;border-color:#c2263b}.A-aula{color:#174d96;border-color:#1c5fb8}
+.A-oral{color:#5a2db3;border-color:#7b3fd1}.A-teste{color:#a2560a;border-color:#e07a12}.A-freq{color:#a11d30;border-color:#c2263b}.A-aula{color:#174d96;border-color:#1c5fb8}
 .rm{margin-top:6px;padding:0;border:0;background:none;color:#a11d30;font-size:12.5px;font-weight:700;text-decoration:underline;cursor:pointer}
 .orb span button{min-height:30px;margin-left:6px;padding:0 10px;font-size:13px}
 .ev.auto{cursor:default;background:#fbfaf7;border-style:dashed;border-color:#cfc6b4}
@@ -153,6 +153,7 @@ main{position:relative;z-index:1;margin-top:-40px;padding:0 16px 48px}
 <script src="../orais.js"></script>
 <script src="../direito.js"></script>
 <script src="../frequencias.js"></script>
+<script src="../exames2.js"></script>
 <div class="ov" id="ov" hidden>
   <div class="box" role="dialog" aria-modal="true" aria-labelledby="fT">
     <button type="button" class="x" id="fX" aria-label="Fechar">×</button>
@@ -218,6 +219,7 @@ function direitoEvs(){
   if (!showOr || !perfil.curso || !perfil.ano) return [];
   const a = String(perfil.ano), out = [];
   (window.FREQ?.[perfil.curso]?.[a] || []).forEach(([cad, d, h, nota]) => out.push({id: "fq|" + cad + "|" + d + "|" + h, t: cad, tipo: "freq", d, h, auto: true, tag: "Frequência", n: (nota ? nota.replace(/^1\.ª/, "1.ª").replace(/^./, c => c.toUpperCase()) : "1.ª frequência") + ". Se dispensaste, não precisas de ir."}));
+  (window.EX2?.[perfil.curso]?.[a] || []).forEach(([cad, d, h]) => out.push({id: "ex|" + cad + "|" + d, t: cad, tipo: "teste", d, h, auto: true, tag: "Exame 2.ª época", n: "Exame da 2.ª época (recurso). Só precisas de ir se não fizeste a cadeira antes."}));
   (perfil.curso === "Direito" ? (window.DIREITO?.ot[a] || []) : []).forEach(([cad, d, horas]) => out.push({id: "ot|" + cad + "|" + d, t: "OT · " + cad, tipo: "aula", d, h: "", auto: true, tag: "Aula OT", n: "Orientação tutorial. " + horas + "."}));
   return out;
 }
@@ -282,7 +284,7 @@ function renderBar(){
     const tem = (window.ORAIS || []).some(x => x.c === perfil.curso && x.y[String(perfil.ano)]) || !!window.FREQ?.[perfil.curso]?.[String(perfil.ano)];
     const nH = hidden().size, dir = perfil.curso === "Direito";
     const temOr = (window.ORAIS || []).some(x => x.c === perfil.curso && x.y[String(perfil.ano)]);
-    b.innerHTML = tem ? `<span>${dir ? "As frequências, as aulas OT e as orais" : temOr ? "As frequências e as orais" : "As frequências"} de <b>${esc(perfil.curso)} · ${perfil.ano}.º ano</b> aparecem na agenda com contorno tracejado. Podes remover as que não te interessam.${nH ? ` <button type="button" id="orRep">Repor ${nH} removido${nH > 1 ? "s" : ""}</button>` : ""}</span><label><input type="checkbox" id="orChk"${showOr ? " checked" : ""}>Mostrar</label>`
+    b.innerHTML = tem ? `<span>${dir ? "As frequências, as aulas OT, as orais e os exames da 2.ª época" : temOr ? "As frequências, as orais e os exames da 2.ª época" : "As frequências e os exames da 2.ª época"} de <b>${esc(perfil.curso)} · ${perfil.ano}.º ano</b> aparecem na agenda com contorno tracejado. Podes remover as que não te interessam.${nH ? ` <button type="button" id="orRep">Repor ${nH} removido${nH > 1 ? "s" : ""}</button>` : ""}</span><label><input type="checkbox" id="orChk"${showOr ? " checked" : ""}>Mostrar</label>`
       : `<span>Ainda não temos as datas das orais de <b>${esc(perfil.curso)} · ${perfil.ano}.º ano</b>.</span>`;
     b.hidden = false;
   } else if (u){
