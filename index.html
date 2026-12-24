@@ -768,12 +768,17 @@ document.getElementById("rules").innerHTML = R.map(([t, d]) => `<li><strong>${t}
     const STOP = new Set(["de","do","da","dos","das","e","a","o","ao","as","os","em","no","na"]);
     const qn = " " + nz(q) + " ", ex2 = /2\.?\s*[ªa]?\s*epoca|recurso|segunda epoca/.test(qn);
     if (/ ora(l|is) /.test(qn) && !/ frequ/.test(qn)) return null;
+    const intent = /frequ|exame|recurso|epoca|data|quando|dia|hora/.test(qn);
+    const COMUM = new Set(["eu","tu","me","se","ja","ha","um","so","la","sim","nao","oi","ola","qual","que","dia","hora","data","isso","uma"]);
+    const toks = qn.trim().split(" ").filter(x => x.length >= 2 && !STOP.has(x) && !COMUM.has(x));
     const p = window.KitConta?.perfil?.() || {};
     const hits = [];
     for (const [curso, anos] of Object.entries(F)) for (const [ano, rows] of Object.entries(anos)) for (const r of rows){
       const n = nz(r[0]); if (n.length < 3) continue;
       let sc = 0;
+      const sig = n.split(" ").filter(x => x && !STOP.has(x)), sigla = sig.map(x => /^[ivx]+$/.test(x) ? x : x[0]).join("");
       if (qn.includes(" " + n + " ")) sc = 100 + n.length;
+      else if (intent && sigla.length >= 2 && toks.includes(sigla)) sc = 80 + n.length;
       else { const w = n.split(" ").filter(x => x.length > 2 && !STOP.has(x)); if (w.length >= 2){ const k = w.filter(x => qn.includes(" " + x + " ")).length; if (k === w.length) sc = 50 + n.length; } }
       if (!sc) continue;
       if (p.curso === curso) sc += 1000; if (p.curso === curso && String(p.ano) === ano) sc += 500;
