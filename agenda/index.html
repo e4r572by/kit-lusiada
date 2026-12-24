@@ -63,6 +63,15 @@ main{position:relative;z-index:1;margin-top:-40px;padding:0 16px 48px}
 .empty{margin:8px 0 0;padding:14px;border-radius:14px;background:#faf8f3;color:var(--mut);font-size:14px}
 .addday{margin-top:12px}
 .note{margin:18px 0 0;color:var(--mut);font-size:13px}
+.orb{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;margin-top:18px;padding:12px 14px;border-radius:16px;background:rgb(123 63 209/.18);border:1px solid rgb(155 107 240/.5);color:#ece4ff;font-size:14.5px;max-width:640px}
+.orb[hidden]{display:none}
+.orb b{color:#fff}
+.orb button{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgb(255 255 255/.4);background:rgb(255 255 255/.08);color:#fff;font-weight:700;cursor:pointer}
+.orb label{display:inline-flex;align-items:center;gap:8px;margin-left:auto;font-weight:600;cursor:pointer}
+.orb input{width:18px;height:18px;accent-color:#9b6bf0}
+.chip.auto{background:transparent;color:#5a2db3;border:1.5px dashed #7b3fd1;padding:1px 5px}
+.ev.auto{cursor:default;background:#faf7ff;border-style:dashed;border-color:#c9b3f2}
+.tag-auto{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#efe7ff;color:#5a2db3;font-size:11px;font-weight:800;vertical-align:2px}
 /* modal */
 .ov{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgb(3 10 22/.6);backdrop-filter:blur(3px)}
 .ov[hidden]{display:none}
@@ -104,6 +113,7 @@ main{position:relative;z-index:1;margin-top:-40px;padding:0 16px 48px}
 <h1>A minha <span>agenda</span></h1>
 <p class="kicker">Estudantes da Universidade Lusíada de Lisboa</p>
 <p class="lead">Aponta as frequências, as orais, os testes e as entregas de trabalhos, e vê tudo mês a mês, junto com as datas do calendário escolar.</p>
+<div class="orb" id="orBar" hidden></div>
 <div class="login" id="loginHint" hidden><span>Sem conta, a agenda fica guardada só neste telemóvel. Entra para a teres em qualquer lado.</span><button type="button" id="loginBtn">Entrar ou criar conta</button></div>
 </div></header>
 
@@ -137,6 +147,7 @@ main{position:relative;z-index:1;margin-top:-40px;padding:0 16px 48px}
 <div style="display:flex;justify-content:center;margin:24px 0 0"><a class="kback" href="../" style="margin:0;background:#0b1f3a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Voltar ao Kit do Estudante</a></div>
 </main>
 
+<script src="../orais.js"></script>
 <div class="ov" id="ov" hidden>
   <div class="box" role="dialog" aria-modal="true" aria-labelledby="fT">
     <button type="button" class="x" id="fX" aria-label="Fechar">×</button>
@@ -185,6 +196,20 @@ let state = {e: []};
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} window.KitConta?.guardar("agenda", state); }
 try{ const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.e)) state = s; }catch(e){}
 
+let perfil = {curso: "", ano: null}, showOr = true, authOk = false;
+try{ showOr = localStorage.getItem("agenda-orais") !== "0"; }catch(e){}
+function autoEvs(){
+  if (!showOr || !perfil.curso || !perfil.ano || !window.ORAIS) return [];
+  const c = window.ORAIS.find(x => x.c === perfil.curso), list = c?.y?.[String(perfil.ano)] || [];
+  const out = [];
+  list.forEach(([cad, ds], k) => {
+    const dias = ds.split(" ").filter(Boolean).map(md => { const [m] = md.split("-").map(Number); return (m >= 9 ? "2026-" : "2027-") + md; });
+    const fmt = dias.map(d => { const x = parse(d); return x.getDate() + " de " + MES[x.getMonth()]; });
+    dias.forEach(d => out.push({id: "or" + k + d, t: cad, tipo: "oral", d, h: "", auto: true, n: dias.length > 1 ? "Pode calhar em qualquer um destes dias: " + fmt.join(" ou ") + "." : "Data da oral do teu curso e ano."}));
+  });
+  return out;
+}
+function allEvs(){ return state.e.concat(autoEvs()); }
 const now = new Date();
 let vy = now.getFullYear(), vm = now.getMonth(), sel = todayISO(), editId = null, tipo = "freq";
 
@@ -192,7 +217,7 @@ function schoolOn(ds){
   return CAL.filter(([a, b]) => b ? (ds >= a && ds <= b) : ds === a);
 }
 function evsOn(ds){
-  return state.e.filter(e => e.d === ds).sort((a, b) => (a.h || "99").localeCompare(b.h || "99"));
+  return allEvs().filter(e => e.d === ds).sort((a, b) => (a.h || "99").localeCompare(b.h || "99"));
 }
 function fmtDia(ds){ const d = parse(ds); return DSEM[d.getDay()] + ", " + d.getDate() + " de " + MES[d.getMonth()]; }
 function rel(ds){
@@ -209,7 +234,7 @@ function renderGrid(){
     const d = new Date(start); d.setDate(start.getDate() + i);
     if (i === 35 && d.getMonth() !== vm) break;
     const ds = iso(d), ev = evsOn(ds), sc = schoolOn(ds), hol = sc.some(x => x[3] === "f");
-    const items = [...ev.map(e => `<span class="chip T-${e.tipo}">${e.h ? e.h + " " : ""}${esc(e.t)}</span>`), ...sc.filter(x => !x[1] || x[0] === ds).map(x => `<span class="chip sch">${esc(x[2])}</span>`)];
+    const items = [...ev.map(e => `<span class="chip ${e.auto ? "auto" : "T-" + e.tipo}">${e.h ? e.h + " " : ""}${esc(e.t)}</span>`), ...sc.filter(x => !x[1] || x[0] === ds).map(x => `<span class="chip sch">${esc(x[2])}</span>`)];
     const cls = ["d", d.getMonth() !== vm ? "out" : "", hol ? "hol" : "", ds === t ? "today" : "", ds === sel ? "sel" : ""].join(" ");
     const lab = d.getDate() + " de " + MES[d.getMonth()] + (ev.length ? ", " + ev.length + " evento" + (ev.length > 1 ? "s" : "") : "");
     h += `<button type="button" class="${cls}" data-d="${ds}" aria-label="${lab}"><span class="n">${d.getDate()}</span>${items.slice(0, 3).join("")}${items.length > 3 ? `<span class="more">+${items.length - 3}</span>` : ""}<span class="dots">${ev.map(e => `<i class="T-${e.tipo}"></i>`).join("")}${sc.length && !ev.length ? '<i style="background:#b8c0cf"></i>' : ""}</span></button>`;
@@ -221,19 +246,36 @@ function renderDay(){
   const ev = evsOn(sel), sc = schoolOn(sel);
   $("diaS").textContent = ev.length ? ev.length + " evento" + (ev.length > 1 ? "s" : "") : "Sem eventos teus neste dia.";
   $("diaL").innerHTML = sc.map(x => `<div class="ev sch"><span class="bar" style="background:#b8c0cf"></span><div><b>${esc(x[2])}</b><small>Calendário escolar</small></div></div>`).join("")
-    + ev.map(e => `<button type="button" class="ev" data-id="${e.id}"><span class="bar T-${e.tipo}"></span><div><b>${esc(e.t)}</b><small>${TN[e.tipo]}${e.h ? " · " + e.h : ""}${e.n ? " · " + esc(e.n) : ""}</small></div></button>`).join("");
+    + ev.map(e => e.auto ? `<div class="ev auto"><span class="bar T-oral"></span><div><b>${esc(e.t)}<span class="tag-auto">Oral do curso</span></b><small>${esc(e.n)}</small></div></div>` : `<button type="button" class="ev" data-id="${e.id}"><span class="bar T-${e.tipo}"></span><div><b>${esc(e.t)}</b><small>${TN[e.tipo]}${e.h ? " · " + e.h : ""}${e.n ? " · " + esc(e.n) : ""}</small></div></button>`).join("");
 }
 function renderProx(){
   const t = todayISO();
-  const mine = state.e.filter(e => e.d >= t).map(e => ({...e, s: 0}));
+  const seen = new Set();
+  const mine = allEvs().filter(e => e.d >= t).sort((a, b) => a.d.localeCompare(b.d)).filter(e => { if (!e.auto) return true; const k = "o" + e.t; if (seen.has(k)) return false; seen.add(k); return true; }).map(e => ({...e, s: 0}));
   const sch = CAL.filter(x => (x[1] || x[0]) >= t).map(x => ({d: x[0] < t ? t : x[0], t: x[2], s: 1, end: x[1]}));
   const all = [...mine, ...sch].sort((a, b) => a.d.localeCompare(b.d) || a.s - b.s || (a.h || "99").localeCompare(b.h || "99")).slice(0, 8);
   $("prox").innerHTML = all.length ? all.map(e => e.s
     ? `<div class="ev sch"><span class="bar" style="background:#b8c0cf"></span><div><b>${esc(e.t)}</b><small>Calendário escolar · ${fmtDia(e.d)}</small></div><span class="when">${rel(e.d)}</span></div>`
+    : e.auto ? `<div class="ev auto"><span class="bar T-oral"></span><div><b>${esc(e.t)}<span class="tag-auto">Oral do curso</span></b><small>${e.n.startsWith("Pode") ? esc(e.n) : fmtDia(e.d)}</small></div><span class="when">${rel(e.d)}</span></div>`
     : `<button type="button" class="ev" data-id="${e.id}"><span class="bar T-${e.tipo}"></span><div><b>${esc(e.t)}</b><small>${TN[e.tipo]} · ${fmtDia(e.d)}${e.h ? ", " + e.h : ""}</small></div><span class="when">${rel(e.d)}</span></button>`).join("")
     : `<p class="empty">Ainda não tens eventos. Carrega em «Novo evento» para começares.</p>`;
 }
-function render(){ renderGrid(); renderDay(); renderProx(); }
+function renderBar(){
+  const b = $("orBar"), u = window.KitConta?.utilizador?.();
+  if (!authOk){ b.hidden = true; return; }
+  if (u && perfil.curso && perfil.ano){
+    const tem = (window.ORAIS || []).some(x => x.c === perfil.curso && x.y[String(perfil.ano)]);
+    b.innerHTML = tem ? `<span>As datas das orais de <b>${esc(perfil.curso)} · ${perfil.ano}.º ano</b> aparecem na agenda a roxo tracejado.</span><label><input type="checkbox" id="orChk"${showOr ? " checked" : ""}>Mostrar</label>`
+      : `<span>Ainda não temos as datas das orais de <b>${esc(perfil.curso)} · ${perfil.ano}.º ano</b>.</span>`;
+    b.hidden = false;
+  } else if (u){
+    b.innerHTML = '<span>Escolhe o teu curso e o ano no perfil e as datas das tuas orais aparecem aqui sozinhas.</span><button type="button" id="orPerf">Abrir o meu perfil</button>';
+    b.hidden = false;
+  } else b.hidden = true;
+}
+function render(){ renderGrid(); renderDay(); renderProx(); renderBar(); }
+$("orBar").addEventListener("change", e => { if (e.target.id === "orChk"){ showOr = e.target.checked; try{ localStorage.setItem("agenda-orais", showOr ? "1" : "0"); }catch(x){} render(); } });
+$("orBar").addEventListener("click", e => { if (e.target.id === "orPerf") window.KitConta?.abrir("conta"); });
 
 $("legend").innerHTML = TIPOS.map(([k, n]) => `<span><i class="T-${k}"></i>${n}</span>`).join("") + '<span><i style="background:#b8c0cf"></i>Calendário escolar</span>';
 $("tipos").innerHTML = TIPOS.map(([k, n]) => `<button type="button" data-t="${k}" aria-pressed="false"><i class="T-${k}"></i>${n}</button>`).join("");
@@ -277,13 +319,12 @@ $("novo").onclick = () => openForm(null, sel);
 $("addDay").onclick = () => openForm(null, sel);
 
 /* conta */
-let authOk = false;
 const hint = () => { $("loginHint").hidden = !authOk || !window.KitConta || !!window.KitConta.utilizador?.(); };
-window.addEventListener("kitconta", () => { authOk = true; hint(); });
+window.addEventListener("kitconta", ev => { authOk = true; const d = ev.detail || {}; perfil = {curso: d.user ? (d.curso || "") : "", ano: d.user ? (d.ano || null) : null}; hint(); render(); });
 $("loginBtn").onclick = () => window.KitConta?.abrir("entrar");
 (window.KitContaQ = window.KitContaQ || []).push(["agenda", () => state, d => { if (d && Array.isArray(d.e)){ state = d; try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} render(); } }, () => { state = {e: []}; try{ localStorage.removeItem(KEY); }catch(e){} render(); }]);
 render();
-setTimeout(() => { authOk = true; hint(); }, 4000);
+setTimeout(() => { if (!authOk){ authOk = true; hint(); renderBar(); } }, 4000);
 }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
