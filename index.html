@@ -679,6 +679,14 @@ document.getElementById("rules").innerHTML = R.map(([t, d]) => `<li><strong>${t}
   ].join("\n\n");
   const SYS = "És a Judite, a assistente do Kit do Estudante Lusíada. Respondes em português de Portugal, de forma curta e simpática (2 a 4 frases), só sobre o site e a informação abaixo. Quando a resposta está numa secção, termina com o marcador dessa secção, por exemplo [[calendario]]. Marcadores possíveis: [[grupos]] [[ferramentas]] [[orais]] [[calendario]] [[caloiro]] [[contactos]] [[regras]]. Se a informação não estiver abaixo, diz que não tens essa informação e sugere falar com o Tomás ou o Igor [[contactos]]. Nunca inventes datas, regras ou contactos. Não uses markdown.\n\nINFORMAÇÃO DO SITE:\n" + KNOW;
   const FAQ = [
+    [/palavra.?passe|password|senha|esqueci/i, "Se te esqueceste da palavra-passe, toca em «Entrar» e depois em «Esqueci-me da palavra-passe». Recebes um email com um link para escolheres outra.", "conta"],
+    [/\bturma|grupo de ot|\bots?\b|orienta[çc][ãa]o tutorial/i, "Põe a tua turma no perfil (toca no teu nome no topo). Em Direito escolhe também o grupo de OT, por exemplo OTB5. A agenda passa a mostrar só o teu horário de OT e as frequências da tua turma.", "conta"],
+    [/atraso|cadeiras? por fazer|anos anteriores/i, "No teu perfil, em «Cadeiras em atraso», marca as cadeiras de anos anteriores que ainda tens por fazer. As frequências, os exames e as orais delas aparecem na tua agenda.", "conta"],
+    [/perfil|curso e ano|mudar (o )?(meu )?nome/i, "Toca no teu nome no topo da página para abrires o perfil. Lá escolhes o curso, o ano e a turma, e as tuas datas aparecem sozinhas na agenda.", "conta"],
+    [/conta|registar|registo|login|iniciar sess|criar/i, "Toca em «Entrar» no topo e cria conta com o teu nome, email pessoal e uma palavra-passe. Assim as tuas notas, faltas e agenda ficam guardadas em qualquer telemóvel ou computador.", "conta"],
+    [/foco|pomodoro|concentr|estudar/i, "O Modo foco está no botão do canto inferior esquerdo, em todas as páginas. Tem um temporizador pomodoro: 25 minutos de estudo e 5 de pausa.", "conta"],
+    [/contagem|quanto falta|pr[óo]xima frequ/i, "Com conta e o perfil preenchido, o início da página mostra quanto falta para a tua próxima frequência ou evento da agenda.", "conta"],
+    [/frase do dia|frase/i, "Todos os dias aparece uma frase diferente no início da página, por baixo do título.", "conta"],
     [/calend|f[ée]rias|natal|p[áa]scoa|semestre|in[íi]cio|aulas come/i, "O calendário escolar está na secção Calendário, com a data que está a decorrer em destaque e o ano todo.", "calendario"],
     [/oral|orais/i, "As datas das orais do 1.º semestre estão em Datas das orais: escolhe o curso e o ano e aparecem todas as cadeiras.", "orais"],
     [/m[ée]dia|nota|dispens|fator/i, "Para calcular a média usa a Calculadora de média, nas Ferramentas. Com 11,5 dispensas a frequência.", "ferramentas"],
@@ -718,6 +726,13 @@ document.getElementById("rules").innerHTML = R.map(([t, d]) => `<li><strong>${t}
       ["Quando começa o 2.º semestre?", "As aulas do 2.º semestre começam a 10 de fevereiro de 2027. [[calendario]]"],
       ["Quando são as férias?", "Férias de Natal de 19 de dezembro a 2 de janeiro, e férias da Páscoa de 20 a 29 de março. [[calendario]]"],
       ["Onde estão os horários das aulas?", "Os horários das aulas ainda não estão no site. Para já, pede-os à secretaria da tua faculdade. [[contactos]]"]
+    ]],
+    ["A minha conta", [
+      ["Como crio conta?", "Toca em «Entrar» no topo e depois em «Criar conta». Usa o teu nome, o teu email pessoal e uma palavra-passe, e confirma no email que recebes. [[conta]]"],
+      ["O que ponho no perfil?", "O curso, o ano e a turma. Em Direito também o grupo de OT. Com isso, as tuas frequências, orais, exames e aulas de OT aparecem sozinhos na agenda. [[conta]]"],
+      ["Tenho cadeiras em atraso", "No perfil, em «Cadeiras em atraso», marca as que tens por fazer. As datas delas passam a aparecer na tua agenda. [[conta]]"],
+      ["Esqueci-me da palavra-passe", "Toca em «Entrar» e depois em «Esqueci-me da palavra-passe». Recebes um email com um link para escolheres outra. [[conta]]"],
+      ["Onde está o modo foco?", "No botão do canto inferior esquerdo, em todas as páginas. Tem um temporizador pomodoro de 25 minutos de estudo e 5 de pausa. [[conta]]"]
     ]],
     ["Contactos e ajuda", [
       ["Contacto da universidade", "Lusíada Lisboa: telefone +351 213 611 500 e e-mail info@lis.ulusiada.pt. Ao ligar, há um menu para chegares ao serviço certo. [[contactos]]"],
@@ -761,6 +776,7 @@ document.getElementById("rules").innerHTML = R.map(([t, d]) => `<li><strong>${t}
     const parts = text.split(/\[\[(\w+)\]\]/);
     parts.forEach((p, i) => {
       if (i % 2 === 0){ if (p) el.append(document.createTextNode(p.replace(/\s+$/, i === parts.length - 1 ? "" : " "))); }
+      else if (p === "conta"){ const a = document.createElement("a"); a.href = "#"; a.textContent = "Abrir a minha conta →"; a.addEventListener("click", ev => { ev.preventDefault(); window.KitConta?.abrir(); }); el.append(a); }
       else if (SEC[p]){ const a = document.createElement("a"); a.href = "#" + p; a.textContent = "Ir para " + SEC[p] + " →"; a.addEventListener("click", () => { if (OPEN[p]) document.getElementById(OPEN[p]).open = true; }); el.append(a); }
     });
   }
@@ -1224,7 +1240,7 @@ header .xmas.ex .fq-tt{display:block;font:italic 600 22px/1.2 "Playfair Display"
     const agora = Date.now();
     const H = new Set(Array.isArray(state.h) ? state.h : []);
     let showAuto = true; try{ showAuto = localStorage.getItem("agenda-orais") !== "0"; }catch(x){}
-    const auto = (showAuto && perfil.curso && window.FREQ) ? (() => { const nz = x => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/^Opção [IVX0-9]* ?· ?/i, "").replace(/[^a-z0-9]+/gi, " ").trim().toLowerCase(); const F = window.FREQ[perfil.curso] || {}; let l = perfil.ano ? (F[String(perfil.ano)] || []).slice() : []; (perfil.atraso || []).forEach(x => (F[String(x.a)] || []).forEach(r => { if (nz(r[0]) === nz(x.c)) l.push(r); })); return l.filter(r => !window.KitTurma || KitTurma.serve(r[3], perfil.turma)).map(([cad, d, h]) => ({id: "fq|" + cad + "|" + d + "|" + h, t: cad, tipo: "freq", d, h})).filter(e => !H.has(e.id)); })() : [];
+    const auto = (showAuto && perfil.curso && window.FREQ) ? (() => { const nz = x => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/^Opção [IVX0-9]* ?· ?/i, "").replace(/[^a-z0-9]+/gi, " ").trim().toLowerCase(); const F = window.FREQ[perfil.curso] || {}; let l = perfil.ano ? (F[String(perfil.ano)] || []).slice() : []; (perfil.atraso || []).forEach(x => (F[String(x.a)] || []).forEach(r => { if (nz(r[0]) === nz(x.c) && (!window.KitTurma || KitTurma.serve(r[3], x.t || perfil.turma))) l.push(Object.assign(r.slice(), {ok: 1})); })); return l.filter(r => r.ok || !window.KitTurma || KitTurma.serve(r[3], perfil.turma)).map(([cad, d, h]) => ({id: "fq|" + cad + "|" + d + "|" + h, t: cad, tipo: "freq", d, h})).filter(e => !H.has(e.id)); })() : [];
     const fut = state.e.concat(auto).map(e => ({e, t: alvo(e), fim: alvo(e).getTime() + (e.h ? 3 * 36e5 : 864e5)})).filter(x => x.fim > agora).sort((a, b) => a.t - b.t);
     return fut.find(x => PRI.includes(x.e.tipo)) || fut[0] || null;
   }
@@ -1303,6 +1319,6 @@ header .xmas.ex .fq-tt{display:block;font:italic 600 22px/1.2 "Playfair Display"
 }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="conta.js?v=10"></script>
+<script src="conta.js?v=12"></script>
 </body>
 </html>

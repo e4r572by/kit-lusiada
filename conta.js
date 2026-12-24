@@ -49,7 +49,7 @@
   .kc-card .kc-ca{display:block;margin-top:4px;color:#f3dc93;font-weight:600}
   .kc-chips{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
   .kc-chips li{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px;border-radius:12px;background:rgb(255 255 255/.06);font-size:14px}
-  .kc-chips li span{flex:1}
+  .kc-chips li{flex-wrap:wrap}.kc-chips li span{flex:1}.kc-chips .kc-tg{flex-basis:100%;display:flex;gap:6px;margin-top:2px}.kc-chips .kc-tg select{flex:1;min-width:0;padding:6px 8px;border-radius:10px;border:1px solid rgb(255 255 255/.15);background:#0f2140;color:#fff;font:inherit;font-size:13px}
   .kc-chips small{color:#e3c46a;font-weight:700;margin-left:4px}
   .kc-chips button{width:30px;height:30px;border:0;border-radius:50%;background:rgb(255 255 255/.1);color:#fff;font-size:18px;cursor:pointer}
   .kc-ano{border-radius:14px;background:rgb(255 255 255/.04);border:1px solid rgb(255 255 255/.1);padding:4px 12px}
@@ -108,15 +108,15 @@
         <label>Curso<select id="kcCu"><option value="">Escolhe o teu curso</option>${CURSOS.map(c => `<option${c === curso ? " selected" : ""}>${esc(c)}</option>`).join("")}</select></label>
         <label>Ano<select id="kcAn"><option value="">Escolhe o ano</option>${[1,2,3,4,5].map(n => `<option value="${n}"${n === ano ? " selected" : ""}>${n}.º ano</option>`).join("")}</select></label>
         <label>Turma<input type="text" id="kcTu" maxlength="6" list="kcTuL" placeholder="Ex.: A ou BB" value="${esc(turma)}" autocomplete="off" style="text-transform:uppercase"><datalist id="kcTuL"><option value="A"><option value="B"><option value="C"><option value="BB"></datalist></label>
-        <label id="kcOgW"${curso === "Direito" ? "" : " hidden"}>Grupo de OT<select id="kcOg"><option value="">Não sei / mostrar todos</option>${["OTA1","OTA2","OTA3","OTA4","OTA5","OTA6","OTB5"].map(g => `<option${g === otg ? " selected" : ""}>${g}</option>`).join("")}</select></label>
-        <p class="kc-note" style="margin:0">A turma e o grupo de OT servem para mostrar só as datas e horas que são tuas.</p>
+        <label id="kcOgW"${curso === "Direito" ? "" : " hidden"}>Grupo de OT<select id="kcOg"><option value="">Automático</option><option value="todos"${otg === "todos" ? " selected" : ""}>Mostrar todos os grupos</option>${["OTA1","OTA2","OTA3","OTA4","OTA5","OTA6","OTB5"].map(g => `<option${g === otg ? " selected" : ""}>${g}</option>`).join("")}</select></label>
+        <p class="kc-note" style="margin:0">A turma e o grupo de OT servem para mostrar só as datas e horas que são tuas. Em Direito, com a turma BB o grupo fica OTB5 automaticamente, mas podes escolher outro.</p>
         <p class="kc-msg ${ok ? "ok" : "err"}" id="kcM">${esc(msg || "")}</p>
         <button class="kc-go" type="submit">Guardar perfil</button>
       </form>
       <div class="kc-perfil kc-at">
         <div class="kc-sh">Cadeiras em atraso</div>
-        ${atraso.length ? `<ul class="kc-chips">${atraso.map((x, i) => `<li><span>${esc(x.c)} <small>${x.a}.º ano</small></span><button type="button" data-rmat="${i}" aria-label="Tirar ${esc(x.c)}">×</button></li>`).join("")}</ul>` : `<p class="kc-note" style="margin:8px 0 0">Tens cadeiras de anos anteriores por fazer? Junta-as e as datas delas aparecem na tua agenda.</p>`}
-        <button type="button" class="kc-sec" id="kcAt" style="width:100%;margin-top:10px">${atraso.length ? "Mudar cadeiras em atraso" : "Adicionar cadeiras em atraso"}</button>
+        ${atraso.length ? `<ul class="kc-chips">${atraso.map((x, i) => `<li><span>${esc(x.c)} <small>${x.a}.º ano</small></span><button type="button" data-rmat="${i}" aria-label="Tirar ${esc(x.c)}">×</button><div class="kc-tg"><select data-att="${i}" aria-label="Turma em ${esc(x.c)}"><option value="">A minha turma</option>${["A","B","C","BB"].concat(x.t && !["A","B","C","BB"].includes(x.t) ? [x.t] : []).map(t => `<option value="${t}"${x.t === t ? " selected" : ""}>Turma ${t}</option>`).join("")}</select>${curso === "Direito" ? `<select data-atg="${i}" aria-label="Grupo de OT em ${esc(x.c)}"><option value="">OT: automático</option><option value="todos"${x.g === "todos" ? " selected" : ""}>OT: todos</option>${["OTA1","OTA2","OTA3","OTA4","OTA5","OTA6","OTB5"].map(g => `<option${x.g === g ? " selected" : ""}>${g}</option>`).join("")}</select>` : ""}</div></li>`).join("")}</ul>` : `<p class="kc-note" style="margin:8px 0 0">Tens cadeiras de anos anteriores por fazer? Junta-as e as datas delas aparecem na tua agenda.</p>`}
+        ${atraso.length ? '<p class="kc-note" style="margin:8px 0 0">Se fazes uma cadeira noutra turma ou noutro grupo de OT, muda-o aqui só para essa cadeira.</p><p class="kc-msg" id="kcM2"></p>' : ""}<button type="button" class="kc-sec" id="kcAt" style="width:100%;margin-top:10px">${atraso.length ? "Mudar cadeiras em atraso" : "Adicionar cadeiras em atraso"}</button>
       </div>
       <div class="kc-row"><button type="button" class="kc-sec" id="kcOut">Terminar sessão</button><button type="button" class="kc-sec kc-del" id="kcDel">Apagar conta</button></div>
       <p class="kc-note"><a href="${PRIV}">Aviso de privacidade</a></p>`;
@@ -165,6 +165,13 @@
       if (error){ show("conta", ERR(error.message)); return; }
       atraso = novo; avisar(); show("conta", "Cadeira retirada.", true);
     });
+    body.querySelectorAll("[data-att],[data-atg]").forEach(sl => sl.onchange = async () => {
+      const i = Number(sl.dataset.att ?? sl.dataset.atg), k = sl.dataset.att != null ? "t" : "g";
+      const novo = atraso.map((x, j) => { if (j !== i) return x; const y = { ...x }; if (sl.value) y[k] = sl.value; else delete y[k]; return y; });
+      const { error } = await sb.from("perfis").update({ atraso: novo }).eq("id", user.id);
+      if (error){ show("conta", ERR(error.message)); return; }
+      atraso = novo; avisar(); const m = $("kcM2"); if (m){ m.textContent = "Guardado."; m.className = "kc-msg ok"; }
+    });
     if ($("kcOut")) $("kcOut").onclick = async () => { await sb.auth.signOut(); close(); };
     if ($("kcDel")) $("kcDel").onclick = () => show("apagar");
     const f = $("kcF"); if (!f) return;
@@ -203,7 +210,7 @@
           show("conta", "Perfil guardado.", true); return;
         }
         if (view === "atraso"){
-          const novo = [...f.querySelectorAll("input[type=checkbox]:checked")].map(i => { const k = i.value.indexOf("|"); return { a: Number(i.value.slice(0, k)), c: i.value.slice(k + 1) }; }).slice(0, 60);
+          const novo = [...f.querySelectorAll("input[type=checkbox]:checked")].map(i => { const k = i.value.indexOf("|"); const a = Number(i.value.slice(0, k)), c = i.value.slice(k + 1), old = atraso.find(x => x.a === a && x.c === c); return old ? { ...old } : { a, c }; }).slice(0, 60);
           const { error } = await sb.from("perfis").update({ atraso: novo }).eq("id", user.id);
           if (error) throw error;
           atraso = novo; avisar();
@@ -279,6 +286,8 @@
     // nota "… · Turma X": só serve para essa turma
     serve(nota, t){ const m = /Turma\s+([A-Z0-9]+)/i.exec(nota || ""); return !m || !t || m[1].toUpperCase() === String(t).toUpperCase(); },
     // "OTA1 a OTA6: 09h–11h · OTB5: 19h–21h" -> só a parte do grupo g ("" se não houver)
+    // grupo de OT a usar: o escolhido, ou OTB5 para a turma BB de Direito (pós-laboral)
+    grupo(p){ if (!p || p.curso !== "Direito") return ""; if (p.otg === "todos") return ""; if (p.otg) return p.otg; return String(p.turma || "").toUpperCase() === "BB" ? "OTB5" : ""; },
     ot(horas, g){ if (!g) return horas; const G = /^OT([A-Z])(\d+)$/.exec(g); if (!G) return horas;
       for (const seg of String(horas).split(" · ")){ const i = seg.lastIndexOf(":"); if (i < 0) continue; const grupos = seg.slice(0, i);
         let hit = false; grupos.replace(/OT([A-Z])(\d+)\s+a\s+OT([A-Z])(\d+)/g, (_, a, x, b, y) => { if (a === G[1] && +G[2] >= +x && +G[2] <= +y) hit = true; return ""; });
