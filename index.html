@@ -123,6 +123,7 @@ header p{margin:0;color:#d4dceb;max-width:56ch;font-size:17px}
 <h1><i class="hl">K<svg class="hat" viewBox="0 0 120 90" aria-hidden="true"><defs><linearGradient id="thr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e63946"/><stop offset=".6" stop-color="#b5121b"/><stop offset="1" stop-color="#6d0a12"/></linearGradient><linearGradient id="thw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dcd6cc"/></linearGradient><radialGradient id="thp" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d4ccbd"/></radialGradient></defs><path d="M18 66C28 30 58 6 92 14c12 3 18 14 12 24-8-8-20-8-26 2-6 10-6 18-4 26z" fill="url(#thr)"/><path d="M40 32C55 20 74 15 89 18" stroke="#ff8a8a" stroke-opacity=".4" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="8" y="60" width="78" height="22" rx="11" fill="url(#thw)"/><path d="M16 66h62" stroke="#fff" stroke-opacity=".9" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/><circle cx="106" cy="40" r="11" fill="url(#thp)"/></svg></i>it do Estudante <span>Lusíada</span></h1>
 <p class="kicker">Estudantes da Universidade Lusíada de Lisboa</p>
 <p class="kc-hello" id="kitHello" hidden></p>
+<p class="fdia" id="fraseDia"></p>
 <div class="hero"><div class="hl-l">
 <p class="sub">A comunidade de estudantes da Universidade Lusíada de Lisboa no WhatsApp e as ferramentas para o dia a dia, num só link.</p>
 <div class="ctas"><a class="join" href="https://chat.whatsapp.com/BXpqvbu3RtS0waGf6LV7Pf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>Entrar na comunidade</a><a class="ghost" href="#ferramentas">Ver ferramentas</a></div>
@@ -1246,6 +1247,20 @@ header .xmas.ex .fq-tt{display:block;font:italic 600 22px/1.2 "Playfair Display"
   }
 }
 </script>
+<script src="frases.js"></script>
+<script>
+{
+  const el = document.getElementById("fraseDia"), F = window.FRASES || [];
+  if (el && F.length){ const d = new Date(), i = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 1)) / 864e5) % F.length;
+    el.innerHTML = '<span class="fdia-t">Frase do dia</span><span class="fdia-q">' + F[i].replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])) + '</span>'; }
+}
+</script>
+<style>
+.fdia{margin:0 0 18px;max-width:56ch;display:flex;flex-direction:column;gap:2px}
+.fdia:empty{display:none}
+.fdia-t{font:700 11px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e3c46a}
+.fdia-q{font:italic 400 16px/1.45 "Playfair Display",Georgia,serif;color:#e8eefb}
+</style>
 <script src="frequencias.js"></script>
 <script src="exames2.js"></script>
 <script>
@@ -1277,6 +1292,6 @@ header .xmas.ex .fq-tt{display:block;font:italic 600 22px/1.2 "Playfair Display"
 }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="conta.js?v=8"></script>
+<script src="conta.js?v=9"></script>
 </body>
 </html>

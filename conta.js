@@ -240,8 +240,7 @@
 
   function boasVindas(){
     const el = document.getElementById("kitHello"); if (!el) return;
-    if (!titulo){ el.hidden = true; return; }
-    el.innerHTML = `<span class="kc-star">★</span><span>Bem-vindo(a), <b>${esc(titulo)}</b>!</span>`; el.hidden = false;
+    el.innerHTML = `<span class="kc-star">★</span><span>Bem-vindo(a), <b>${esc(titulo || "estudante")}</b>!</span>`; el.hidden = false;
   }
   function pintarBotao(){ btn.classList.add("in"); btn.innerHTML = icon + "<span>" + esc((nome || "A minha conta").split(" ")[0]) + "</span>"; }
   function avisar(){ window.dispatchEvent(new CustomEvent("kitconta", { detail: { user, nome, curso, ano, atraso } })); }
