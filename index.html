@@ -790,6 +790,7 @@ document.getElementById("rules").innerHTML = R.map(([t, d]) => `<li><strong>${t}
       else if (cw.length){ const nw = n.split(" "); if (cw.every(c => nw.some(w => w === c || (c.length >= 4 && w.startsWith(c)) || (c.length >= 5 && quase(c, w)) || (c.length >= 6 && w.length >= 6 && c.slice(0, 6) === w.slice(0, 6))))) sc = 40 + Math.round(10 * cw.length / sig.length); }
       else { const w = n.split(" ").filter(x => x.length > 2 && !STOP.has(x)); if (w.length >= 2){ const k = w.filter(x => qn.includes(" " + x + " ")).length; if (k === w.length) sc = 50 + n.length; } }
       if (!sc) continue;
+      if (p.curso === curso && p.turma && window.KitTurma && !KitTurma.serve(r[3], p.turma)) continue;
       const parcial = sc < 80;
       if (p.curso === curso) sc += 1000; if (p.curso === curso && String(p.ano) === ano) sc += 500;
       hits.push({sc, curso, ano, r, parcial});
@@ -1223,7 +1224,7 @@ header .xmas.ex .fq-tt{display:block;font:italic 600 22px/1.2 "Playfair Display"
     const agora = Date.now();
     const H = new Set(Array.isArray(state.h) ? state.h : []);
     let showAuto = true; try{ showAuto = localStorage.getItem("agenda-orais") !== "0"; }catch(x){}
-    const auto = (showAuto && perfil.curso && window.FREQ) ? (() => { const nz = x => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/^Opção [IVX0-9]* ?· ?/i, "").replace(/[^a-z0-9]+/gi, " ").trim().toLowerCase(); const F = window.FREQ[perfil.curso] || {}; let l = perfil.ano ? (F[String(perfil.ano)] || []).slice() : []; (perfil.atraso || []).forEach(x => (F[String(x.a)] || []).forEach(r => { if (nz(r[0]) === nz(x.c)) l.push(r); })); return l.map(([cad, d, h]) => ({id: "fq|" + cad + "|" + d + "|" + h, t: cad, tipo: "freq", d, h})).filter(e => !H.has(e.id)); })() : [];
+    const auto = (showAuto && perfil.curso && window.FREQ) ? (() => { const nz = x => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/^Opção [IVX0-9]* ?· ?/i, "").replace(/[^a-z0-9]+/gi, " ").trim().toLowerCase(); const F = window.FREQ[perfil.curso] || {}; let l = perfil.ano ? (F[String(perfil.ano)] || []).slice() : []; (perfil.atraso || []).forEach(x => (F[String(x.a)] || []).forEach(r => { if (nz(r[0]) === nz(x.c)) l.push(r); })); return l.filter(r => !window.KitTurma || KitTurma.serve(r[3], perfil.turma)).map(([cad, d, h]) => ({id: "fq|" + cad + "|" + d + "|" + h, t: cad, tipo: "freq", d, h})).filter(e => !H.has(e.id)); })() : [];
     const fut = state.e.concat(auto).map(e => ({e, t: alvo(e), fim: alvo(e).getTime() + (e.h ? 3 * 36e5 : 864e5)})).filter(x => x.fim > agora).sort((a, b) => a.t - b.t);
     return fut.find(x => PRI.includes(x.e.tipo)) || fut[0] || null;
   }
@@ -1252,7 +1253,7 @@ header .xmas.ex .fq-tt{display:block;font:italic 600 22px/1.2 "Playfair Display"
   }
   ler(); render();
   window.addEventListener("storage", ev => { if (ev.key === KEY){ ler(); render(); } });
-  window.addEventListener("kitconta", ev => { const d = ev.detail || {}; perfil = {curso: d.user ? (d.curso || "") : "", ano: d.user ? (d.ano || null) : null, atraso: d.user ? (d.atraso || []) : []}; render(); });
+  window.addEventListener("kitconta", ev => { const d = ev.detail || {}; perfil = {curso: d.user ? (d.curso || "") : "", ano: d.user ? (d.ano || null) : null, atraso: d.user ? (d.atraso || []) : [], turma: d.user ? (d.turma || "") : ""}; render(); });
   (window.KitContaQ = window.KitContaQ || []).push(["agenda", () => state, d => { if (d && Array.isArray(d.e)){ state = d; try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} render(); } }, () => { state = {e: []}; try{ localStorage.removeItem(KEY); }catch(e){} render(); }]);
   }
 }
@@ -1302,6 +1303,6 @@ header .xmas.ex .fq-tt{display:block;font:italic 600 22px/1.2 "Playfair Display"
 }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="conta.js?v=9"></script>
+<script src="conta.js?v=10"></script>
 </body>
 </html>

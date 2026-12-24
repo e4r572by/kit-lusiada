@@ -93,7 +93,7 @@
     return "Algo correu mal. Tenta outra vez daqui a pouco.";
   };
   const PRIV = BASE + "privacidade/";
-  let user = null, nome = "", curso = "", ano = null, atraso = [], titulo = "";
+  let user = null, nome = "", curso = "", ano = null, atraso = [], titulo = "", turma = "", otg = "";
   const carregarFreq = () => window.FREQ ? Promise.resolve() : new Promise(res => { const sc = document.createElement("script"); sc.src = BASE + "frequencias.js"; sc.onload = res; sc.onerror = res; document.head.appendChild(sc); });
   const CURSOS = ["Arquitetura","Artes e Comunicação Multimédia","Design","Direito","Economia","Engenharia Informática","Gestão das Organizações Desportivas","Gestão de Empresas","Gestão de Recursos Humanos","Gestão do Turismo","Jazz e Música Moderna","Marketing","Psicologia","Relações Internacionais","Serviço Social","Outro curso"];
 
@@ -101,12 +101,15 @@
     let h = "";
     if (view === "conta"){
       h = `<h2 id="kcT">Olá, ${esc(titulo ? titulo.split(" ")[0] + " " + (nome || "").split(" ")[0] : nome || "colega")}!</h2><p class="kc-sub">As tuas cadeiras, faltas e notas ficam guardadas nesta conta, em qualquer telemóvel ou computador.</p>
-      <div class="kc-card">${titulo ? `<span class="kc-tit">★ ${esc(titulo)}</span>` : ""}<b>${esc(nome)}</b><span>${esc(user?.email)}</span>${curso ? `<span class="kc-ca">${esc(curso)}${ano ? " · " + ano + ".º ano" : ""}</span>` : ""}</div>
+      <div class="kc-card">${titulo ? `<span class="kc-tit">★ ${esc(titulo)}</span>` : ""}<b>${esc(nome)}</b><span>${esc(user?.email)}</span>${curso ? `<span class="kc-ca">${esc(curso)}${ano ? " · " + ano + ".º ano" : ""}${turma ? " · Turma " + esc(turma) : ""}</span>` : ""}</div>
       <form class="kc-f kc-perfil" id="kcF">
         <div class="kc-sh">O meu perfil</div>
         <label>Nome<input type="text" id="kcN" maxlength="80" value="${esc(nome)}" required></label>
         <label>Curso<select id="kcCu"><option value="">Escolhe o teu curso</option>${CURSOS.map(c => `<option${c === curso ? " selected" : ""}>${esc(c)}</option>`).join("")}</select></label>
         <label>Ano<select id="kcAn"><option value="">Escolhe o ano</option>${[1,2,3,4,5].map(n => `<option value="${n}"${n === ano ? " selected" : ""}>${n}.º ano</option>`).join("")}</select></label>
+        <label>Turma<input type="text" id="kcTu" maxlength="6" list="kcTuL" placeholder="Ex.: A ou BB" value="${esc(turma)}" autocomplete="off" style="text-transform:uppercase"><datalist id="kcTuL"><option value="A"><option value="B"><option value="C"><option value="BB"></datalist></label>
+        <label id="kcOgW"${curso === "Direito" ? "" : " hidden"}>Grupo de OT<select id="kcOg"><option value="">Não sei / mostrar todos</option>${["OTA1","OTA2","OTA3","OTA4","OTA5","OTA6","OTB5"].map(g => `<option${g === otg ? " selected" : ""}>${g}</option>`).join("")}</select></label>
+        <p class="kc-note" style="margin:0">A turma e o grupo de OT servem para mostrar só as datas e horas que são tuas.</p>
         <p class="kc-msg ${ok ? "ok" : "err"}" id="kcM">${esc(msg || "")}</p>
         <button class="kc-go" type="submit">Guardar perfil</button>
       </form>
@@ -192,11 +195,11 @@
           show("conta", "Palavra-passe alterada.", true); return;
         }
         if (view === "conta"){
-          const n = $("kcN").value.trim(), cu = $("kcCu").value || null, an = $("kcAn").value ? Number($("kcAn").value) : null;
+          const n = $("kcN").value.trim(), cu = $("kcCu").value || null, an = $("kcAn").value ? Number($("kcAn").value) : null, tu = $("kcTu").value.trim().toUpperCase().replace(/^TURMA\s*/, "").slice(0, 6) || null, og = cu === "Direito" ? ($("kcOg").value || null) : null;
           if (!n){ $("kcM").textContent = "Escreve o teu nome."; go.disabled = false; return; }
-          const { error } = await sb.from("perfis").update({ nome: n, curso: cu, ano: an }).eq("id", user.id);
+          const { error } = await sb.from("perfis").update({ nome: n, curso: cu, ano: an, turma: tu, ot_grupo: og }).eq("id", user.id);
           if (error) throw error;
-          nome = n; curso = cu || ""; ano = an; pintarBotao(); avisar();
+          nome = n; curso = cu || ""; ano = an; turma = tu || ""; otg = og || ""; pintarBotao(); avisar();
           show("conta", "Perfil guardado.", true); return;
         }
         if (view === "atraso"){
@@ -243,17 +246,17 @@
     el.innerHTML = `<span class="kc-star">★</span><span>Bem-vindo(a), <b>${esc(titulo || "estudante")}</b>!</span>`; el.hidden = false;
   }
   function pintarBotao(){ btn.classList.add("in"); btn.innerHTML = icon + "<span>" + esc((nome || "A minha conta").split(" ")[0]) + "</span>"; }
-  function avisar(){ window.dispatchEvent(new CustomEvent("kitconta", { detail: { user, nome, curso, ano, atraso } })); }
+  function avisar(){ window.dispatchEvent(new CustomEvent("kitconta", { detail: { user, nome, curso, ano, atraso, turma, otg } })); }
   async function aoMudar(u){
     const antes = user?.id; user = u || null;
     if (user){
-      const { data } = await sb.from("perfis").select("nome,curso,ano,atraso,titulo").eq("id", user.id).maybeSingle();
-      nome = data?.nome || user.user_metadata?.nome || ""; curso = data?.curso || ""; ano = data?.ano || null; atraso = Array.isArray(data?.atraso) ? data.atraso : []; titulo = data?.titulo || "";
+      const { data } = await sb.from("perfis").select("nome,curso,ano,atraso,titulo,turma,ot_grupo").eq("id", user.id).maybeSingle();
+      nome = data?.nome || user.user_metadata?.nome || ""; curso = data?.curso || ""; ano = data?.ano || null; atraso = Array.isArray(data?.atraso) ? data.atraso : []; titulo = data?.titulo || ""; turma = data?.turma || ""; otg = data?.ot_grupo || "";
       boasVindas();
       pintarBotao();
       if (antes !== user.id) sincronizar();
     } else {
-      nome = ""; curso = ""; ano = null; atraso = []; titulo = ""; boasVindas(); btn.classList.remove("in"); btn.innerHTML = icon + "<span>Entrar</span>";
+      nome = ""; curso = ""; ano = null; atraso = []; titulo = ""; turma = ""; otg = ""; boasVindas(); btn.classList.remove("in"); btn.innerHTML = icon + "<span>Entrar</span>";
       if (antes) limparLocal();
     }
     avisar();
@@ -271,7 +274,19 @@
     if (error || typeof data !== "number") return;
     nU.textContent = data.toLocaleString("pt-PT"); document.getElementById("statU").hidden = false;
   });
-  window.KitConta = { guardar, ligar, utilizador: () => user, perfil: () => ({ nome, curso, ano, atraso, titulo }), abrir: v => show(v || (user ? "conta" : "entrar")) };
+  document.addEventListener("change", e => { if (e.target && e.target.id === "kcCu"){ const w = document.getElementById("kcOgW"); if (w) w.hidden = e.target.value !== "Direito"; } });
+  window.KitTurma = {
+    // nota "… · Turma X": só serve para essa turma
+    serve(nota, t){ const m = /Turma\s+([A-Z0-9]+)/i.exec(nota || ""); return !m || !t || m[1].toUpperCase() === String(t).toUpperCase(); },
+    // "OTA1 a OTA6: 09h–11h · OTB5: 19h–21h" -> só a parte do grupo g ("" se não houver)
+    ot(horas, g){ if (!g) return horas; const G = /^OT([A-Z])(\d+)$/.exec(g); if (!G) return horas;
+      for (const seg of String(horas).split(" · ")){ const i = seg.lastIndexOf(":"); if (i < 0) continue; const grupos = seg.slice(0, i);
+        let hit = false; grupos.replace(/OT([A-Z])(\d+)\s+a\s+OT([A-Z])(\d+)/g, (_, a, x, b, y) => { if (a === G[1] && +G[2] >= +x && +G[2] <= +y) hit = true; return ""; });
+        (grupos.match(/OT[A-Z]\d+/g) || []).forEach(k => { if (k === g) hit = true; });
+        if (hit) return g + ":" + seg.slice(i + 1); }
+      return ""; }
+  };
+  window.KitConta = { guardar, ligar, utilizador: () => user, perfil: () => ({ nome, curso, ano, atraso, titulo, turma, otg }), abrir: v => show(v || (user ? "conta" : "entrar")) };
   (window.KitContaQ || []).forEach(a => ligar(...a));
   window.KitContaQ = { push: a => ligar(...a) };
 })();

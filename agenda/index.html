@@ -203,7 +203,7 @@ let state = {e: []};
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} window.KitConta?.guardar("agenda", state); }
 try{ const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.e)) state = s; }catch(e){}
 
-let perfil = {curso: "", ano: null, atraso: []}, showOr = true, authOk = false;
+let perfil = {curso: "", ano: null, atraso: [], turma: "", otg: ""}, showOr = true, authOk = false;
 try{ showOr = localStorage.getItem("agenda-orais") !== "0"; }catch(e){}
 const norm = x => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/^Opção [IVX0-9]* ?· ?/i, "").replace(/[^a-z0-9]+/gi, " ").trim().toLowerCase();
 function eventsFor(a, so, atraso){
@@ -216,9 +216,9 @@ function eventsFor(a, so, atraso){
     const fmt = dias.map(d => { const x = parse(d); return x.getDate() + " de " + MES[x.getMonth()]; });
     dias.forEach(d => out.push({id: "or|" + a + "|" + cad + "|" + d, t: cad, tipo: "oral", d, h: "", auto: true, tag: tg("Oral do curso"), n: (dias.length > 1 ? "Pode calhar em qualquer um destes dias: " + fmt.join(" ou ") + "." : "Data da oral.") + extra}));
   });
-  (window.FREQ?.[cur]?.[a] || []).forEach(([cad, d, h, nota]) => { if (ok(cad)) out.push({id: "fq|" + cad + "|" + d + "|" + h, t: cad, tipo: "freq", d, h, auto: true, tag: tg("Frequência"), n: (nota ? nota.replace(/^./, c => c.toUpperCase()) : "1.ª frequência") + ". Se dispensaste, não precisas de ir." + extra}); });
+  (window.FREQ?.[cur]?.[a] || []).forEach(([cad, d, h, nota]) => { if (ok(cad) && (!window.KitTurma || KitTurma.serve(nota, perfil.turma))) out.push({id: "fq|" + cad + "|" + d + "|" + h, t: cad, tipo: "freq", d, h, auto: true, tag: tg("Frequência"), n: (nota ? nota.replace(/^./, c => c.toUpperCase()) : "1.ª frequência") + ". Se dispensaste, não precisas de ir." + extra}); });
   (window.EX2?.[cur]?.[a] || []).forEach(([cad, d, h]) => { if (ok(cad)) out.push({id: "ex|" + cad + "|" + d, t: cad, tipo: "teste", d, h, auto: true, tag: tg("Exame 2.ª época"), n: "Exame da 2.ª época (recurso). Só precisas de ir se não fizeste a cadeira antes." + extra}); });
-  (cur === "Direito" ? (window.DIREITO?.ot[a] || []) : []).forEach(([cad, d, horas]) => { if (ok(cad)) out.push({id: "ot|" + cad + "|" + d, t: "OT · " + cad, tipo: "aula", d, h: "", auto: true, tag: tg("Aula OT"), n: "Orientação tutorial. " + horas + "." + extra}); });
+  (cur === "Direito" ? (window.DIREITO?.ot[a] || []) : []).forEach(([cad, d, horas]) => { if (perfil.otg && window.KitTurma) horas = KitTurma.ot(horas, perfil.otg); if (ok(cad) && horas) out.push({id: "ot|" + cad + "|" + d, t: "OT · " + cad, tipo: "aula", d, h: "", auto: true, tag: tg("Aula OT"), n: "Orientação tutorial. " + horas + "." + extra}); });
   return out;
 }
 function cursoEvs(){
@@ -344,7 +344,7 @@ $("addDay").onclick = () => openForm(null, sel);
 
 /* conta */
 const hint = () => { $("loginHint").hidden = !authOk || !window.KitConta || !!window.KitConta.utilizador?.(); };
-window.addEventListener("kitconta", ev => { authOk = true; const d = ev.detail || {}; perfil = {curso: d.user ? (d.curso || "") : "", ano: d.user ? (d.ano || null) : null, atraso: d.user ? (d.atraso || []) : []}; hint(); render(); });
+window.addEventListener("kitconta", ev => { authOk = true; const d = ev.detail || {}; perfil = {curso: d.user ? (d.curso || "") : "", ano: d.user ? (d.ano || null) : null, atraso: d.user ? (d.atraso || []) : [], turma: d.user ? (d.turma || "") : "", otg: d.user ? (d.otg || "") : ""}; hint(); render(); });
 $("loginBtn").onclick = () => window.KitConta?.abrir("entrar");
 (window.KitContaQ = window.KitContaQ || []).push(["agenda", () => state, d => { if (d && Array.isArray(d.e)){ state = d; try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} render(); } }, () => { state = {e: []}; try{ localStorage.removeItem(KEY); }catch(e){} render(); }]);
 render();
@@ -498,6 +498,6 @@ header .xmas.ex .fq-tt{display:block;font:italic 600 22px/1.2 "Playfair Display"
 }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="../conta.js?v=9"></script>
+<script src="../conta.js?v=10"></script>
 </body>
 </html>
