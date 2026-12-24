@@ -85,7 +85,7 @@ function escolher(id, scroll){
 }
 function lista(){
   const q = nz($("q").value), byName = P.filter(p => nz(p.n).includes(q) || nz(p.n).replace(/ /g,"") === q.replace(/ /g,"") || p.id === q.replace(/ /g,"")), vis = !q ? P : byName.length ? byName : P.filter(p => nz(p.e + " " + p.t).includes(q));
-  const by = {}; vis.forEach(p => (by[p.e] = by[p.e] || []).push(p));
+  const by = {}; vis.forEach(p => (by[p.e] = by[p.e] || []).push(p)); Object.values(by).forEach(l => l.sort((a, b) => a.n.localeCompare(b.n, "pt", {numeric: true})));
   const ordem = ["G","F","H","E","D","A",""];
   $("lista").innerHTML = vis.length ? ordem.filter(k => by[k]).map(k => `<h3>${ED[k]}</h3><ul>${by[k].map(p => `<li><button type="button" data-sel="${p.id}" aria-pressed="${p.id === sel}"><span>${p.n}</span><small>${p.a}</small></button></li>`).join("")}</ul>`).join("") : '<p class="none">Não encontrei esse espaço. Experimenta só o número, por exemplo 3F.</p>';
   $("lista").querySelectorAll("[data-sel]").forEach(b => b.onclick = () => escolher(b.dataset.sel, true));
