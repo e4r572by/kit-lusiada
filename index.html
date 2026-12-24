@@ -1150,7 +1150,7 @@ header .xmas.ex .fq-tt{display:block;font:italic 600 22px/1.2 "Playfair Display"
     const agora = Date.now();
     const H = new Set(Array.isArray(state.h) ? state.h : []);
     let showAuto = true; try{ showAuto = localStorage.getItem("agenda-orais") !== "0"; }catch(x){}
-    const auto = (showAuto && perfil.curso === "Direito" && perfil.ano && window.DIREITO) ? (window.DIREITO.freq[String(perfil.ano)] || []).map(([cad, d, h]) => ({id: "fq|" + cad + "|" + d + "|" + h, t: cad, tipo: "freq", d, h})).filter(e => !H.has(e.id)) : [];
+    const auto = (showAuto && perfil.curso && perfil.ano && window.FREQ) ? (window.FREQ[perfil.curso]?.[String(perfil.ano)] || []).map(([cad, d, h]) => ({id: "fq|" + cad + "|" + d + "|" + h, t: cad, tipo: "freq", d, h})).filter(e => !H.has(e.id)) : [];
     const fut = state.e.concat(auto).map(e => ({e, t: alvo(e), fim: alvo(e).getTime() + (e.h ? 3 * 36e5 : 864e5)})).filter(x => x.fim > agora).sort((a, b) => a.t - b.t);
     return fut.find(x => PRI.includes(x.e.tipo)) || fut[0] || null;
   }
@@ -1184,7 +1184,7 @@ header .xmas.ex .fq-tt{display:block;font:italic 600 22px/1.2 "Playfair Display"
   }
 }
 </script>
-<script src="direito.js"></script>
+<script src="frequencias.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="conta.js?v=4"></script>
 </body>

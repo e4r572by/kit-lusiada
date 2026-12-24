@@ -152,6 +152,7 @@ main{position:relative;z-index:1;margin-top:-40px;padding:0 16px 48px}
 
 <script src="../orais.js"></script>
 <script src="../direito.js"></script>
+<script src="../frequencias.js"></script>
 <div class="ov" id="ov" hidden>
   <div class="box" role="dialog" aria-modal="true" aria-labelledby="fT">
     <button type="button" class="x" id="fX" aria-label="Fechar">×</button>
@@ -214,10 +215,10 @@ function autoEvs(){
   return out;
 }
 function direitoEvs(){
-  if (!showOr || perfil.curso !== "Direito" || !perfil.ano || !window.DIREITO) return [];
+  if (!showOr || !perfil.curso || !perfil.ano) return [];
   const a = String(perfil.ano), out = [];
-  (window.DIREITO.freq[a] || []).forEach(([cad, d, h, nota]) => out.push({id: "fq|" + cad + "|" + d + "|" + h, t: cad, tipo: "freq", d, h, auto: true, tag: "Frequência", n: "1.ª frequência" + (nota ? " · " + nota : "") + ". Se dispensaste, não precisas de ir."}));
-  (window.DIREITO.ot[a] || []).forEach(([cad, d, horas]) => out.push({id: "ot|" + cad + "|" + d, t: "OT · " + cad, tipo: "aula", d, h: "", auto: true, tag: "Aula OT", n: "Orientação tutorial. " + horas + "."}));
+  (window.FREQ?.[perfil.curso]?.[a] || []).forEach(([cad, d, h, nota]) => out.push({id: "fq|" + cad + "|" + d + "|" + h, t: cad, tipo: "freq", d, h, auto: true, tag: "Frequência", n: (nota ? nota.replace(/^1\.ª/, "1.ª").replace(/^./, c => c.toUpperCase()) : "1.ª frequência") + ". Se dispensaste, não precisas de ir."}));
+  (perfil.curso === "Direito" ? (window.DIREITO?.ot[a] || []) : []).forEach(([cad, d, horas]) => out.push({id: "ot|" + cad + "|" + d, t: "OT · " + cad, tipo: "aula", d, h: "", auto: true, tag: "Aula OT", n: "Orientação tutorial. " + horas + "."}));
   return out;
 }
 function hidden(){ return new Set(Array.isArray(state.h) ? state.h : []); }
@@ -278,9 +279,10 @@ function renderBar(){
   const b = $("orBar"), u = window.KitConta?.utilizador?.();
   if (!authOk){ b.hidden = true; return; }
   if (u && perfil.curso && perfil.ano){
-    const tem = (window.ORAIS || []).some(x => x.c === perfil.curso && x.y[String(perfil.ano)]) || (perfil.curso === "Direito" && window.DIREITO?.freq[String(perfil.ano)]);
+    const tem = (window.ORAIS || []).some(x => x.c === perfil.curso && x.y[String(perfil.ano)]) || !!window.FREQ?.[perfil.curso]?.[String(perfil.ano)];
     const nH = hidden().size, dir = perfil.curso === "Direito";
-    b.innerHTML = tem ? `<span>${dir ? "As frequências, as aulas OT e as orais" : "As datas das orais"} de <b>${esc(perfil.curso)} · ${perfil.ano}.º ano</b> aparecem na agenda com contorno tracejado. Podes remover as que não te interessam.${nH ? ` <button type="button" id="orRep">Repor ${nH} removido${nH > 1 ? "s" : ""}</button>` : ""}</span><label><input type="checkbox" id="orChk"${showOr ? " checked" : ""}>Mostrar</label>`
+    const temOr = (window.ORAIS || []).some(x => x.c === perfil.curso && x.y[String(perfil.ano)]);
+    b.innerHTML = tem ? `<span>${dir ? "As frequências, as aulas OT e as orais" : temOr ? "As frequências e as orais" : "As frequências"} de <b>${esc(perfil.curso)} · ${perfil.ano}.º ano</b> aparecem na agenda com contorno tracejado. Podes remover as que não te interessam.${nH ? ` <button type="button" id="orRep">Repor ${nH} removido${nH > 1 ? "s" : ""}</button>` : ""}</span><label><input type="checkbox" id="orChk"${showOr ? " checked" : ""}>Mostrar</label>`
       : `<span>Ainda não temos as datas das orais de <b>${esc(perfil.curso)} · ${perfil.ano}.º ano</b>.</span>`;
     b.hidden = false;
   } else if (u){
