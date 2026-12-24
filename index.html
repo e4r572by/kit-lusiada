@@ -1143,12 +1143,15 @@ header .xmas.ex .fq-tt{display:block;font:italic 600 22px/1.2 "Playfair Display"
   const box = document.getElementById("mp"); if (!box){ } else {
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const MES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
-  let state = {e: []}, timer = 0;
+  let state = {e: []}, timer = 0, perfil = {curso: "", ano: null};
   const ler = () => { try{ const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.e)) state = s; }catch(e){} };
   const alvo = e => { const [y, m, d] = e.d.split("-").map(Number); const [h, mi] = (e.h || "00:00").split(":").map(Number); return new Date(y, m - 1, d, h || 0, mi || 0); };
   function proximo(){
     const agora = Date.now();
-    const fut = state.e.map(e => ({e, t: alvo(e), fim: alvo(e).getTime() + (e.h ? 3 * 36e5 : 864e5)})).filter(x => x.fim > agora).sort((a, b) => a.t - b.t);
+    const H = new Set(Array.isArray(state.h) ? state.h : []);
+    let showAuto = true; try{ showAuto = localStorage.getItem("agenda-orais") !== "0"; }catch(x){}
+    const auto = (showAuto && perfil.curso === "Direito" && perfil.ano && window.DIREITO) ? (window.DIREITO.freq[String(perfil.ano)] || []).map(([cad, d, h]) => ({id: "fq|" + cad + "|" + d + "|" + h, t: cad, tipo: "freq", d, h})).filter(e => !H.has(e.id)) : [];
+    const fut = state.e.concat(auto).map(e => ({e, t: alvo(e), fim: alvo(e).getTime() + (e.h ? 3 * 36e5 : 864e5)})).filter(x => x.fim > agora).sort((a, b) => a.t - b.t);
     return fut.find(x => PRI.includes(x.e.tipo)) || fut[0] || null;
   }
   function render(){
@@ -1176,10 +1179,12 @@ header .xmas.ex .fq-tt{display:block;font:italic 600 22px/1.2 "Playfair Display"
   }
   ler(); render();
   window.addEventListener("storage", ev => { if (ev.key === KEY){ ler(); render(); } });
+  window.addEventListener("kitconta", ev => { const d = ev.detail || {}; perfil = {curso: d.user ? (d.curso || "") : "", ano: d.user ? (d.ano || null) : null}; render(); });
   (window.KitContaQ = window.KitContaQ || []).push(["agenda", () => state, d => { if (d && Array.isArray(d.e)){ state = d; try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} render(); } }, () => { state = {e: []}; try{ localStorage.removeItem(KEY); }catch(e){} render(); }]);
   }
 }
 </script>
+<script src="direito.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="conta.js?v=4"></script>
 </body>

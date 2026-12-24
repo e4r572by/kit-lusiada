@@ -69,8 +69,11 @@ main{position:relative;z-index:1;margin-top:-40px;padding:0 16px 48px}
 .orb button{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgb(255 255 255/.4);background:rgb(255 255 255/.08);color:#fff;font-weight:700;cursor:pointer}
 .orb label{display:inline-flex;align-items:center;gap:8px;margin-left:auto;font-weight:600;cursor:pointer}
 .orb input{width:18px;height:18px;accent-color:#9b6bf0}
-.chip.auto{background:transparent;color:#5a2db3;border:1.5px dashed #7b3fd1;padding:1px 5px}
-.ev.auto{cursor:default;background:#faf7ff;border-style:dashed;border-color:#c9b3f2}
+.chip.auto{background:#fff;border:1.5px dashed;padding:1px 5px}
+.A-oral{color:#5a2db3;border-color:#7b3fd1}.A-freq{color:#a11d30;border-color:#c2263b}.A-aula{color:#174d96;border-color:#1c5fb8}
+.rm{margin-top:6px;padding:0;border:0;background:none;color:#a11d30;font-size:12.5px;font-weight:700;text-decoration:underline;cursor:pointer}
+.orb span button{min-height:30px;margin-left:6px;padding:0 10px;font-size:13px}
+.ev.auto{cursor:default;background:#fbfaf7;border-style:dashed;border-color:#cfc6b4}
 .tag-auto{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#efe7ff;color:#5a2db3;font-size:11px;font-weight:800;vertical-align:2px}
 /* modal */
 .ov{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgb(3 10 22/.6);backdrop-filter:blur(3px)}
@@ -148,6 +151,7 @@ main{position:relative;z-index:1;margin-top:-40px;padding:0 16px 48px}
 </main>
 
 <script src="../orais.js"></script>
+<script src="../direito.js"></script>
 <div class="ov" id="ov" hidden>
   <div class="box" role="dialog" aria-modal="true" aria-labelledby="fT">
     <button type="button" class="x" id="fX" aria-label="Fechar">×</button>
@@ -209,7 +213,17 @@ function autoEvs(){
   });
   return out;
 }
-function allEvs(){ return state.e.concat(autoEvs()); }
+function direitoEvs(){
+  if (!showOr || perfil.curso !== "Direito" || !perfil.ano || !window.DIREITO) return [];
+  const a = String(perfil.ano), out = [];
+  (window.DIREITO.freq[a] || []).forEach(([cad, d, h, nota]) => out.push({id: "fq|" + cad + "|" + d + "|" + h, t: cad, tipo: "freq", d, h, auto: true, tag: "Frequência", n: "1.ª frequência" + (nota ? " · " + nota : "") + ". Se dispensaste, não precisas de ir."}));
+  (window.DIREITO.ot[a] || []).forEach(([cad, d, horas]) => out.push({id: "ot|" + cad + "|" + d, t: "OT · " + cad, tipo: "aula", d, h: "", auto: true, tag: "Aula OT", n: "Orientação tutorial. " + horas + "."}));
+  return out;
+}
+function hidden(){ return new Set(Array.isArray(state.h) ? state.h : []); }
+function allEvs(){ const H = hidden(); return state.e.concat(autoEvs().map(e => ({...e, tag: "Oral do curso"})), direitoEvs()).filter(e => !e.auto || !H.has(e.id)); }
+function removerAuto(id){ state.h = Array.from(new Set([...(state.h || []), id])); save(); render(); }
+function reporAuto(){ state.h = []; save(); render(); }
 const now = new Date();
 let vy = now.getFullYear(), vm = now.getMonth(), sel = todayISO(), editId = null, tipo = "freq";
 
@@ -234,7 +248,7 @@ function renderGrid(){
     const d = new Date(start); d.setDate(start.getDate() + i);
     if (i === 35 && d.getMonth() !== vm) break;
     const ds = iso(d), ev = evsOn(ds), sc = schoolOn(ds), hol = sc.some(x => x[3] === "f");
-    const items = [...ev.map(e => `<span class="chip ${e.auto ? "auto" : "T-" + e.tipo}">${e.h ? e.h + " " : ""}${esc(e.t)}</span>`), ...sc.filter(x => !x[1] || x[0] === ds).map(x => `<span class="chip sch">${esc(x[2])}</span>`)];
+    const items = [...ev.map(e => `<span class="chip ${e.auto ? "auto A-" + e.tipo : "T-" + e.tipo}">${e.h ? e.h + " " : ""}${esc(e.t)}</span>`), ...sc.filter(x => !x[1] || x[0] === ds).map(x => `<span class="chip sch">${esc(x[2])}</span>`)];
     const cls = ["d", d.getMonth() !== vm ? "out" : "", hol ? "hol" : "", ds === t ? "today" : "", ds === sel ? "sel" : ""].join(" ");
     const lab = d.getDate() + " de " + MES[d.getMonth()] + (ev.length ? ", " + ev.length + " evento" + (ev.length > 1 ? "s" : "") : "");
     h += `<button type="button" class="${cls}" data-d="${ds}" aria-label="${lab}"><span class="n">${d.getDate()}</span>${items.slice(0, 3).join("")}${items.length > 3 ? `<span class="more">+${items.length - 3}</span>` : ""}<span class="dots">${ev.map(e => `<i class="T-${e.tipo}"></i>`).join("")}${sc.length && !ev.length ? '<i style="background:#b8c0cf"></i>' : ""}</span></button>`;
@@ -246,17 +260,17 @@ function renderDay(){
   const ev = evsOn(sel), sc = schoolOn(sel);
   $("diaS").textContent = ev.length ? ev.length + " evento" + (ev.length > 1 ? "s" : "") : "Sem eventos teus neste dia.";
   $("diaL").innerHTML = sc.map(x => `<div class="ev sch"><span class="bar" style="background:#b8c0cf"></span><div><b>${esc(x[2])}</b><small>Calendário escolar</small></div></div>`).join("")
-    + ev.map(e => e.auto ? `<div class="ev auto"><span class="bar T-oral"></span><div><b>${esc(e.t)}<span class="tag-auto">Oral do curso</span></b><small>${esc(e.n)}</small></div></div>` : `<button type="button" class="ev" data-id="${e.id}"><span class="bar T-${e.tipo}"></span><div><b>${esc(e.t)}</b><small>${TN[e.tipo]}${e.h ? " · " + e.h : ""}${e.n ? " · " + esc(e.n) : ""}</small></div></button>`).join("");
+    + ev.map(e => e.auto ? `<div class="ev auto"><span class="bar T-${e.tipo}"></span><div><b>${esc(e.t)}<span class="tag-auto">${esc(e.tag)}</span></b><small>${e.h ? e.h + " · " : ""}${esc(e.n)}</small><button type="button" class="rm" data-rm="${esc(e.id)}">Remover da minha agenda</button></div></div>` : `<button type="button" class="ev" data-id="${e.id}"><span class="bar T-${e.tipo}"></span><div><b>${esc(e.t)}</b><small>${TN[e.tipo]}${e.h ? " · " + e.h : ""}${e.n ? " · " + esc(e.n) : ""}</small></div></button>`).join("");
 }
 function renderProx(){
   const t = todayISO();
   const seen = new Set();
-  const mine = allEvs().filter(e => e.d >= t).sort((a, b) => a.d.localeCompare(b.d)).filter(e => { if (!e.auto) return true; const k = "o" + e.t; if (seen.has(k)) return false; seen.add(k); return true; }).map(e => ({...e, s: 0}));
+  const mine = allEvs().filter(e => e.d >= t).sort((a, b) => a.d.localeCompare(b.d)).filter(e => { if (!e.auto || e.tipo !== "oral") return true; const k = "o" + e.t; if (seen.has(k)) return false; seen.add(k); return true; }).map(e => ({...e, s: 0}));
   const sch = CAL.filter(x => (x[1] || x[0]) >= t).map(x => ({d: x[0] < t ? t : x[0], t: x[2], s: 1, end: x[1]}));
   const all = [...mine, ...sch].sort((a, b) => a.d.localeCompare(b.d) || a.s - b.s || (a.h || "99").localeCompare(b.h || "99")).slice(0, 8);
   $("prox").innerHTML = all.length ? all.map(e => e.s
     ? `<div class="ev sch"><span class="bar" style="background:#b8c0cf"></span><div><b>${esc(e.t)}</b><small>Calendário escolar · ${fmtDia(e.d)}</small></div><span class="when">${rel(e.d)}</span></div>`
-    : e.auto ? `<div class="ev auto"><span class="bar T-oral"></span><div><b>${esc(e.t)}<span class="tag-auto">Oral do curso</span></b><small>${e.n.startsWith("Pode") ? esc(e.n) : fmtDia(e.d)}</small></div><span class="when">${rel(e.d)}</span></div>`
+    : e.auto ? `<div class="ev auto"><span class="bar T-${e.tipo}"></span><div><b>${esc(e.t)}<span class="tag-auto">${esc(e.tag)}</span></b><small>${e.n.startsWith("Pode") ? esc(e.n) : fmtDia(e.d) + (e.h ? ", " + e.h : "") + (e.tipo === "aula" ? " · " + esc(e.n.replace("Orientação tutorial. ", "")) : "")}</small></div><span class="when">${rel(e.d)}</span></div>`
     : `<button type="button" class="ev" data-id="${e.id}"><span class="bar T-${e.tipo}"></span><div><b>${esc(e.t)}</b><small>${TN[e.tipo]} · ${fmtDia(e.d)}${e.h ? ", " + e.h : ""}</small></div><span class="when">${rel(e.d)}</span></button>`).join("")
     : `<p class="empty">Ainda não tens eventos. Carrega em «Novo evento» para começares.</p>`;
 }
@@ -264,8 +278,9 @@ function renderBar(){
   const b = $("orBar"), u = window.KitConta?.utilizador?.();
   if (!authOk){ b.hidden = true; return; }
   if (u && perfil.curso && perfil.ano){
-    const tem = (window.ORAIS || []).some(x => x.c === perfil.curso && x.y[String(perfil.ano)]);
-    b.innerHTML = tem ? `<span>As datas das orais de <b>${esc(perfil.curso)} · ${perfil.ano}.º ano</b> aparecem na agenda a roxo tracejado.</span><label><input type="checkbox" id="orChk"${showOr ? " checked" : ""}>Mostrar</label>`
+    const tem = (window.ORAIS || []).some(x => x.c === perfil.curso && x.y[String(perfil.ano)]) || (perfil.curso === "Direito" && window.DIREITO?.freq[String(perfil.ano)]);
+    const nH = hidden().size, dir = perfil.curso === "Direito";
+    b.innerHTML = tem ? `<span>${dir ? "As frequências, as aulas OT e as orais" : "As datas das orais"} de <b>${esc(perfil.curso)} · ${perfil.ano}.º ano</b> aparecem na agenda com contorno tracejado. Podes remover as que não te interessam.${nH ? ` <button type="button" id="orRep">Repor ${nH} removido${nH > 1 ? "s" : ""}</button>` : ""}</span><label><input type="checkbox" id="orChk"${showOr ? " checked" : ""}>Mostrar</label>`
       : `<span>Ainda não temos as datas das orais de <b>${esc(perfil.curso)} · ${perfil.ano}.º ano</b>.</span>`;
     b.hidden = false;
   } else if (u){
@@ -275,7 +290,8 @@ function renderBar(){
 }
 function render(){ renderGrid(); renderDay(); renderProx(); renderBar(); }
 $("orBar").addEventListener("change", e => { if (e.target.id === "orChk"){ showOr = e.target.checked; try{ localStorage.setItem("agenda-orais", showOr ? "1" : "0"); }catch(x){} render(); } });
-$("orBar").addEventListener("click", e => { if (e.target.id === "orPerf") window.KitConta?.abrir("conta"); });
+$("orBar").addEventListener("click", e => { if (e.target.id === "orPerf") window.KitConta?.abrir("conta"); if (e.target.id === "orRep") reporAuto(); });
+$("diaL").addEventListener("click", e => { const b = e.target.closest("[data-rm]"); if (b) removerAuto(b.dataset.rm); });
 
 $("legend").innerHTML = TIPOS.map(([k, n]) => `<span><i class="T-${k}"></i>${n}</span>`).join("") + '<span><i style="background:#b8c0cf"></i>Calendário escolar</span>';
 $("tipos").innerHTML = TIPOS.map(([k, n]) => `<button type="button" data-t="${k}" aria-pressed="false"><i class="T-${k}"></i>${n}</button>`).join("");
