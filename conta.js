@@ -42,6 +42,11 @@
   .kc-row button{flex:1}
   .kc-sec{min-height:46px;border-radius:999px;border:1px solid rgb(217 180 74/.6);background:none;color:#f3dc93;font:700 14px inherit;font-family:inherit;cursor:pointer}
   .kc-del{border-color:rgb(229 72 77/.6);color:#ffb3b5}
+  .kc-f select{min-height:46px;padding:0 12px;border-radius:12px;border:1px solid rgb(255 255 255/.18);background:#132a4a;color:#fff;font:400 16px inherit;font-family:inherit}
+  .kc-f select:focus{outline:2px solid #e3c46a;outline-offset:1px}
+  .kc-perfil{margin-bottom:14px;padding:14px;border-radius:16px;background:rgb(255 255 255/.04);border:1px solid rgb(255 255 255/.1)}
+  .kc-sh{font:700 12px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#e3c46a}
+  .kc-card .kc-ca{display:block;margin-top:4px;color:#f3dc93;font-weight:600}
   .kc-note{margin:14px 0 0;color:#97a6bf;font-size:12.5px}
   @media(max-width:600px){nav .kc-btn{margin-left:0;min-height:36px;padding:0 12px;font-size:13px}}`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
@@ -74,14 +79,22 @@
     return "Algo correu mal. Tenta outra vez daqui a pouco.";
   };
   const PRIV = BASE + "privacidade/";
-  let user = null, nome = "";
+  let user = null, nome = "", curso = "", ano = null;
+  const CURSOS = ["Arquitetura","Artes e Comunicação Multimédia","Design","Direito","Economia","Engenharia Informática","Gestão das Organizações Desportivas","Gestão de Empresas","Gestão de Recursos Humanos","Gestão do Turismo","Jazz e Música Moderna","Marketing","Psicologia","Relações Internacionais","Serviço Social","Outro curso"];
 
   function show(view, msg, ok){
     let h = "";
     if (view === "conta"){
       h = `<h2 id="kcT">Olá, ${esc(nome || "colega")}!</h2><p class="kc-sub">As tuas cadeiras, faltas e notas ficam guardadas nesta conta, em qualquer telemóvel ou computador.</p>
-      <div class="kc-card"><b>${esc(nome)}</b><span>${esc(user?.email)}</span></div>
-      <p class="kc-msg ${ok ? "ok" : "err"}" id="kcM">${esc(msg || "")}</p>
+      <div class="kc-card"><b>${esc(nome)}</b><span>${esc(user?.email)}</span>${curso ? `<span class="kc-ca">${esc(curso)}${ano ? " · " + ano + ".º ano" : ""}</span>` : ""}</div>
+      <form class="kc-f kc-perfil" id="kcF">
+        <div class="kc-sh">O meu perfil</div>
+        <label>Nome<input type="text" id="kcN" maxlength="80" value="${esc(nome)}" required></label>
+        <label>Curso<select id="kcCu"><option value="">Escolhe o teu curso</option>${CURSOS.map(c => `<option${c === curso ? " selected" : ""}>${esc(c)}</option>`).join("")}</select></label>
+        <label>Ano<select id="kcAn"><option value="">Escolhe o ano</option>${[1,2,3,4,5].map(n => `<option value="${n}"${n === ano ? " selected" : ""}>${n}.º ano</option>`).join("")}</select></label>
+        <p class="kc-msg ${ok ? "ok" : "err"}" id="kcM">${esc(msg || "")}</p>
+        <button class="kc-go" type="submit">Guardar perfil</button>
+      </form>
       <div class="kc-row"><button type="button" class="kc-sec" id="kcOut">Terminar sessão</button><button type="button" class="kc-sec kc-del" id="kcDel">Apagar conta</button></div>
       <p class="kc-note"><a href="${PRIV}">Aviso de privacidade</a></p>`;
     } else if (view === "apagar"){
@@ -144,6 +157,14 @@
           if (error) throw error;
           show("conta", "Palavra-passe alterada.", true); return;
         }
+        if (view === "conta"){
+          const n = $("kcN").value.trim(), cu = $("kcCu").value || null, an = $("kcAn").value ? Number($("kcAn").value) : null;
+          if (!n){ $("kcM").textContent = "Escreve o teu nome."; go.disabled = false; return; }
+          const { error } = await sb.from("perfis").update({ nome: n, curso: cu, ano: an }).eq("id", user.id);
+          if (error) throw error;
+          nome = n; curso = cu || ""; ano = an; pintarBotao(); avisar();
+          show("conta", "Perfil guardado.", true); return;
+        }
         if (view === "apagar"){
           if ($("kcC").value.trim().toUpperCase() !== "APAGAR"){ $("kcM").textContent = "Escreve APAGAR para confirmar."; go.disabled = false; return; }
           const { error } = await sb.rpc("apagar_minha_conta");
@@ -176,18 +197,20 @@
   function limparLocal(){ LIG.forEach(l => l.limpar && l.limpar()); }
   function ligar(chave, obter, aplicar, limpar){ const l = { chave, obter, aplicar, limpar }; LIG.push(l); if (user) sincronizar(); }
 
+  function pintarBotao(){ btn.classList.add("in"); btn.innerHTML = icon + "<span>" + esc((nome || "A minha conta").split(" ")[0]) + "</span>"; }
+  function avisar(){ window.dispatchEvent(new CustomEvent("kitconta", { detail: { user, nome, curso, ano } })); }
   async function aoMudar(u){
     const antes = user?.id; user = u || null;
     if (user){
-      const { data } = await sb.from("perfis").select("nome").eq("id", user.id).maybeSingle();
-      nome = data?.nome || user.user_metadata?.nome || "";
-      btn.classList.add("in"); btn.innerHTML = icon + "<span>" + esc((nome || "A minha conta").split(" ")[0]) + "</span>";
+      const { data } = await sb.from("perfis").select("nome,curso,ano").eq("id", user.id).maybeSingle();
+      nome = data?.nome || user.user_metadata?.nome || ""; curso = data?.curso || ""; ano = data?.ano || null;
+      pintarBotao();
       if (antes !== user.id) sincronizar();
     } else {
-      nome = ""; btn.classList.remove("in"); btn.innerHTML = icon + "<span>Entrar</span>";
+      nome = ""; curso = ""; ano = null; btn.classList.remove("in"); btn.innerHTML = icon + "<span>Entrar</span>";
       if (antes) limparLocal();
     }
-    window.dispatchEvent(new CustomEvent("kitconta", { detail: { user, nome } }));
+    avisar();
   }
   sb.auth.onAuthStateChange((ev, s) => {
     setTimeout(() => {
@@ -197,7 +220,7 @@
     }, 0);
   });
 
-  window.KitConta = { guardar, ligar, utilizador: () => user, abrir: v => show(v || (user ? "conta" : "entrar")) };
+  window.KitConta = { guardar, ligar, utilizador: () => user, perfil: () => ({ nome, curso, ano }), abrir: v => show(v || (user ? "conta" : "entrar")) };
   (window.KitContaQ || []).forEach(a => ligar(...a));
   window.KitContaQ = { push: a => ligar(...a) };
 })();
