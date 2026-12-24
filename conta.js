@@ -220,6 +220,11 @@
     }, 0);
   });
 
+  const nU = document.getElementById("nU");
+  if (nU) sb.rpc("total_utilizadores").then(({ data, error }) => {
+    if (error || typeof data !== "number") return;
+    nU.textContent = data.toLocaleString("pt-PT"); document.getElementById("statU").hidden = false;
+  });
   window.KitConta = { guardar, ligar, utilizador: () => user, perfil: () => ({ nome, curso, ano }), abrir: v => show(v || (user ? "conta" : "entrar")) };
   (window.KitContaQ || []).forEach(a => ligar(...a));
   window.KitContaQ = { push: a => ligar(...a) };
