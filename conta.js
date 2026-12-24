@@ -55,6 +55,12 @@
   .kc-ano{border-radius:14px;background:rgb(255 255 255/.04);border:1px solid rgb(255 255 255/.1);padding:4px 12px}
   .kc-ano summary{cursor:pointer;padding:8px 0;font-weight:700;color:#f3dc93}
   .kc-ano .kc-ck{padding:6px 0;font-size:14px}
+  .kc-tit{display:inline-block!important;margin-bottom:6px;padding:3px 10px;border-radius:999px;background:linear-gradient(135deg,#f3dc93,#d4a838 55%,#b98a22);color:#1a1305!important;font-size:12px!important;font-weight:800;letter-spacing:.02em}
+  .kc-hello{display:inline-flex;align-items:center;gap:10px;margin:0 0 16px;padding:8px 16px 8px 8px;border-radius:999px;background:rgb(217 180 74/.14);border:1px solid rgb(217 180 74/.5);color:#f6e7c1;font:italic 600 17px "Playfair Display",Georgia,serif}
+  .kc-hello[hidden]{display:none}
+  .kc-hello b{color:#f3dc93}
+  .kc-hello .kc-star{width:30px;height:30px;flex:0 0 30px;font-size:15px;font-style:normal}
+  .kc-star{width:40px;height:40px;flex:0 0 40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f3dc93,#d4a838 55%,#b98a22);color:#1a1305;font-size:20px}
   .kc-note{margin:14px 0 0;color:#97a6bf;font-size:12.5px}
   @media(max-width:600px){nav .kc-btn{margin-left:0;min-height:36px;padding:0 12px;font-size:13px}}`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
@@ -87,15 +93,15 @@
     return "Algo correu mal. Tenta outra vez daqui a pouco.";
   };
   const PRIV = BASE + "privacidade/";
-  let user = null, nome = "", curso = "", ano = null, atraso = [];
+  let user = null, nome = "", curso = "", ano = null, atraso = [], titulo = "";
   const carregarFreq = () => window.FREQ ? Promise.resolve() : new Promise(res => { const sc = document.createElement("script"); sc.src = BASE + "frequencias.js"; sc.onload = res; sc.onerror = res; document.head.appendChild(sc); });
   const CURSOS = ["Arquitetura","Artes e Comunicação Multimédia","Design","Direito","Economia","Engenharia Informática","Gestão das Organizações Desportivas","Gestão de Empresas","Gestão de Recursos Humanos","Gestão do Turismo","Jazz e Música Moderna","Marketing","Psicologia","Relações Internacionais","Serviço Social","Outro curso"];
 
   function show(view, msg, ok){
     let h = "";
     if (view === "conta"){
-      h = `<h2 id="kcT">Olá, ${esc(nome || "colega")}!</h2><p class="kc-sub">As tuas cadeiras, faltas e notas ficam guardadas nesta conta, em qualquer telemóvel ou computador.</p>
-      <div class="kc-card"><b>${esc(nome)}</b><span>${esc(user?.email)}</span>${curso ? `<span class="kc-ca">${esc(curso)}${ano ? " · " + ano + ".º ano" : ""}</span>` : ""}</div>
+      h = `<h2 id="kcT">Olá, ${esc(titulo ? titulo.split(" ")[0] + " " + (nome || "").split(" ")[0] : nome || "colega")}!</h2><p class="kc-sub">As tuas cadeiras, faltas e notas ficam guardadas nesta conta, em qualquer telemóvel ou computador.</p>
+      <div class="kc-card">${titulo ? `<span class="kc-tit">★ ${esc(titulo)}</span>` : ""}<b>${esc(nome)}</b><span>${esc(user?.email)}</span>${curso ? `<span class="kc-ca">${esc(curso)}${ano ? " · " + ano + ".º ano" : ""}</span>` : ""}</div>
       <form class="kc-f kc-perfil" id="kcF">
         <div class="kc-sh">O meu perfil</div>
         <label>Nome<input type="text" id="kcN" maxlength="80" value="${esc(nome)}" required></label>
@@ -232,17 +238,23 @@
   function limparLocal(){ LIG.forEach(l => l.limpar && l.limpar()); }
   function ligar(chave, obter, aplicar, limpar){ const l = { chave, obter, aplicar, limpar }; LIG.push(l); if (user) sincronizar(); }
 
+  function boasVindas(){
+    const el = document.getElementById("kitHello"); if (!el) return;
+    if (!titulo){ el.hidden = true; return; }
+    el.innerHTML = `<span class="kc-star">★</span><span>Bem-vindo(a), <b>${esc(titulo)}</b>!</span>`; el.hidden = false;
+  }
   function pintarBotao(){ btn.classList.add("in"); btn.innerHTML = icon + "<span>" + esc((nome || "A minha conta").split(" ")[0]) + "</span>"; }
   function avisar(){ window.dispatchEvent(new CustomEvent("kitconta", { detail: { user, nome, curso, ano, atraso } })); }
   async function aoMudar(u){
     const antes = user?.id; user = u || null;
     if (user){
-      const { data } = await sb.from("perfis").select("nome,curso,ano,atraso").eq("id", user.id).maybeSingle();
-      nome = data?.nome || user.user_metadata?.nome || ""; curso = data?.curso || ""; ano = data?.ano || null; atraso = Array.isArray(data?.atraso) ? data.atraso : [];
+      const { data } = await sb.from("perfis").select("nome,curso,ano,atraso,titulo").eq("id", user.id).maybeSingle();
+      nome = data?.nome || user.user_metadata?.nome || ""; curso = data?.curso || ""; ano = data?.ano || null; atraso = Array.isArray(data?.atraso) ? data.atraso : []; titulo = data?.titulo || "";
+      boasVindas();
       pintarBotao();
       if (antes !== user.id) sincronizar();
     } else {
-      nome = ""; curso = ""; ano = null; atraso = []; btn.classList.remove("in"); btn.innerHTML = icon + "<span>Entrar</span>";
+      nome = ""; curso = ""; ano = null; atraso = []; titulo = ""; boasVindas(); btn.classList.remove("in"); btn.innerHTML = icon + "<span>Entrar</span>";
       if (antes) limparLocal();
     }
     avisar();
@@ -260,7 +272,7 @@
     if (error || typeof data !== "number") return;
     nU.textContent = data.toLocaleString("pt-PT"); document.getElementById("statU").hidden = false;
   });
-  window.KitConta = { guardar, ligar, utilizador: () => user, perfil: () => ({ nome, curso, ano, atraso }), abrir: v => show(v || (user ? "conta" : "entrar")) };
+  window.KitConta = { guardar, ligar, utilizador: () => user, perfil: () => ({ nome, curso, ano, atraso, titulo }), abrir: v => show(v || (user ? "conta" : "entrar")) };
   (window.KitContaQ || []).forEach(a => ligar(...a));
   window.KitContaQ = { push: a => ligar(...a) };
 })();
