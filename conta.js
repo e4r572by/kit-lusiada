@@ -47,6 +47,14 @@
   .kc-perfil{margin-bottom:14px;padding:14px;border-radius:16px;background:rgb(255 255 255/.04);border:1px solid rgb(255 255 255/.1)}
   .kc-sh{font:700 12px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#e3c46a}
   .kc-card .kc-ca{display:block;margin-top:4px;color:#f3dc93;font-weight:600}
+  .kc-chips{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+  .kc-chips li{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px;border-radius:12px;background:rgb(255 255 255/.06);font-size:14px}
+  .kc-chips li span{flex:1}
+  .kc-chips small{color:#e3c46a;font-weight:700;margin-left:4px}
+  .kc-chips button{width:30px;height:30px;border:0;border-radius:50%;background:rgb(255 255 255/.1);color:#fff;font-size:18px;cursor:pointer}
+  .kc-ano{border-radius:14px;background:rgb(255 255 255/.04);border:1px solid rgb(255 255 255/.1);padding:4px 12px}
+  .kc-ano summary{cursor:pointer;padding:8px 0;font-weight:700;color:#f3dc93}
+  .kc-ano .kc-ck{padding:6px 0;font-size:14px}
   .kc-note{margin:14px 0 0;color:#97a6bf;font-size:12.5px}
   @media(max-width:600px){nav .kc-btn{margin-left:0;min-height:36px;padding:0 12px;font-size:13px}}`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
@@ -79,7 +87,8 @@
     return "Algo correu mal. Tenta outra vez daqui a pouco.";
   };
   const PRIV = BASE + "privacidade/";
-  let user = null, nome = "", curso = "", ano = null;
+  let user = null, nome = "", curso = "", ano = null, atraso = [];
+  const carregarFreq = () => window.FREQ ? Promise.resolve() : new Promise(res => { const sc = document.createElement("script"); sc.src = BASE + "frequencias.js"; sc.onload = res; sc.onerror = res; document.head.appendChild(sc); });
   const CURSOS = ["Arquitetura","Artes e Comunicação Multimédia","Design","Direito","Economia","Engenharia Informática","Gestão das Organizações Desportivas","Gestão de Empresas","Gestão de Recursos Humanos","Gestão do Turismo","Jazz e Música Moderna","Marketing","Psicologia","Relações Internacionais","Serviço Social","Outro curso"];
 
   function show(view, msg, ok){
@@ -95,8 +104,20 @@
         <p class="kc-msg ${ok ? "ok" : "err"}" id="kcM">${esc(msg || "")}</p>
         <button class="kc-go" type="submit">Guardar perfil</button>
       </form>
+      <div class="kc-perfil kc-at">
+        <div class="kc-sh">Cadeiras em atraso</div>
+        ${atraso.length ? `<ul class="kc-chips">${atraso.map((x, i) => `<li><span>${esc(x.c)} <small>${x.a}.º ano</small></span><button type="button" data-rmat="${i}" aria-label="Tirar ${esc(x.c)}">×</button></li>`).join("")}</ul>` : `<p class="kc-note" style="margin:8px 0 0">Tens cadeiras de anos anteriores por fazer? Junta-as e as datas delas aparecem na tua agenda.</p>`}
+        <button type="button" class="kc-sec" id="kcAt" style="width:100%;margin-top:10px">${atraso.length ? "Mudar cadeiras em atraso" : "Adicionar cadeiras em atraso"}</button>
+      </div>
       <div class="kc-row"><button type="button" class="kc-sec" id="kcOut">Terminar sessão</button><button type="button" class="kc-sec kc-del" id="kcDel">Apagar conta</button></div>
       <p class="kc-note"><a href="${PRIV}">Aviso de privacidade</a></p>`;
+    } else if (view === "atraso"){
+      const F = (window.FREQ || {})[curso] || {}, anos = Object.keys(F).sort();
+      const sel = new Set(atraso.map(x => x.a + "|" + x.c));
+      h = `<h2 id="kcT">Cadeiras em atraso</h2><p class="kc-sub">Marca as cadeiras que ainda tens por fazer. As frequências, os exames e as orais delas passam a aparecer na tua agenda.</p>
+      <form class="kc-f" id="kcF">${curso ? (anos.length ? anos.map(a => `<details class="kc-ano"${Number(a) < (ano || 99) ? " open" : ""}><summary>${a}.º ano</summary>${[...new Set(F[a].map(r => r[0]))].sort((x, y) => x.localeCompare(y, "pt")).map(c => `<label class="kc-ck"><input type="checkbox" value="${esc(a + "|" + c)}"${sel.has(a + "|" + c) ? " checked" : ""}><span>${esc(c)}</span></label>`).join("")}</details>`).join("") : '<p class="kc-msg err">Ainda não temos a lista de cadeiras do teu curso.</p>') : '<p class="kc-msg err">Escolhe primeiro o teu curso no perfil.</p>'}
+      <p class="kc-msg ${ok ? "ok" : "err"}" id="kcM">${esc(msg || "")}</p>
+      ${curso && anos.length ? '<button class="kc-go" type="submit">Guardar cadeiras</button>' : ""}<button type="button" class="kc-ln" id="kcBack">Voltar ao perfil</button></form>`;
     } else if (view === "apagar"){
       h = `<h2 id="kcT">Apagar conta</h2><p class="kc-sub">A conta e todos os dados guardados nela são apagados de vez. Não dá para voltar atrás.</p>
       <form class="kc-f" id="kcF"><label>Para confirmar, escreve APAGAR<input type="text" id="kcC" autocomplete="off" required></label>
@@ -127,7 +148,14 @@
     const $ = id => body.querySelector("#" + id);
     body.querySelectorAll(".kc-tabs button").forEach(b => b.onclick = () => show(b.dataset.v));
     if ($("kcFg")) $("kcFg").onclick = () => show("esqueci");
-    if ($("kcBack")) $("kcBack").onclick = () => show(view === "apagar" ? "conta" : "entrar");
+    if ($("kcBack")) $("kcBack").onclick = () => show(view === "apagar" || view === "atraso" ? "conta" : "entrar");
+    if ($("kcAt")) $("kcAt").onclick = async () => { await carregarFreq(); show("atraso"); };
+    body.querySelectorAll("[data-rmat]").forEach(b => b.onclick = async () => {
+      const novo = atraso.filter((_, i) => i !== Number(b.dataset.rmat));
+      const { error } = await sb.from("perfis").update({ atraso: novo }).eq("id", user.id);
+      if (error){ show("conta", ERR(error.message)); return; }
+      atraso = novo; avisar(); show("conta", "Cadeira retirada.", true);
+    });
     if ($("kcOut")) $("kcOut").onclick = async () => { await sb.auth.signOut(); close(); };
     if ($("kcDel")) $("kcDel").onclick = () => show("apagar");
     const f = $("kcF"); if (!f) return;
@@ -165,6 +193,13 @@
           nome = n; curso = cu || ""; ano = an; pintarBotao(); avisar();
           show("conta", "Perfil guardado.", true); return;
         }
+        if (view === "atraso"){
+          const novo = [...f.querySelectorAll("input[type=checkbox]:checked")].map(i => { const k = i.value.indexOf("|"); return { a: Number(i.value.slice(0, k)), c: i.value.slice(k + 1) }; }).slice(0, 60);
+          const { error } = await sb.from("perfis").update({ atraso: novo }).eq("id", user.id);
+          if (error) throw error;
+          atraso = novo; avisar();
+          show("conta", novo.length ? "Cadeiras em atraso guardadas." : "Sem cadeiras em atraso.", true); return;
+        }
         if (view === "apagar"){
           if ($("kcC").value.trim().toUpperCase() !== "APAGAR"){ $("kcM").textContent = "Escreve APAGAR para confirmar."; go.disabled = false; return; }
           const { error } = await sb.rpc("apagar_minha_conta");
@@ -198,16 +233,16 @@
   function ligar(chave, obter, aplicar, limpar){ const l = { chave, obter, aplicar, limpar }; LIG.push(l); if (user) sincronizar(); }
 
   function pintarBotao(){ btn.classList.add("in"); btn.innerHTML = icon + "<span>" + esc((nome || "A minha conta").split(" ")[0]) + "</span>"; }
-  function avisar(){ window.dispatchEvent(new CustomEvent("kitconta", { detail: { user, nome, curso, ano } })); }
+  function avisar(){ window.dispatchEvent(new CustomEvent("kitconta", { detail: { user, nome, curso, ano, atraso } })); }
   async function aoMudar(u){
     const antes = user?.id; user = u || null;
     if (user){
-      const { data } = await sb.from("perfis").select("nome,curso,ano").eq("id", user.id).maybeSingle();
-      nome = data?.nome || user.user_metadata?.nome || ""; curso = data?.curso || ""; ano = data?.ano || null;
+      const { data } = await sb.from("perfis").select("nome,curso,ano,atraso").eq("id", user.id).maybeSingle();
+      nome = data?.nome || user.user_metadata?.nome || ""; curso = data?.curso || ""; ano = data?.ano || null; atraso = Array.isArray(data?.atraso) ? data.atraso : [];
       pintarBotao();
       if (antes !== user.id) sincronizar();
     } else {
-      nome = ""; curso = ""; ano = null; btn.classList.remove("in"); btn.innerHTML = icon + "<span>Entrar</span>";
+      nome = ""; curso = ""; ano = null; atraso = []; btn.classList.remove("in"); btn.innerHTML = icon + "<span>Entrar</span>";
       if (antes) limparLocal();
     }
     avisar();
@@ -225,7 +260,7 @@
     if (error || typeof data !== "number") return;
     nU.textContent = data.toLocaleString("pt-PT"); document.getElementById("statU").hidden = false;
   });
-  window.KitConta = { guardar, ligar, utilizador: () => user, perfil: () => ({ nome, curso, ano }), abrir: v => show(v || (user ? "conta" : "entrar")) };
+  window.KitConta = { guardar, ligar, utilizador: () => user, perfil: () => ({ nome, curso, ano, atraso }), abrir: v => show(v || (user ? "conta" : "entrar")) };
   (window.KitContaQ || []).forEach(a => ligar(...a));
   window.KitContaQ = { push: a => ligar(...a) };
 })();

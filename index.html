@@ -1151,7 +1151,7 @@ header .xmas.ex .fq-tt{display:block;font:italic 600 22px/1.2 "Playfair Display"
     const agora = Date.now();
     const H = new Set(Array.isArray(state.h) ? state.h : []);
     let showAuto = true; try{ showAuto = localStorage.getItem("agenda-orais") !== "0"; }catch(x){}
-    const auto = (showAuto && perfil.curso && perfil.ano && window.FREQ) ? (window.FREQ[perfil.curso]?.[String(perfil.ano)] || []).map(([cad, d, h]) => ({id: "fq|" + cad + "|" + d + "|" + h, t: cad, tipo: "freq", d, h})).filter(e => !H.has(e.id)) : [];
+    const auto = (showAuto && perfil.curso && window.FREQ) ? (() => { const nz = x => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/^Opção [IVX0-9]* ?· ?/i, "").replace(/[^a-z0-9]+/gi, " ").trim().toLowerCase(); const F = window.FREQ[perfil.curso] || {}; let l = perfil.ano ? (F[String(perfil.ano)] || []).slice() : []; (perfil.atraso || []).forEach(x => (F[String(x.a)] || []).forEach(r => { if (nz(r[0]) === nz(x.c)) l.push(r); })); return l.map(([cad, d, h]) => ({id: "fq|" + cad + "|" + d + "|" + h, t: cad, tipo: "freq", d, h})).filter(e => !H.has(e.id)); })() : [];
     const fut = state.e.concat(auto).map(e => ({e, t: alvo(e), fim: alvo(e).getTime() + (e.h ? 3 * 36e5 : 864e5)})).filter(x => x.fim > agora).sort((a, b) => a.t - b.t);
     return fut.find(x => PRI.includes(x.e.tipo)) || fut[0] || null;
   }
@@ -1180,13 +1180,13 @@ header .xmas.ex .fq-tt{display:block;font:italic 600 22px/1.2 "Playfair Display"
   }
   ler(); render();
   window.addEventListener("storage", ev => { if (ev.key === KEY){ ler(); render(); } });
-  window.addEventListener("kitconta", ev => { const d = ev.detail || {}; perfil = {curso: d.user ? (d.curso || "") : "", ano: d.user ? (d.ano || null) : null}; render(); });
+  window.addEventListener("kitconta", ev => { const d = ev.detail || {}; perfil = {curso: d.user ? (d.curso || "") : "", ano: d.user ? (d.ano || null) : null, atraso: d.user ? (d.atraso || []) : []}; render(); });
   (window.KitContaQ = window.KitContaQ || []).push(["agenda", () => state, d => { if (d && Array.isArray(d.e)){ state = d; try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} render(); } }, () => { state = {e: []}; try{ localStorage.removeItem(KEY); }catch(e){} render(); }]);
   }
 }
 </script>
 <script src="frequencias.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="conta.js?v=5"></script>
+<script src="conta.js?v=6"></script>
 </body>
 </html>
