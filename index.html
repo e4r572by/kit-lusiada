@@ -194,6 +194,10 @@ a.g:hover{border-color:var(--yel)}
     <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#143665"/><rect x="14" y="18" width="36" height="32" rx="5" fill="#fff"/><rect x="14" y="18" width="36" height="9" rx="4" fill="#fad00c"/><rect x="20" y="32" width="7" height="6" rx="1" fill="#143665"/><rect x="30" y="32" width="7" height="6" rx="1" fill="#143665"/><rect x="40" y="32" width="5" height="6" rx="1" fill="#fad00c"/><rect x="20" y="41" width="7" height="5" rx="1" fill="#143665"/></svg>
     <div><h2>Calendário escolar</h2><p>Aulas, férias, frequências e exames de 2026/2027.</p><b>Ver datas</b></div>
   </a>
+  <a class="tool" href="#frequencias">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#143665"/><path d="M18 14h20l8 8v28H18z" fill="#fff"/><path d="M38 14v8h8" fill="#fad00c"/><rect x="23" y="30" width="18" height="3" rx="1.5" fill="#143665"/><rect x="23" y="37" width="12" height="3" rx="1.5" fill="#143665"/><circle cx="44" cy="46" r="8" fill="#fad00c"/><path d="M44 42v4l3 2" stroke="#143665" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+    <div><h2>Datas das frequências</h2><p>Escolhe o curso e o ano e vê o dia e a hora de cada frequência.</p><b>Ver frequências</b></div>
+  </a>
   <a class="tool" href="#orais">
     <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#143665"/><circle cx="32" cy="26" r="9" fill="#fff"/><path d="M17 50c2-9 8-13 15-13s13 4 15 13z" fill="#fff"/><circle cx="47" cy="17" r="7" fill="#fad00c"/></svg>
     <div><h2>Datas das orais</h2><p>Escolhe o curso e o ano e vê quando é a oral de cada cadeira.</p><b>Ver orais</b></div>
@@ -220,6 +224,21 @@ a.g:hover{border-color:var(--yel)}
 .note{font-size:13px;color:var(--soft);margin:10px 0 0}
 .orin{padding:0 16px 16px}
 .orin .orl{border-radius:12px}
+</style>
+<section id="frequencias">
+<h2 class="t">Datas das frequências</h2>
+<p class="lead">Da Secretaria Virtual da Lusíada Lisboa, 2026/2027. Escolhe o teu curso e o ano.</p>
+<details class="calbox" id="frbox"><summary>Ver as datas das frequências</summary><div class="orin"><div class="pick">
+  <label>Curso<select id="fc"></select></label>
+  <label>Ano<select id="fy"></select></label>
+</div>
+<div id="fl"></div>
+<p class="note">As datas devem ser confirmadas até 48 horas antes de cada prova, na Secretaria Virtual. Se dispensaste a uma cadeira, não precisas de ir à frequência.</p>
+</div></details>
+</section>
+<style>
+#frequencias{scroll-margin-top:16px}
+#fl h3{margin:14px 0 6px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
 </style>
 <section id="orais">
 <h2 class="t">Datas das orais · 1.º semestre</h2>
@@ -1186,6 +1205,34 @@ header .xmas.ex .fq-tt{display:block;font:italic 600 22px/1.2 "Playfair Display"
 }
 </script>
 <script src="frequencias.js"></script>
+<script>
+{
+  const F = window.FREQ || {}, fc = document.getElementById("fc"), fy = document.getElementById("fy"), fl = document.getElementById("fl");
+  const MS = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"], DS = ["dom","seg","ter","qua","qui","sex","sáb"];
+  const cursos = Object.keys(F).sort((a, b) => a.localeCompare(b, "pt"));
+  if (fc && cursos.length){
+    fc.innerHTML = cursos.map(c => `<option>${c}</option>`).join("");
+    const esc = x => String(x).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+    const years = () => { fy.innerHTML = Object.keys(F[fc.value] || {}).sort().map(k => `<option value="${k}">${k}.º ano</option>`).join(""); };
+    const list = () => {
+      const now = new Date(), t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const rows = (F[fc.value]?.[fy.value] || []).slice().sort((a, b) => (a[1] + a[2]).localeCompare(b[1] + b[2]));
+      const li = r => { const [y, m, d] = r[1].split("-").map(Number), dt = new Date(y, m - 1, d), days = Math.round((dt - t0) / 864e5);
+        const when = days < 0 ? "Já passou" : days === 0 ? "É hoje" : days === 1 ? "Amanhã" : `Daqui a ${days} dias`;
+        return `<li class="${days < 0 ? "past" : ""}"><b>${esc(r[0])}</b><time>${DS[dt.getDay()]}, ${d} ${MS[m - 1]} · ${r[2].replace(":", "h")}</time><small>${when}${r[3] && r[3] !== "1.ª frequência" ? " · " + esc(r[3]) : ""}</small></li>`; };
+      const s1 = rows.filter(r => r[1] < "2027-03-01"), s2 = rows.filter(r => r[1] >= "2027-03-01");
+      fl.innerHTML = rows.length ? (s1.length ? `<h3>1.º semestre</h3><ul class="orl">${s1.map(li).join("")}</ul>` : "") + (s2.length ? `<h3>2.º semestre</h3><ul class="orl">${s2.map(li).join("")}</ul>` : "") : '<p class="note">Ainda não há datas para este ano.</p>';
+      try{ localStorage.setItem("kit-freq-sel", JSON.stringify([fc.value, fy.value])); }catch(e){}
+    };
+    try{ const v = JSON.parse(localStorage.getItem("kit-freq-sel")); if (v && F[v[0]]){ fc.value = v[0]; years(); if (F[v[0]][v[1]]) fy.value = v[1]; } else { fc.value = cursos.includes("Direito") ? "Direito" : cursos[0]; years(); } }catch(e){ years(); }
+    fc.addEventListener("change", () => { years(); list(); });
+    fy.addEventListener("change", list);
+    list();
+    window.addEventListener("kitconta", ev => { const d = ev.detail || {}; let v = null; try{ v = localStorage.getItem("kit-freq-sel"); }catch(e){}
+      if (d.user && d.curso && F[d.curso] && !v){ fc.value = d.curso; years(); if (d.ano && F[d.curso][String(d.ano)]) fy.value = String(d.ano); list(); } });
+  }
+}
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="conta.js?v=6"></script>
 </body>
